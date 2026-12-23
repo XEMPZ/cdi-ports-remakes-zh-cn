@@ -17,6 +17,7 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
                 int cw, int ch, const uint32_t *fb, int fw, int fh,
                 UiRectFn rect_fn, UiTextFn text_fn);
 int ui_zh_is_za_menu(const uint32_t *fb, int fw, int fh);
+float ui_zh_za_menu_fade(const uint32_t *fb, int fw, int fh);
 
 static inline uint32_t ui_rgba(int r, int g, int b, int a) {
     return ((uint32_t)(a & 0xFF) << 24) | ((uint32_t)(b & 0xFF) << 16) |

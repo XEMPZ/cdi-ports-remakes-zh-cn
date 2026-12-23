@@ -21,13 +21,53 @@ Please Clean	请清洁
 Your Disc	你的光盘
 Continue?	是否继续？
 Locked	已锁定
+Locked!	已锁定！
+Not Enough	卢比不足
 Rubies	卢比
-Bombs	炸弹
-Ropes	绳子
-Oil	灯油
-Lantern	灯笼
-Lamp	油灯
+Rubies!	卢比！
+# 道具名称（含双行合并键）
+Shield	盾牌
+Reflecting	反射
+Reflecting Shield	反射盾
+Sword	宝剑
+Power	力量
+Power Sword	力量之剑
+Egg	蛋
+Arpagos	阿尔帕戈斯
+Arpagos Egg	阿尔帕戈斯的蛋
+Crystal	水晶
+Heat	火焰
+Heat Crystal	火焰水晶
+Spore	孢子
+Hanyu	汉尤
+Hanyu Spore	汉尤孢子
+Feather	羽毛
+Arpagos Feather	阿尔帕戈斯的羽毛
 Bread	面包
+(empty)	（空）
+Canteen	水壶
+Gamelon	加梅隆
+Wand of	加梅隆
+Wand of Gamelon	加梅隆魔杖
+Glove	手套
+Power Glove	力量手套
+Ropes	绳索
+Bombs	炸弹
+Shroud	裹布
+Cloak	斗篷
+Magic	魔法
+Magic Cloak	魔法斗篷
+Flute	长笛
+Cape	披风
+Magic Cape	魔法披风
+Lantern	提灯
+Fairy	仙女
+Fairy Lantern	仙女提灯
+Magic Lantern	魔法提灯
+Oil	灯油
+Lamp	油灯
 Water of Life	生命之水
 Heart	心
 Hearts	生命值
+
+Canteen (empty)	空水壶

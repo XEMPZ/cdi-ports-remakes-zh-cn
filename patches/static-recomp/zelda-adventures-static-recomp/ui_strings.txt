@@ -7,3 +7,7 @@ DELETE	删除
 HOW TO PLAY	操作说明
 Exit	退出
 Zelda Saves	塞尔达存档
+Map	地图
+TREASURES	宝物
+WEAPONS	武器
+Tolemac	托莱马克

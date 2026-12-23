@@ -6,6 +6,8 @@
 
 ---
 
+本轮变更和验证范围见[八作回归记录](docs/回归测试.md)。旧版 DX 补丁无法用 Floating IPS 正常应用，请重新下载对应的 BPS。
+
 ## 收录作品与上游项目 / 下载地址一览
 
 ### A. 4 款 CD-i 静态重编译 PC 版（68000 → C，MSVC 原生运行）
@@ -43,6 +45,9 @@ cdi-ports-remakes-zh-cn/
 │   ├── original_patch_bundle/# 玩家自制三作原整合包文本/脚本/翻译映射
 │   └── gb-gbc-demake/        # GB/GBC 全套脚本、字库 C 表、静态审计报告 static_audit.json 与 QA 脚本
 ├── tools/
+│   ├── apply_static_patches.py  # 校验上游提交、应用源码补丁并复制运行时资源
+│   ├── check_patches.py        # 离线检查汉化资源、差分与字幕时间
+│   ├── make_font_atlas.py      # 四作共用的双通道字库生成器
 │   ├── apply_xdelta_patches.py
 │   ├── gm_capture.py         # Win32 自动截图与按键驱动脚本（PrintWindow + BitBlt 回退）
 │   └── undertale-mod-mcp-fixes.patch  # Genouka/UndertaleModTool MCP 3 处上游 Bug 修复补丁
@@ -59,7 +64,7 @@ cdi-ports-remakes-zh-cn/
 ## 快速应用补丁
 
 ### 1. 玩家自制 GameMaker 三作（`xdelta3`）
-安装 `xdelta3`（Windows 推荐 `scoop install xdelta`），执行：
+安装 `xdelta3`（Windows 可用 `scoop install xdelta`）。目标目录须为空或尚未创建，源目录和目标目录不能互相嵌套。
 
 ```powershell
 python tools/apply_xdelta_patches.py --game FOER --src "FOER v1.4.2 (Windows)" --dst "FOER v1.4.2 (zh-CN)"
@@ -72,11 +77,34 @@ python tools/apply_xdelta_patches.py --game ZAR  --src "ZeldasAdventure v0.1.4" 
 
 ### 2. GB / GBC `Zelda's Adventure DX v2.2.0`（`BPS`）
 使用 Flips / Floating IPS 或任意 BPS 补丁工具，将 `patches/gb-gbc-demake/` 下对应补丁打到自备原版 ROM（基线 SHA-256：`4eff20602acae5629814c93d9f8b363906654f94fefde2cfc50632f521335f23`）：
-- GBC 彩色版：`Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（SHA-256：`2e2f9c7443383cbf5a7cf310cb51c1c48b9979ca9115639406ba4711e989525b`）
-- DMG 黑白版：`Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（SHA-256：`26d72c843fc71a1e7bc5700f435858b52c072a2f51f7944a9bab8682c6766bff`）
+- GBC 彩色版：`Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（SHA-256：`f539274b9f66c60a32fbb2f55d3eca4599d2179ec96302b1cebb381237c94237`）
+- DMG 黑白版：`Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（SHA-256：`4bb23c5f06a87210b5999c263061fabb538a9d7c39eff974991e2cf2414fff7f`）
 
 ### 3. 四作 PC 静态重编译版（源码补丁）
-拉取上方 `tools81/*` 对应源码仓库后，应用 `patches/static-recomp/<game>/changes.patch` 并拷入同目录新增的 `font_atlas.*`、`runtime/*`、`subtitles.txt`、`ui_strings.txt` 等文件，再按上游 CMake/MSVC 流程编译（需自备合法光盘镜像）。
+请使用下表对应的上游提交。脚本按提交号识别游戏，检查本地改动、同名文件与补丁，再一次性复制所需文件，包括共享的 `gpu_preference.h` 和林克、加梅隆的语音索引。
+
+| 上游项目 | 测试提交 |
+| --- | --- |
+| hotel-mario-static-recomp | `119a70edcde8ff5644e66bd212b5ec66a51f8de5` |
+| link-faces-of-evil-static-recomp | `67c1d8c3df091b5ea97461cc7a1151371d3e72f3` |
+| zelda-adventures-static-recomp | `4f27deb971203c7ead00cb805810096c3f8b36a9` |
+| zelda-wand-of-gamelon-static-recomp | `ea07346c21f617a6d67278c896181b9c6b267086` |
+
+以《林克》为例，在汉化仓库根目录运行以下 PowerShell 命令。其余三作替换仓库名和提交号即可。
+
+```powershell
+git clone https://github.com/tools81/link-faces-of-evil-static-recomp.git ../link-zh
+git -C ../link-zh checkout --detach 67c1d8c3df091b5ea97461cc7a1151371d3e72f3
+python tools/apply_static_patches.py ../link-zh --check
+python tools/apply_static_patches.py ../link-zh
+# 按上游说明将自己的对应版本光盘文件放入 ../link-zh/rom/ 后编译
+& ../link-zh/build.bat
+```
+
+- 需要 Git、Python 3、VS 2022 C++ 桌面开发组件、Windows SDK 及 CMake。汉化钩子随 `tools/gen.py` 生成，重新编译不需要手改 `gen/`。
+- 运行时将 `font_atlas.rgba`、`ui_strings.txt`、`subtitles.txt` 以及对应游戏的 `voice_map.bin`、`za_menu_zh.rgba` 保留在程序旁。修改译文后用 `python tools/make_font_atlas.py --font <字体路径> --subs <字幕路径> <UI词表路径> --out <上游目录>` 重建字库并重新编译。需要 Pillow 和 Fusion Pixel 12px 简体中文等宽字体。
+- 程序通过 DXGI 优先选择高性能硬件。可在启动前用 `$env:CDI_GPU = "Quadro P4000"` 指定显卡名称的一部分，区分大小写。未匹配时仍按性能选择。设为 `default` 可沿用系统默认。检查 `saves/recomp.log` 或 `saves_hd/recomp.log` 中的 `GPU:` 行确认实际设备。
+- 在汉化仓库执行 `python tools/check_patches.py` 可离线校验资源。该检查不需要镜像，游戏内效果与回放结果见[回归记录](docs/回归测试.md)。
 
 ---
 

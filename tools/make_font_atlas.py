@@ -1,0 +1,162 @@
+"""Bake a dual-channel 12px pixel-font atlas for subtitles, in-game UI, and OSD.
+
+Reads subtitles.txt and optional ui_strings.txt (plus extra strings file/args),
+collects every character used, renders crisp non-anti-aliased 12px glyphs with
+separate fill (R) and 1px outline-ring (G) channels into a 512x1024 RGBA atlas.
+
+Channel layout:
+  R = glyph fill alpha (0 or 255)
+  G = 1px outline ring alpha (0 or 255)
+  B = 0
+  A = max(R, G)
+
+A dedicated cell (FONT_SOLID_X, FONT_SOLID_Y) stores (255, 0, 0, 255) so the
+D3D11 shader can draw tinted solid rectangles / backdrops using the same batch.
+"""
+import argparse
+import os
+from PIL import Image, ImageDraw, ImageFont
+
+SIZE = 12
+PAD = 1
+CELL = SIZE + PAD * 2
+ATLAS_W = 512
+ATLAS_H = 1024
+COLS = ATLAS_W // CELL
+ROWS = ATLAS_H // CELL
+CAPACITY = COLS * ROWS
+
+# Extra chars always included for Chinese OSD, digits, and UI punctuation.
+EXTRA_CHARS = (
+    " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+    ":.,!?'\"-()[]/&%+<>_=*#\\"
+    "，。！？、；：（）【】“”‘’—…·×＋－／％"
+    "已保存读取存档槽位为空版本损坏当前无法加载无敌模式开关"
+    "精灵插值预跑帧关闭开启提示暂停继续退出确定取消是否"
+    "单人双人游戏最高分演示新开始载入帮助结束"
+    "塞尔达林克马里奥路易吉酷霸王加农哈金尼安英帕格沃南"
+    "蘑菇王国酒店关卡奖励加分时间到所有房门已开启姓名榜进度"
+    "莫顿疯狂团伙罗伊手下拉里地下伙伴莱米飞行朋友路德维格鬼魅搭档温蒂顽童帮"
+    "正在准备迎接你的到来我们走光盘可能脏污请取出并清洁"
+    "主机记忆体已满无法删除或清理说明手册"
+    "新年快乐生日情人节母亲节父亲节独立日返校感恩节假期快乐万圣节呜呼"
+    "邪恶之面加梅隆之杖菜单一二三四五六七八九十零"
+    "锁定卢比不足获得道具新建删除操作说明"
+    "灯笼油炸弹绳子面包水命药水钥匙盾牌剑魔法书地图指南针"
+    "无法继续保存前要结束吗要开始新游戏吗内存不足错误"
+    "请清洁你的光盘准备好了"
+    "失效至败兼容尚恢复持"
+)
+
+
+def collect(paths):
+    chars = set(EXTRA_CHARS)
+    for p in paths:
+        if not p or not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#"):
+                    continue
+                if "\t" in s:
+                    parts = s.split("\t")
+                    chars.update(parts[-1])
+                else:
+                    parts = s.split(None, 3)
+                    if len(parts) >= 3:
+                        # subtitles.txt: key a b text  OR  key a text
+                        chars.update(parts[-1])
+                        if len(parts) == 4:
+                            chars.update(parts[3])
+    return sorted(c for c in chars if c >= " ")
+
+
+def render_glyph(font, ch):
+    # Render fill mask cleanly
+    fill_img = Image.new("L", (CELL, CELL), 0)
+    d = ImageDraw.Draw(fill_img)
+    d.fontmode = "1"
+    d.text((PAD, PAD), ch, font=font, fill=255)
+    fp = fill_img.load()
+
+    # Build 8-neighbor dilated outline minus fill
+    cell = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
+    cp = cell.load()
+    for y in range(CELL):
+        for x in range(CELL):
+            f = fp[x, y]
+            if f:
+                cp[x, y] = (255, 0, 0, 255)
+            else:
+                hit = 0
+                for dy in (-1, 0, 1):
+                    ny = y + dy
+                    if 0 <= ny < CELL:
+                        for dx in (-1, 0, 1):
+                            nx = x + dx
+                            if 0 <= nx < CELL and fp[nx, ny]:
+                                hit = 255
+                                break
+                    if hit:
+                        break
+                if hit:
+                    cp[x, y] = (0, 255, 0, 255)
+    return cell
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--font", required=True)
+    ap.add_argument("--subs", nargs="+", required=True)
+    ap.add_argument("--out", default=".")
+    ap.add_argument("--size", type=int, default=SIZE)
+    args = ap.parse_args()
+
+    font = ImageFont.truetype(args.font, args.size)
+    chars = collect(args.subs)
+    if len(chars) + 2 > CAPACITY:
+        raise SystemExit("%d glyphs do not fit in atlas (%d)" % (len(chars), CAPACITY))
+
+    atlas = Image.new("RGBA", (ATLAS_W, ATLAS_H), (0, 0, 0, 0))
+    glyphs = []
+    for i, ch in enumerate(chars):
+        gx, gy = (i % COLS) * CELL, (i // COLS) * CELL
+        atlas.paste(render_glyph(font, ch), (gx, gy))
+        adv = int(round(font.getlength(ch))) or args.size
+        glyphs.append((ord(ch), gx, gy, CELL, CELL, adv))
+
+    # Cell after last glyph: solid R=255 cell for backdrops / rects tinted by fg.rgba
+    bi = len(chars)
+    bx, by = (bi % COLS) * CELL, (bi // COLS) * CELL
+    ImageDraw.Draw(atlas).rectangle([bx, by, bx + CELL - 1, by + CELL - 1], fill=(255, 0, 0, 255))
+
+    # Extra cell kept compatible with FONT_BACKDROP_* macros
+    si = bi + 1
+    sx, sy = (si % COLS) * CELL, (si // COLS) * CELL
+    ImageDraw.Draw(atlas).rectangle([sx, sy, sx + CELL - 1, sy + CELL - 1], fill=(255, 0, 0, 255))
+
+    with open(os.path.join(args.out, "font_atlas.rgba"), "wb") as f:
+        f.write(atlas.tobytes())
+
+    with open(os.path.join(args.out, "font_atlas.h"), "w", encoding="utf-8") as f:
+        f.write("/* generated by CDI/tools/make_font_atlas.py - do not edit */\n")
+        f.write("#pragma once\n")
+        f.write("#define FONT_ATLAS_W %d\n#define FONT_ATLAS_H %d\n" % (ATLAS_W, ATLAS_H))
+        f.write("#define FONT_DUAL_CHANNEL 1\n")
+        f.write("#define FONT_CELL %d\n#define FONT_ADV %d\n" % (CELL, args.size))
+        f.write("#define FONT_BACKDROP_X %d\n#define FONT_BACKDROP_Y %d\n" % (bx, by))
+        f.write("#define FONT_BACKDROP_W %d\n#define FONT_BACKDROP_H %d\n" % (CELL, CELL))
+        f.write("#define FONT_SOLID_X %d\n#define FONT_SOLID_Y %d\n" % (sx, sy))
+        f.write("#define FONT_SOLID_W %d\n#define FONT_SOLID_H %d\n" % (CELL, CELL))
+        f.write("typedef struct { unsigned cp; unsigned short x, y, w, h, adv; } FontGlyph;\n")
+        f.write("static const FontGlyph font_glyphs[] = {\n")
+        for cp, x, y, w, h, adv in glyphs:
+            f.write("  {0x%X, %d, %d, %d, %d, %d},\n" % (cp, x, y, w, h, adv))
+        f.write("};\n")
+        f.write("#define FONT_GLYPH_COUNT %d\n" % len(glyphs))
+    print("atlas (%dx%d dual-channel): %d glyphs -> %s" % (ATLAS_W, ATLAS_H, len(glyphs), os.path.join(args.out, "font_atlas.h")))
+
+
+if __name__ == "__main__":
+    main()

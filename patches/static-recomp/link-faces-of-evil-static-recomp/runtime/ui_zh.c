@@ -15,6 +15,7 @@ typedef struct {
     int x, y, eng_len, color, is_color;
     uint8_t bg_sig[6];
     int sig_valid;
+    int item_shown;
     char zh[128];
 } UiLabel;
 
@@ -94,7 +95,7 @@ static void sample_plane(uint32_t plane, int x, int y, uint8_t out[6]) {
 }
 
 int ui_zh_draw_text(uint32_t plane, int x, int y, const char *str, int color, int is_color) {
-    if (!str || !*str) return 0;
+    if (!str || !*str || getenv("CDI_NO_UI_ZH")) return 0;
     /* sanitize printable length */
     int len = 0;
     while (str[len] && len < 80) {
@@ -123,6 +124,7 @@ int ui_zh_draw_text(uint32_t plane, int x, int y, const char *str, int color, in
 
     UiLabel *L = &labels[slot];
     L->active = 1;
+    L->item_shown = 0;
     L->plane = plane;
     L->x = x;
     L->y = y;
@@ -197,6 +199,36 @@ int ui_zh_link_hook(uint32_t pc) {
         ui_zh_clear_rect(mp, 0, 46, 384, 200);
         return 0;
     }
+    if (pc == 0x119ad8u) {
+        ui_zh_clear_all();
+        return 0;
+    }
+    if (pc == 0x119df4u) {
+        ui_zh_clear_rect(plane, 196, 12, 180, 72);
+        return 0;
+    }
+    if (pc == 0x119ebau) {
+        int8_t slot = (int8_t)RB(A(7) + 7);
+        int8_t idx = (int8_t)RB(A(5) - 4186 + (int)slot);
+        uint32_t base = A(5) - 4176 + (uint32_t)((int)idx * 8);
+        if (slot < 0 || idx < 0 || base > MEM_SIZE - 8) return 0;
+        uint32_t p1 = RL(base), p2 = RL(base + 4);
+        if (p1 >= MEM_SIZE) return 0;
+        char s1[64] = {0}, s2[64] = {0}, full[140] = {0};
+        for (int i = 0; i < 63 && p1 + i < MEM_SIZE && RAM[p1 + i]; i++) s1[i] = (char)RAM[p1 + i];
+        if (p2 < MEM_SIZE)
+            for (int i = 0; i < 63 && p2 + i < MEM_SIZE && RAM[p2 + i]; i++) s2[i] = (char)RAM[p2 + i];
+        if (s2[0]) snprintf(full, sizeof full, "%s %s", s1, s2);
+        else snprintf(full, sizeof full, "%s", s1);
+        ui_zh_clear_rect(plane, 196, 12, 180, 72);
+        if (ui_zh_draw_text(plane, 212, 39, full, 0, 0)) return 1;
+        if (s2[0]) {
+            char rev[140];
+            snprintf(rev, sizeof rev, "%s %s", s2, s1);
+            if (ui_zh_draw_text(plane, 212, 39, rev, 0, 0)) return 1;
+        }
+        return 0;
+    }
     return 0;
 }
 
@@ -205,13 +237,13 @@ static void translate_osd(const char *src, char *dst, size_t n) {
     int slot = 0;
     unsigned u = 0;
     char s[64];
-    if (sscanf(src, "STATE %d SAVED", &slot) == 1) snprintf(dst, n, "已保存存档 %d", slot);
-    else if (sscanf(src, "STATE %d LOADED", &slot) == 1) snprintf(dst, n, "已读取存档 %d", slot);
-    else if (sscanf(src, "STATE %d EMPTY", &slot) == 1) snprintf(dst, n, "存档槽位 %d 为空", slot);
-    else if (sscanf(src, "STATE %d IS DAMAGED", &slot) == 1) snprintf(dst, n, "存档 %d 已损坏", slot);
-    else if (sscanf(src, "STATE %d IS FROM ANOTHER VERSION", &slot) == 1) snprintf(dst, n, "存档 %d 版本不兼容", slot);
-    else if (sscanf(src, "STATE %d: WRITE FAILED", &slot) == 1) snprintf(dst, n, "存档 %d 写入失败", slot);
-    else if (sscanf(src, "STATE SLOT %d EMPTY", &slot) == 1) snprintf(dst, n, "当前槽位 %d（空）", slot);
+    if ((strstr(src, " SAVED") && sscanf(src, "STATE %d", &slot) == 1)) snprintf(dst, n, "已保存存档 %d", slot);
+    else if ((strstr(src, " LOADED") && sscanf(src, "STATE %d", &slot) == 1)) snprintf(dst, n, "已读取存档 %d", slot);
+    else if ((strstr(src, " EMPTY") && sscanf(src, "STATE %d", &slot) == 1)) snprintf(dst, n, "存档槽位 %d 为空", slot);
+    else if ((strstr(src, " IS DAMAGED") && sscanf(src, "STATE %d", &slot) == 1)) snprintf(dst, n, "存档 %d 已损坏", slot);
+    else if ((strstr(src, " IS FROM ANOTHER VERSION") && sscanf(src, "STATE %d", &slot) == 1)) snprintf(dst, n, "存档 %d 版本不兼容", slot);
+    else if ((strstr(src, ": WRITE FAILED") && sscanf(src, "STATE %d", &slot) == 1)) snprintf(dst, n, "存档 %d 写入失败", slot);
+    else if ((strstr(src, " EMPTY") && sscanf(src, "STATE SLOT %d", &slot) == 1)) snprintf(dst, n, "当前槽位 %d（空）", slot);
     else if (sscanf(src, "STATE SLOT %d", &slot) == 1) snprintf(dst, n, "当前槽位 %d", slot);
     else if (sscanf(src, "INVINCIBLE %63s", s) == 1) snprintf(dst, n, "无敌模式：%s", !strcmp(s, "ON") ? "开启" : "关闭");
     else if (sscanf(src, "SMOOTH MOTION %63s", s) == 1) snprintf(dst, n, "精灵插值：%s", !strcmp(s, "ON") ? "开启" : "关闭");
@@ -242,10 +274,38 @@ static int is_parchment_px(uint32_t p) {
     int r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
     return abs(r - 153) <= 22 && abs(g - 94) <= 22 && abs(b - 53) <= 22;
 }
+
+static int is_full_menu_scroll(const uint32_t *fb, int fw, int fh) {
+    int x1 = (int)(0.415f * fw), x2 = (int)(0.677f * fw);
+    int y0 = (int)(0.25f * fh), y1 = (int)(0.80f * fh);
+    int h1 = 0, h2 = 0, tot = 0;
+    for (int y = y0; y < y1; y += 4) {
+        tot++;
+        if (is_parchment_px(fb[y * fw + x1])) h1++;
+        if (is_parchment_px(fb[y * fw + x2])) h2++;
+    }
+    return tot > 0 && h1 * 100 >= tot * 55 && h2 * 100 >= tot * 75;
+}
+/* The item is selected before the scroll arrives. Both horizontal rails,
+   the side edges and the dark interior must be in their final positions.
+   Sample the emulated image before scaling or HD filters, never a timer. */
+static int item_panel_visible(const uint32_t *fb, int fw, int fh) {
+    if (!fb || fw != 768 || fh < 75) return 0;
+    const uint32_t edge = 0x614032u, fill = 0x4e2200u;
+    for (int x = 360; x <= 624; x += 66) {
+        if ((fb[23 * fw + x] & 0xffffffu) != edge ||
+            (fb[73 * fw + x] & 0xffffffu) != edge ||
+            (fb[26 * fw + x] & 0xffffffu) != fill) return 0;
+    }
+    return (fb[43 * fw + 353] & 0xffffffu) == edge &&
+           (fb[43 * fw + 632] & 0xffffffu) == edge;
+}
+
 void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
                 int cw, int ch, const uint32_t *fb, int fw, int fh,
                 UiRectFn rect_fn, UiTextFn text_fn) {
-    (void)cw; (void)ch; (void)fw; (void)fh;
+    (void)cw; (void)ch;
+    if (getenv("CDI_NO_UI_ZH")) return;
     float sx = dst_w / 384.0f;
     float sy = dst_h / 240.0f;
     float scale = (float)((int)(dst_h / 240.0f));
@@ -256,6 +316,19 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
     for (int i = 0; i < MAX_LABELS; i++) {
         UiLabel *L = &labels[i];
         if (!L->active) continue;
+        if (!L->is_color && L->x == 212 && L->y == 39) {
+            if (item_panel_visible(fb, fw, fh)) {
+                L->item_shown = 1;
+                text_fn(dst_x + 212 * sx, dst_y + 40 * sy, scale,
+                        ui_rgba(255, 244, 210, 255), ui_rgba(30, 12, 0, 255),
+                        L->zh, 1, 100 * sx);
+            } else if (L->item_shown) {
+                /* The closing animation rebounds to the open position for
+                   one field. Only a new item draw may arm the label again. */
+                L->active = 0;
+            }
+            continue;
+        }
         if (L->sig_valid) {
             uint8_t cur[6];
             sample_plane(L->plane, L->x, L->y, cur);
@@ -270,7 +343,7 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
         int on_scroll = 0;
         if (fb && fw >= 768 && fh >= 240) {
             int py = L->y + 8;
-            if (py >= 0 && py < fh) {
+            if (py >= 0 && py < fh && is_full_menu_scroll(fb, fw, fh)) {
                 if (is_parchment_px(fb[py * fw + 200]) &&
                     is_parchment_px(fb[py * fw + 384]) &&
                     is_parchment_px(fb[py * fw + 568])) {
@@ -286,7 +359,7 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
         float lx = dst_x + L->x * sx;
         float ly = dst_y + (L->y + 1) * sy;
         if (L->is_color && on_scroll) {
-            if (L->color == 28 || strstr(L->zh, "邪恶之面")) {
+            if (L->color == 28 || strstr(L->zh, "邪恶之颜")) {
                 text_fn(dst_x + 70.0f * sx, dst_y + (L->y + 7) * sy, scale,
                         ui_rgba(122, 16, 12, 255), ui_rgba(0, 0, 0, 0), L->zh, 1, 244.0f * sx);
                 continue;

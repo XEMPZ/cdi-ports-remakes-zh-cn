@@ -1,0 +1,113 @@
+"""Offline resource checks. No game files, compiler or third-party packages needed."""
+from collections import Counter
+import hashlib
+import json
+import re
+import struct
+import zlib
+
+from apply_static_patches import BASES, ROOT, overlay_files
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def lines(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            yield line
+
+
+def check_static(game):
+    folder = ROOT / game
+    for name in overlay_files(game) + ["changes.patch"]:
+        require((folder / name).is_file(), f"{game} missing {name}")
+    ui = {}
+    for line in lines(folder / "ui_strings.txt"):
+        key, value = map(str.strip, line.split("\t", 1))
+        require(key and value and key not in ui, f"invalid UI entry {line}")
+        ui[key] = value
+    used = set("".join(ui.values()))
+    ends = {}
+    count = 0
+    for line in lines(folder / "subtitles.txt"):
+        key, start, end, text = line.split(None, 3)
+        require(ends.get(key, 0) <= float(start) < float(end), f"invalid timing {line}")
+        ends[key] = float(end)
+        used.update(text)
+        count += 1
+    for name in ["changes.patch", "runtime/ui_zh.c"]:
+        source = (folder / name).read_text(encoding="utf-8")
+        for literal in re.findall(r'"([^"\n]*[一-鿿][^"\n]*)"', source):
+            used.update(literal)
+    pixels = (folder / "font_atlas.rgba").read_bytes()
+    require(len(pixels) == 512 * 1024 * 4, "invalid atlas size")
+    header = (folder / "font_atlas.h").read_text(encoding="utf-8")
+    glyphs = []
+    for cp, x, y in re.findall(r"\{0x([A-F0-9]+), (\d+), (\d+), 14, 14,", header):
+        char = chr(int(cp, 16))
+        glyphs.append(char)
+        offset = (int(y) * 512 + int(x)) * 4
+        if not char.isspace():
+            require(any(pixels[offset + row * 2048 + col * 4]
+                        for row in range(14) for col in range(14)), f"blank glyph {char}")
+    require(glyphs == sorted(set(glyphs)), "glyph table must be sorted and unique")
+    require(not used.difference(glyphs), f"missing glyphs {used.difference(glyphs)}")
+    if game.startswith("zelda-adventures-"):
+        require((folder / "za_menu_zh.rgba").stat().st_size == 640 * 480 * 4, "PAL menu size")
+    if game.startswith(("link-", "zelda-wand-")):
+        # Mirror the 300-sector gap used by cdfm.c. The remaining group has music only.
+        previous, expected = -301, 1
+        groups = Counter()
+        for sector, (ordinal,) in enumerate(struct.iter_unpack("<I", (folder / "voice_map.bin").read_bytes())):
+            if not ordinal:
+                continue
+            require(ordinal == expected, f"voice index at sector {sector}")
+            if sector - previous > 300:
+                group = f"voice:{sector}"
+            groups[group] += 1
+            previous, expected = sector, expected + 1
+        music = "voice:76500" if game.startswith("link-") else "voice:88500"
+        require(set(groups) == set(ends) | {music} and music not in ends, "voice groups")
+        for key, end in ends.items():
+            require(end <= groups[key] * 4032 / 18900 + 0.01, f"overrun {key}")
+    print(f"{game}: {count} subtitles, {len(ui)} UI entries, {len(glyphs)} glyphs")
+
+
+def bps_number(data):
+    value, shift = 0, 1
+    for byte in data:
+        value += (byte & 127) * shift
+        if byte & 128:
+            return value
+        shift <<= 7
+        value += shift
+    raise ValueError("truncated BPS integer")
+
+
+def check_deltas():
+    folder = ROOT.parent / "fan-remakes"
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    files = [(folder / p["patch"], p["patch_sha256"]) for p in manifest["patches"]]
+    files += [(folder / "ZAR_Localization" / p["relpath"], p["sha256"])
+              for p in manifest["zar_localization_files"]]
+    for path, digest in files:
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, str(path))
+    print(f"GameMaker: {len(files)} files verified")
+    for suffix in ("", "_DMG"):
+        path = ROOT.parent / "gb-gbc-demake" / f"Zeldas_Adventure_DX_v2.2.0_CN{suffix}_fixed.bps"
+        patch = path.read_bytes()
+        require(patch[:4] == b"BPS1", path.name)
+        data = iter(patch[4:-12])
+        require(bps_number(data) == bps_number(data) == 2097152, "BPS source/target size")
+        require(zlib.crc32(patch[:-4]) == int.from_bytes(patch[-4:], "little"), "BPS checksum")
+        print(f"{path.name}: header and CRC verified")
+
+
+if __name__ == "__main__":
+    require((ROOT / "gpu_preference.h").is_file(), "missing shared DXGI selector")
+    for name in BASES.values():
+        check_static(name)
+    check_deltas()

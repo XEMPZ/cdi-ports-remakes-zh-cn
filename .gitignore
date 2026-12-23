@@ -13,3 +13,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Sector ordinals only, no audio or disc data
+!patches/static-recomp/link-faces-of-evil-static-recomp/voice_map.bin
+!patches/static-recomp/zelda-wand-of-gamelon-static-recomp/voice_map.bin

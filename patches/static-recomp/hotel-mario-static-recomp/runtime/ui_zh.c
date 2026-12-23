@@ -94,12 +94,24 @@ static void sample_plane(uint32_t plane, int x, int y, uint8_t out[6]) {
 
 void ui_zh_clear_all(void) { memset(labels, 0, sizeof labels); }
 
-/* Intercept alphablit (f_100890): d0=plane, d1=dest_ptr, 4(sp)=str, 8(sp)=flag */
+/* Intercept alphablit (f_100890): d0=font_buf (572(a2)), d1=dest_ptr in Plane A, 4(sp)=str, 8(sp)=flag */
 int ui_zh_hotel_alphablit(void) {
-    uint32_t plane = D(0);
+    extern uint32_t game_struct(void);
     uint32_t dest = D(1);
     uint32_t sp = RL(A(7) + 4);
-    if (dest < plane || dest >= plane + 384u * 240u || sp >= MEM_SIZE) return 0;
+    if (sp >= MEM_SIZE) return 0;
+    uint32_t plane = 0;
+    uint32_t g = game_struct();
+    if (g) {
+        uint32_t pa = RL(g + 108);
+        uint32_t pb = RL(g + 112);
+        /* bonus() draws via the current destination at +128. */
+        uint32_t target = RL(g + 128);
+        if (target && dest - target < 384u * 240u) plane = target;
+        else if (dest >= pa && dest < pa + 384u * 240u) plane = pa;
+        else if (dest >= pb && dest < pb + 384u * 240u) plane = pb;
+    }
+    if (!plane) return 0;
     char s[96];
     int i = 0;
     while (i < 95 && sp + i < MEM_SIZE && RAM[sp + i]) {
@@ -114,7 +126,9 @@ int ui_zh_hotel_alphablit(void) {
     int y = (int)(off / 384u);
     const char *zh = ui_zh_lookup(s);
     log_once(s, x, y, plane);
-    if (!zh) return 0;
+    if (!zh || getenv("CDI_NO_UI_ZH")) return 0;
+    /* The title page has its own localized layout, including the cursor. */
+    if (!strcmp(s, "NEW") || !strcmp(s, "RESTORE")) return 0;
 
     int slot = -1;
     for (int k = 0; k < MAX_LABELS; k++) {
@@ -146,9 +160,9 @@ static void translate_osd(const char *src, char *dst, size_t n) {
     char s[64];
     if (sscanf(src, "Saved slot %d", &slot) == 1) snprintf(dst, n, "已保存至槽位 %d", slot);
     else if (sscanf(src, "Loaded slot %d", &slot) == 1) snprintf(dst, n, "已读取槽位 %d", slot);
-    else if (sscanf(src, "Slot %d is empty", &slot) == 1) snprintf(dst, n, "槽位 %d 为空", slot);
-    else if (sscanf(src, "Slot %d: save failed", &slot) == 1) snprintf(dst, n, "槽位 %d 保存失败", slot);
-    else if (sscanf(src, "Slot %d: not a valid save", &slot) == 1) snprintf(dst, n, "槽位 %d 存档无效", slot);
+    else if ((strstr(src, " is empty") && sscanf(src, "Slot %d", &slot) == 1)) snprintf(dst, n, "槽位 %d 为空", slot);
+    else if ((strstr(src, ": save failed") && sscanf(src, "Slot %d", &slot) == 1)) snprintf(dst, n, "槽位 %d 保存失败", slot);
+    else if ((strstr(src, ": not a valid save") && sscanf(src, "Slot %d", &slot) == 1)) snprintf(dst, n, "槽位 %d 存档无效", slot);
     else if (strstr(src, "(empty)") && sscanf(src, "Slot %d", &slot) == 1) snprintf(dst, n, "当前槽位 %d（空）", slot);
     else if (sscanf(src, "Slot %d", &slot) == 1) snprintf(dst, n, "当前槽位 %d", slot);
     else if (!strcmp(src, "Can't save now")) snprintf(dst, n, "当前无法保存");
@@ -223,6 +237,16 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
     if (scale > 8.0f) scale = 8.0f;
 
     if (getenv("CDI_NO_UI_ZH")) return;
+    extern int g_hotel_hud;
+    if (g_hotel_hud) {
+        float hs = dst_h / 480.0f;
+        if (hs < 1.0f) hs = 1.0f;
+        uint32_t orange = ui_rgba(255, 164, 28, 255), black = ui_rgba(0, 0, 0, 255);
+        text_fn(dst_x + 34*sx, dst_y + 20*sy, hs, orange, black, "关卡", 1, 45*sx);
+        text_fn(dst_x + 126*sx, dst_y + 28*sy, hs, orange, black, "时间", 1, 33*sx);
+        if (g_hotel_hud == 2)
+            text_fn(dst_x + 34*sx, dst_y + 28*sy, hs, ui_rgba(255, 84, 84, 255), black, "马里奥", 1, 43*sx);
+    }
     if (g_hotel_menu_mode == 1) {
         draw_hotel_title_zh(dst_x, dst_y, dst_w, dst_h, text_fn);
     } else if (g_hotel_menu_mode == 2) {
@@ -237,6 +261,13 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
         int diff = 0;
         for (int k = 0; k < 6; k++) if (cur[k] != L->bg_sig[k]) diff++;
         if (diff >= 3) { L->active = 0; continue; }
+        if (!strcmp(L->zh, "马里奥") || !strcmp(L->zh, "路易吉") ||
+            !strcmp(L->zh, "关卡完成")) {
+            text_fn(dst_x, dst_y + L->y * sy, scale,
+                    ui_rgba(255, 244, 140, 255), ui_rgba(0, 0, 0, 255), L->zh, 1, dst_w);
+            continue;
+        }
+        if (g_hotel_menu_mode) continue;
         float lx = dst_x + L->x * sx;
         float ly = dst_y + L->y * sy;
         text_fn(lx, ly, scale, ui_rgba(255, 244, 140, 255), ui_rgba(0, 0, 0, 255), L->zh, 0, 0);

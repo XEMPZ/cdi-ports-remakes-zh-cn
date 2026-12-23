@@ -1,13 +1,15 @@
 # 《Zelda's Adventure DX v2.2.0》简体中文版 QA 测试报告（v4 最终版）
 
+> 下列 BPS 大小及哈希已更新。新版用 Floating IPS 重建并回放，目标 ROM 与原 v4 中文版逐字节一致。详见[八作回归记录](回归测试.md)。
+
 - 日期：2026-12-22
 - 工程：`project/gbstudio`（GB Studio 4.1.2 + 自定义 12×12 C 字库引擎；`project_dmg` 仅 `settings.colorMode="mono"` 不同）
 - 测试工具：**MesenCE 2.2.1-CN**（GBC / DMG 双模式实测与原生 `.mss` 回载校验） + `qa_report/scripts/static_audit.py`
 - 正式产物（v4）：
   - GBC：`build/Zeldas_Adventure_DX_v2.2.0_CN_fixed.gbc`（SHA-256：`280F0A83B4BD11644F4930426C0E85D2520AAC88C4F92F3A0AA0E6392CAEFE62`）
   - DMG：`build/Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.gb`（SHA-256：`195D80C11DD49646DAE801A955DA3C14CE9D92DFED3DD5E4F4A14D596E71D59B`）
-  - GBC BPS：`qa_report/patches/Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（1,917,948 字节，SHA-256：`2E2F9C7443383CBF5A7CF310CB51C1C48B9979CA9115639406BA4711E989525B`，回放 `2097152 / 2097152` 一致）
-  - DMG BPS：`qa_report/patches/Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（1,702,400 字节，SHA-256：`26D72C843FC71A1E7BC5700F435858B52C072A2F51F7944A9BAB8682C6766BFF`，回放 `2097152 / 2097152` 一致）
+  - GBC BPS：`patches/gb-gbc-demake/Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（204,080 字节，SHA-256：`F539274B9F66C60A32FBB2F55D3ECA4599D2179EC96302B1CEBB381237C94237`，回放 `2097152 / 2097152` 一致）
+  - DMG BPS：`patches/gb-gbc-demake/Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（207,616 字节，SHA-256：`4BB23C5F06A87210B5999C263061FABB538A9D7C39EFF974991E2CF2414FFF7F`，回放 `2097152 / 2097152` 一致）
 - 结论摘要：
   - 静态全量扫描：**P0=0、P1=0、P2=0**，`stale_encoding=0`（4,924 资源，含 `*_zh` 全量码表校验）。
   - MesenCE 2.2.1-CN 动态实测：**GBC/DMG 启动 → 仿原版木牌“简体中文” → 标题选项 → 新游戏 → 力量祭坛拾取魔杖与单页实时对话 → 装备魔杖 → `inventory_zh` → `save_options_zh` → “游戏进度已保存。” → 冷启动 SRAM 读档往返（保留魔杖） → 英文模式隔离** 全部通过。

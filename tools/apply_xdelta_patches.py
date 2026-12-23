@@ -43,11 +43,25 @@ def main() -> int:
     if not args.src.is_dir():
         print(f"ERROR: source dir not found: {args.src}", file=sys.stderr)
         return 1
+    src, dst = args.src.resolve(), args.dst.resolve()
+    if src == dst or src in dst.parents or dst in src.parents:
+        ap.error("源目录和输出目录必须独立，不能相同或互相嵌套")
+    if dst.exists() and (not dst.is_dir() or any(dst.iterdir())):
+        ap.error("请指定空的输出目录，以免覆盖已有文件")
     if not shutil.which(args.xdelta) and not Path(args.xdelta).exists():
         print(f"ERROR: xdelta3 not found ({args.xdelta}). Install via `scoop install xdelta` or pass --xdelta.", file=sys.stderr)
         return 1
 
     entries = [p for p in manifest["patches"] if p["game"] == target_game]
+    if not entries:
+        ap.error("清单中没有对应的补丁")
+    checks = [(patch_dir / e["patch"], e["patch_sha256"]) for e in entries]
+    if args.game == "ZAR":
+        checks.extend((patch_dir / "ZAR_Localization" / e["relpath"], e["sha256"])
+                      for e in manifest["zar_localization_files"])
+    for path, digest in checks:
+        if not path.is_file() or sha256_file(path) != digest:
+            ap.error(f"补丁文件缺失或 SHA-256 不符: {path}")
     for e in entries:
         src_file = args.src / e["file"]
         if not src_file.exists():
@@ -58,9 +72,8 @@ def main() -> int:
             print(f"ERROR: SHA-256 mismatch for {src_file}\n  got:      {got}\n  expected: {e['base_sha256']}", file=sys.stderr)
             return 3
 
-    if args.src.resolve() != args.dst.resolve():
-        print(f"Copying {args.src} -> {args.dst} ...")
-        shutil.copytree(args.src, args.dst, dirs_exist_ok=True)
+    print(f"Copying {args.src} -> {args.dst} ...")
+    shutil.copytree(args.src, args.dst, dirs_exist_ok=True)
 
     for e in entries:
         src_file = args.src / e["file"]
@@ -80,7 +93,10 @@ def main() -> int:
         shutil.copytree(loc_src, loc_dst, dirs_exist_ok=True)
         print(f"Copied ZAR Localization files -> {loc_dst}")
 
-    print("DONE! Remember to set language=\"6\" in %LOCALAPPDATA%\\{FOER,WOGR}\\language.ini (for FOER/WOGR).")
+    if args.game == "ZAR":
+        print("完成。请在设置中选择简体中文并开启字幕。")
+    else:
+        print(f'完成。请在 %LOCALAPPDATA%/{args.game}/language.ini 的 [settings] 下设置 language="6"。')
     return 0
 
 if __name__ == "__main__":

@@ -17,8 +17,9 @@
 #include <string.h>
 
 typedef struct {
-    char key[96];              /* "*" or "<file>:<sector>" */
-    int relative;              /* 1 = seconds from stream start */
+    char key[96];              /* "*", "voice", "voice:<grp_sec>", or "<file>:<sector>" */
+    int relative;              /* 1 = seconds from stream/group start */
+    int grp_sec;               /* >=0 for "voice:<grp_sec>", -1 otherwise */
     double a, b;               /* relative seconds */
     unsigned long long fa, fb; /* absolute fields */
     char *text;
@@ -61,6 +62,7 @@ void subtitle_load(const char *path) {
         Sub *s = &subs[nsubs++];
         snprintf(s->key, sizeof s->key, "%s", key);
         s->relative = strcmp(key, "*") != 0;
+        s->grp_sec = (strncmp(key, "voice:", 6) == 0) ? (int)strtol(key + 6, NULL, 10) : -1;
         s->a = a; s->b = b;
         s->fa = (unsigned long long)a; s->fb = (unsigned long long)b;
         s->text = strdup(p);
@@ -70,12 +72,17 @@ void subtitle_load(const char *path) {
 }
 
 const char *subtitle_at(unsigned long long field) {
-    /* voice-track entries first: they follow the dialogue wherever it plays */
-    double vt = audio_voice_time();
-    if (vt > 0.0) {
+    /* group-scoped voice-track entries first: zero cross-cutscene bleed */
+    int pvid = 0; double pvt = 0.0;
+    if (audio_voice_pos(&pvid, &pvt) && pvid > 0) {
+        int grp_sec = pvid - 1;
         for (int i = 0; i < nsubs; i++)
-            if (subs[i].relative && !strcmp(subs[i].key, "voice") && vt >= subs[i].a && vt < subs[i].b)
+            if (subs[i].relative && subs[i].grp_sec == grp_sec && pvt >= subs[i].a && pvt < subs[i].b)
                 return subs[i].text;
+        for (int i = 0; i < nsubs; i++)
+            if (subs[i].relative && subs[i].grp_sec < 0 && !strcmp(subs[i].key, "voice") && pvt >= subs[i].a && pvt < subs[i].b)
+                return subs[i].text;
+        return NULL;
     }
     char name[64];
     unsigned sector = 0;

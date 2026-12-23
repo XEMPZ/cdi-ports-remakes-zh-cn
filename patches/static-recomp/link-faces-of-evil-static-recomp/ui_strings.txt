@@ -1,5 +1,5 @@
 # Link: The Faces of Evil — UI 字符串中英映射表 (UTF-8, Tab 分隔: 英文\t中文)
-The Faces Of Evil	邪恶之面
+The Faces Of Evil	邪恶之颜
 Game Menu	游戏菜单
 Start Game	开始游戏
 Load Game	读取进度
@@ -21,11 +21,46 @@ Please Clean	请清洁
 Your Disc	你的光盘
 Continue?	是否继续？
 Locked	已锁定
+Locked!	已锁定！
+Not Enough	卢比不足
 Rubies	卢比
-Bombs	炸弹
+Rubies!	卢比！
+# 道具名称（含双行合并键）
+Crystal	水晶
+Ice	寒冰
+Ice Crystal	冰之水晶
+Diamond	钻石
+Fire	火焰
+Fire Diamond	火焰钻石
+Reflection	反射
+Crystal of Reflection	反射水晶
+Vision	洞察
+of Vision	洞察水晶
+Crystal of Vision	洞察水晶
+Berries	浆果
+Grapple	抓钩
+Grapple Berries	抓钩浆果
+Necklace	项链
+(empty)	（空）
+Canteen	水壶
+Koridai	科里代
+Book of	科里代
+Book of Koridai	科里代之书
+Glove	手套
+Power	力量
+Power Glove	力量手套
 Ropes	绳子
+Bombs	炸弹
+Snowballs	雪球
+Firestones	火石
+Bell	铃铛
+Helmet	头盔
+Winged	带翼
+Winged Helmet	带翼头盔
+Lantern	提灯
+Magic	魔法
+Magic Lantern	魔法提灯
 Oil	灯油
-Lantern	灯笼
 Lamp	油灯
 Sword	宝剑
 Shield	盾牌
@@ -33,3 +68,7 @@ Bread	面包
 Water of Life	生命之水
 Heart	心
 Hearts	生命值
+
+Crystal of	水晶
+Lantern of Vision	洞察提灯
+Canteen (empty)	空水壶

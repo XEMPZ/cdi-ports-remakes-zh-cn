@@ -71,7 +71,18 @@ extern int g_voice_ch;         /* channel of zelda_voice.rtf being played, 0 = n
 extern double g_voice_time;    /* seconds into that channel's stream */
 
 const char *subtitle_at(unsigned long long field) {
-    if (g_voice_ch) {
+    int pch = 0;
+    double pvt = 0.0;
+    if (host_audio_played_voice(&pch, &pvt)) {
+        if (pch > 0) {
+            char key[16];
+            snprintf(key, sizeof key, "voice%d", pch);
+            for (int i = 0; i < nsubs; i++)
+                if (subs[i].relative && !strcmp(subs[i].key, key) &&
+                    pvt >= subs[i].a && pvt < subs[i].b)
+                    return subs[i].text;
+        }
+    } else if (g_voice_ch) {
         char key[16];
         snprintf(key, sizeof key, "voice%d", g_voice_ch);
         for (int i = 0; i < nsubs; i++)

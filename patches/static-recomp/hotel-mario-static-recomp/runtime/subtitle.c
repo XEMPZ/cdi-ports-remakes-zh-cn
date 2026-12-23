@@ -71,7 +71,17 @@ extern double g_voice_ft;
 extern char g_voice_file[32];
 
 const char *subtitle_at(unsigned long long field) {
-    if (g_voice_file[0]) {
+    int pvid = 0;
+    double pvt = 0.0;
+    if (host_audio_played_voice(&pvid, &pvt)) {
+        const char *fname = cdfm_voice_name(pvid);
+        if (fname && fname[0]) {
+            for (int i = 0; i < nsubs; i++)
+                if (subs[i].relative && !strcmp(subs[i].key, fname) &&
+                    pvt >= subs[i].a && pvt < subs[i].b)
+                    return subs[i].text;
+        }
+    } else if (g_voice_file[0]) {
         for (int i = 0; i < nsubs; i++)
             if (subs[i].relative && !strcmp(subs[i].key, g_voice_file) &&
                 g_voice_ft >= subs[i].a && g_voice_ft < subs[i].b)

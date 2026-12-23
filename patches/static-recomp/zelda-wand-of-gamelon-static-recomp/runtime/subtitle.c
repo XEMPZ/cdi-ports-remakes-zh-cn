@@ -14,8 +14,9 @@
 #include <string.h>
 
 typedef struct {
-    char key[16];
-    int relative;              /* 1 = seconds on the voice track */
+    char key[24];
+    int relative;              /* 1 = seconds on the voice track / group */
+    int grp_sec;               /* >=0 for "voice:<grp_sec>", -1 otherwise */
     double a, b;               /* voice seconds */
     unsigned long long fa, fb; /* absolute fields */
     char *text;
@@ -33,9 +34,9 @@ void subtitle_load(const char *path) {
         while (*p == ' ' || *p == '\t') p++;
         if (*p == '#' || *p == '\r' || *p == '\n' || !*p) continue;
 
-        char key[16] = {0};
+        char key[24] = {0};
         int k = 0;
-        while (*p && *p != ' ' && *p != '\t' && k < 15) key[k++] = *p++;
+        while (*p && *p != ' ' && *p != '\t' && k < 23) key[k++] = *p++;
         if (!k) continue;
         while (*p == ' ' || *p == '\t') p++;
 
@@ -57,7 +58,8 @@ void subtitle_load(const char *path) {
         }
         Sub *s = &subs[nsubs++];
         snprintf(s->key, sizeof s->key, "%s", key);
-        s->relative = strcmp(key, "voice") == 0;
+        s->grp_sec = (strncmp(key, "voice:", 6) == 0) ? (int)strtol(key + 6, NULL, 10) : -1;
+        s->relative = (strcmp(key, "voice") == 0) || (s->grp_sec >= 0);
         s->a = a; s->b = b;
         s->fa = (unsigned long long)a; s->fb = (unsigned long long)b;
         s->text = strdup(p);
@@ -67,11 +69,16 @@ void subtitle_load(const char *path) {
 }
 
 const char *subtitle_at(unsigned long long field) {
-    double vt = audio_voice_time();
-    if (vt > 0.0) {
+    int pvid = 0; double pvt = 0.0;
+    if (audio_voice_pos(&pvid, &pvt) && pvid > 0) {
+        int grp_sec = pvid - 1;
         for (int i = 0; i < nsubs; i++)
-            if (subs[i].relative && vt >= subs[i].a && vt < subs[i].b)
+            if (subs[i].relative && subs[i].grp_sec == grp_sec && pvt >= subs[i].a && pvt < subs[i].b)
                 return subs[i].text;
+        for (int i = 0; i < nsubs; i++)
+            if (subs[i].relative && subs[i].grp_sec < 0 && pvt >= subs[i].a && pvt < subs[i].b)
+                return subs[i].text;
+        return NULL;
     }
     for (int i = 0; i < nsubs; i++)
         if (!subs[i].relative && field >= subs[i].fa && field < subs[i].fb)

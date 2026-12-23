@@ -1,0 +1,7 @@
+patches/static-recomp/**/changes.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
+*.rgba binary
+voice_map.bin binary
+*.bps binary
+*.xdelta binary
+# Preserve exact manifest bytes for both Git checkouts and GitHub ZIP archives.
+patches/fan-remakes/ZAR_Localization/*.json -text whitespace=cr-at-eol

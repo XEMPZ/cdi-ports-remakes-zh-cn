@@ -81,40 +81,91 @@ static uint32_t sample_fb(const uint32_t *fb, int fw, int fh, float u, float v) 
     return fb[y * fw + x];
 }
 
-static int is_za_file_menu(const uint32_t *fb, int fw, int fh) {
-    if (!fb || fw < 384 || fh < 200) return 0;
+/* Scale-invariant stone-tablet menu detector: tracks CD-i ICF fade-in and fade-out
+   so dimmed frames never flash back to the English buttons before/after entering. */
+static float detect_za_menu_fade(const uint32_t *fb, int fw, int fh) {
+
+    if (!fb || fw < 384 || fh < 200) { return 0.0f; }
+
+    /* A moving sword can cover one point inside the window. */
+    if (!near_rgb(sample_fb(fb, fw, fh, 0.0200f, 0.5000f), 0, 0, 0, 24) ||
+        (!near_rgb(sample_fb(fb, fw, fh, 0.6500f, 0.3300f), 0, 0, 0, 24) &&
+         !near_rgb(sample_fb(fb, fw, fh, 0.6500f, 0.4400f), 0, 0, 0, 24))) {
+            return 0.0f;
+    }
+
+    static const struct { float u, v; int r, g, b; } lm[7] = {
+        { 0.0781f, 0.1250f, 192, 182, 163 },
+        { 0.5000f, 0.1354f, 192, 173, 144 },
+        { 0.1562f, 0.3125f, 211, 211, 192 },
+        { 0.5000f, 0.5208f, 124, 124, 105 },
+        { 0.9297f, 0.1354f, 255, 255, 255 },
+        { 0.5000f, 0.7396f, 255, 255, 255 },
+        { 0.8250f, 0.5833f, 230, 182, 124 },
+    };
+    float ratios[7];
+    int pr[7], pg[7], pb[7], max_ch = 0;
+    for (int i = 0; i < 7; i++) {
+        uint32_t px = sample_fb(fb, fw, fh, lm[i].u, lm[i].v);
+        pr[i] = (px >> 16) & 0xFF;
+        pg[i] = (px >> 8) & 0xFF;
+        pb[i] = px & 0xFF;
+        if (pr[i] > max_ch) max_ch = pr[i];
+        if (pg[i] > max_ch) max_ch = pg[i];
+        if (pb[i] > max_ch) max_ch = pb[i];
+        ratios[i] = (float)(pr[i] + pg[i] + pb[i]) / (float)(lm[i].r + lm[i].g + lm[i].b);
+    }
+    if (max_ch < 9) { return 0.0f; }
+
+    /* Median brightness ratio (immune to cursor overlapping any single landmark). */
+    float sr[7];
+    memcpy(sr, ratios, sizeof sr);
+    for (int i = 0; i < 6; i++)
+        for (int j = i + 1; j < 7; j++)
+            if (sr[j] < sr[i]) { float t = sr[i]; sr[i] = sr[j]; sr[j] = t; }
+    float fade = sr[3];
+    if (fade < 0.03f) { return 0.0f; }
+    if (fade > 1.0f) fade = 1.0f;
+
+    int tol = (int)(45.0f * fade + 6.0f);
+    if (tol < 7) tol = 7;
     int hits = 0;
-    /* Stone frame corners + bright white buttons + tan Exit scroll + pure black save window */
-    if (near_rgb(sample_fb(fb, fw, fh, 0.0781f, 0.1250f), 188, 181, 163, 45)) hits++;
-    if (near_rgb(sample_fb(fb, fw, fh, 0.5000f, 0.1354f), 219, 207, 184, 45)) hits++;
-    if (near_rgb(sample_fb(fb, fw, fh, 0.1562f, 0.3125f), 221, 219, 200, 45)) hits++;
-    if (near_rgb(sample_fb(fb, fw, fh, 0.5000f, 0.5208f), 118, 118, 93, 45)) hits++;
-    if (near_rgb(sample_fb(fb, fw, fh, 0.9297f, 0.1354f), 210, 210, 197, 45)) hits++;
-    if (near_rgb(sample_fb(fb, fw, fh, 0.5000f, 0.7396f), 255, 254, 251, 45)) hits++;
-    if (near_rgb(sample_fb(fb, fw, fh, 0.8250f, 0.5833f), 218, 177, 126, 48)) hits++;
-    /* Pure black inside upper-right of the save box */
-    if (near_rgb(sample_fb(fb, fw, fh, 0.65f, 0.33f), 0, 0, 0, 22)) hits++;
-    return hits >= 7;
+    for (int i = 0; i < 7; i++) {
+        int er = (int)(lm[i].r * fade);
+        int eg = (int)(lm[i].g * fade);
+        int eb = (int)(lm[i].b * fade);
+        if (abs(pr[i] - er) <= tol && abs(pg[i] - eg) <= tol && abs(pb[i] - eb) <= tol)
+            hits++;
+    }
+    const int need = 6;
+    return hits >= need ? fade : 0.0f;
+}
+
+float ui_zh_za_menu_fade(const uint32_t *fb, int fw, int fh) {
+    return detect_za_menu_fade(fb, fw, fh);
 }
 
 int ui_zh_is_za_menu(const uint32_t *fb, int fw, int fh) {
-    return is_za_file_menu(fb, fw, fh);
+    return detect_za_menu_fade(fb, fw, fh) > 0.0f;
 }
 
 static void draw_za_cursor_overlay(float dst_x, float dst_y, float dst_w, float dst_h,
                                    const uint32_t *fb, int fw, int fh,
                                    float u0, float v0, float u1, float v1,
-                                   UiRectFn rect_fn) {
+                                   float fade, UiRectFn rect_fn) {
     /* Re-stamp bright yellow X/wand cursor pixels over localized button text */
     int x0 = (int)(u0 * fw), x1 = (int)(u1 * fw);
     int y0 = (int)(v0 * fh), y1 = (int)(v1 * fh);
+    int rmin = (int)(195.0f * fade); if (rmin < 28) rmin = 28;
+    int gmin = (int)(180.0f * fade); if (gmin < 24) gmin = 24;
+    int bmax = (int)(115.0f * fade + 10.0f);
     float pw = dst_w / fw * 2.0f + 0.5f;
     float ph = dst_h / fh + 0.5f;
     for (int y = y0; y <= y1; y++) {
         for (int x = x0; x <= x1; x += 2) {
             uint32_t p = fb[y * fw + x];
             int r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
-            if (r > 195 && g > 180 && b < 115) {
+            if (r > rmin && g > gmin && b < bmax && b <= 3) {
                 rect_fn(dst_x + (float)x / fw * dst_w,
                         dst_y + (float)y / fh * dst_h, pw, ph, ui_rgba(r, g, b, 255));
             }
@@ -123,11 +174,21 @@ static void draw_za_cursor_overlay(float dst_x, float dst_y, float dst_w, float 
 }
 
 static void draw_za_file_menu(float dst_x, float dst_y, float dst_w, float dst_h,
-                              const uint32_t *fb, int fw, int fh,
+                              const uint32_t *fb, int fw, int fh, float fade,
                               UiRectFn rect_fn, UiTextFn text_fn) {
+    static const char *slot_cache[3];
+    static const char *slot_cand[3];
+    static int slot_cand_cnt[3];
+    static int slot_miss[3];
     float scale = (float)((int)(dst_h / 240.0f));
     if (scale < 1.0f) scale = 1.0f;
     if (scale > 8.0f) scale = 8.0f;
+    int rth = (int)(140.0f * fade); if (rth < 12) rth = 12;
+    int gth = (int)(110.0f * fade); if (gth < 9) gth = 9;
+    int bth = (int)(90.0f * fade + 12.0f);
+    int out_r = (int)(244.0f * fade);
+    int out_g = (int)(206.0f * fade);
+    int out_b = (int)(52.0f * fade);
 
     /* 1. Save slots inside pure-black window (x=126..514, y=115..242 in 640x480) */
     struct { float y0, y1; int row; } slots[3] = {
@@ -138,40 +199,88 @@ static void draw_za_file_menu(float dst_x, float dst_y, float dst_w, float dst_h
     for (int s = 0; s < 3; s++) {
         int x0 = (int)(0.245f * fw), x1 = (int)(0.580f * fw);
         int y0 = (int)(slots[s].y0 * fh), y1 = (int)(slots[s].y1 * fh);
-        int gold_px = 0, min_x = x1, max_x = x0;
+        int wmax = x1 - x0 + 1;
+        unsigned char col_hit[512] = {0};
+        if (wmax > 512) wmax = 512;
+        int gold_px = 0;
         for (int y = y0; y <= y1; y++) {
-            for (int x = x0; x <= x1; x++) {
+            for (int x = x0; x < x0 + wmax; x++) {
                 uint32_t p = fb[y * fw + x];
                 int r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
-                if (r > 140 && g > 110 && b < 90) {
+                if (r > rth && g > gth && b < bth && r * 10 >= g * 8 && g * 10 >= b * 14) {
                     gold_px++;
-                    if (x < min_x) min_x = x;
-                    if (x > max_x) max_x = x;
+                    col_hit[x - x0] = 1;
                 }
             }
         }
-        if (gold_px < 15) continue;
-        /* Distinguish 'EMPTY' (solid vertical stem on upper-left of 'E') vs 'ZELDA' (open upper-left of 'Z') */
-        int sx0 = min_x;
-        int sx1 = min_x + (int)(0.006f * fw);
-        if (sx1 <= sx0) sx1 = sx0 + 1;
-        if (sx1 >= fw) sx1 = fw - 1;
-        int sy0 = y0 + (int)((y1 - y0) * 0.15f);
-        int sy1 = y0 + (int)((y1 - y0) * 0.60f);
-        int stem = 0, area = 0;
-        for (int y = sy0; y <= sy1; y++) {
-            for (int x = sx0; x <= sx1; x++) {
-                uint32_t p = fb[y * fw + x];
-                area++;
-                if (((p >> 16) & 0xFF) > 130 && ((p >> 8) & 0xFF) > 100 && (p & 0xFF) < 95)
-                    stem++;
+        if (gold_px < 12) {
+            if (fade >= 0.45f && ++slot_miss[s] >= 4) {
+                slot_cache[s] = NULL; slot_cand[s] = NULL; slot_cand_cnt[s] = 0;
+            }
+            if (!slot_cache[s]) continue;
+        } else {
+            slot_miss[s] = 0;
+        }
+        /* Isolate the leftmost contiguous word cluster (ignore any sword cursor to the right!) */
+        int c_start = -1, c_end = -1, gap = 0;
+        int max_gap = (int)(0.028f * fw);
+        if (max_gap < 8) max_gap = 8;
+        for (int i = 0; i < wmax; i++) {
+            if (col_hit[i]) {
+                if (c_start < 0) c_start = i;
+                c_end = i;
+                gap = 0;
+            } else if (c_start >= 0 && ++gap >= max_gap) {
+                break;
             }
         }
-        float fill = area > 0 ? (float)stem / (float)area : 0.0f;
-        float span = (float)(max_x - min_x) / (float)fw;
         const char *label = NULL;
-        if (fill >= 0.35f && span >= 0.16f && span <= 0.24f) label = "空存档";
-        else if (fill <= 0.22f && span >= 0.14f && span <= 0.22f) label = "塞尔达";
+        if (gold_px >= 12 && c_start >= 0 && c_end > c_start) {
+            int min_x = x0 + c_start;
+            /* Distinguish 'EMPTY' (solid vertical stem on upper-left of 'E') vs 'ZELDA' (open upper-left of 'Z') */
+            int sx0 = min_x;
+            int sx1 = min_x + (int)(0.006f * fw);
+            if (sx1 <= sx0) sx1 = sx0 + 1;
+            if (sx1 >= fw) sx1 = fw - 1;
+            int sy0 = y0 + (int)((y1 - y0) * 0.15f);
+            int sy1 = y0 + (int)((y1 - y0) * 0.60f);
+            int stem = 0, area = 0;
+            int srth = (int)(130.0f * fade); if (srth < 10) srth = 10;
+            int sgth = (int)(100.0f * fade); if (sgth < 8) sgth = 8;
+            int sbth = (int)(95.0f * fade + 12.0f);
+            for (int y = sy0; y <= sy1; y++) {
+                for (int x = sx0; x <= sx1; x++) {
+                    uint32_t p = fb[y * fw + x];
+                    int r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
+                    area++;
+                    if (r > srth && g > sgth && b < sbth)
+                        stem++;
+                }
+            }
+            float fill = area > 0 ? (float)stem / (float)area : 0.0f;
+            float span = (float)(c_end - c_start) / (float)fw;
+            if (span >= 0.14f && span <= 0.25f) {
+                if (fill >= 0.35f) label = "空存档";
+                else if (fill <= 0.22f) label = "塞尔达";
+            }
+        }
+        /* Debounce slot classification (6 stable frames) so sword cursor overlap never flips 塞尔达 <-> 空存档 */
+        if (label) {
+            if (!slot_cache[s]) {
+                slot_cache[s] = label;
+                slot_cand[s] = label;
+                slot_cand_cnt[s] = 1;
+            } else if (label == slot_cache[s]) {
+                slot_cand[s] = label;
+                slot_cand_cnt[s] = 0;
+            } else if (label == slot_cand[s]) {
+                if (fade >= 0.45f && ++slot_cand_cnt[s] >= 6) { slot_cache[s] = label; slot_cand_cnt[s] = 0; }
+            } else {
+                slot_cand[s] = label;
+                slot_cand_cnt[s] = 1;
+            }
+        }
+        label = slot_cache[s];
         if (!label) continue;
         /* Mask out original English gold text cleanly with pure black */
         float mx = dst_x + 0.245f * dst_w;
@@ -180,7 +289,7 @@ static void draw_za_file_menu(float dst_x, float dst_y, float dst_w, float dst_h
         float mh = (slots[s].y1 - slots[s].y0 + 0.016f) * dst_h;
         rect_fn(mx, my, mw, mh, ui_rgba(0, 0, 0, 255));
         text_fn(dst_x + 0.252f * dst_w, dst_y + (slots[s].y0 - 0.002f) * dst_h,
-                scale, ui_rgba(244, 206, 52, 255), ui_rgba(0, 0, 0, 255), label, 0, 0);
+                scale, ui_rgba(out_r, out_g, out_b, 255), ui_rgba(0, 0, 0, 255), label, 0, 0);
     }
 
     /* 2. Stone buttons & Exit scroll are rendered via seamless inpainted RGBA overlay
@@ -195,8 +304,32 @@ static void draw_za_file_menu(float dst_x, float dst_y, float dst_w, float dst_h
     for (int i = 0; i < 5; i++) {
         draw_za_cursor_overlay(dst_x, dst_y, dst_w, dst_h, fb, fw, fh,
                                btn_rects[i][0], btn_rects[i][1],
-                               btn_rects[i][2], btn_rects[i][3], rect_fn);
+                               btn_rects[i][2], btn_rects[i][3], fade, rect_fn);
     }
+}
+
+/* PAL screens fade via a common intensity factor. Use the median so
+   a moving sword cannot set the brightness of the whole translation. */
+static float parchment_fade(const uint32_t *fb, const int points[][5], int n) {
+    float values[8];
+    for (int i = 0; i < n; i++) {
+        const int *p = points[i];
+        uint32_t c = fb[p[1]*768 + p[0]];
+        float v = ((c>>16 & 255) + (c>>8 & 255) + (c & 255)) / (float)(p[2]+p[3]+p[4]);
+        int j = i;
+        while (j > 0 && values[j-1] > v) { values[j] = values[j-1]; j--; }
+        values[j] = v;
+    }
+    float f = values[n/2];
+    if (f < 0.03f || f > 1.08f) return 0;
+    if (f > 1) f = 1;
+    int hits = 0;
+    for (int i = 0; i < n; i++) {
+        const int *p = points[i];
+        hits += near_rgb(fb[p[1]*768+p[0]], (int)(p[2]*f), (int)(p[3]*f),
+                         (int)(p[4]*f), 4+(int)(9*f));
+    }
+    return hits >= n - n/4 ? f : 0;
 }
 
 void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
@@ -208,8 +341,56 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
     if (scale > 8.0f) scale = 8.0f;
 
     if (getenv("CDI_NO_UI_ZH")) return;
-    if (rect_fn && is_za_file_menu(fb, fw, fh)) {
-        draw_za_file_menu(dst_x, dst_y, dst_w, dst_h, fb, fw, fh, rect_fn, text_fn);
+    /* Inventory scrolls. Match the fixed stone frame, independent of the
+       selected item, sword position or save. Coordinates are PAL source pixels. */
+    if (fb && fw == 768 && fh == 280 && rect_fn && text_fn) {
+        static const int stone[][5] = {
+            {50,40,255,255,230}, {50,188,163,163,144}, {718,60,86,76,47},
+            {358,46,38,38,19}, {458,107,173,163,153}, {453,237,221,211,192},
+            {83,176,182,173,153}, {602,120,124,124,105}
+        };
+        float f = parchment_fade(fb, stone, 8);
+        if (f > 0) {
+            static const struct { int x, y, w, h; const char *key; } strips[] = {
+                {112,65,92,28,"Map"}, {566,65,92,28,"Exit"},
+                {118,119,166,10,"TREASURES"}, {112,178,162,10,"WEAPONS"}
+            };
+            float sx = dst_w / fw, sy = dst_h / fh;
+            for (int i = 0; i < 4; i++) {
+                int x = strips[i].x, y = strips[i].y, w = strips[i].w, h = strips[i].h;
+                const char *zh = ui_zh_lookup(strips[i].key);
+                if (!zh) continue;
+                float sz = dst_h / (i < 2 ? 210.0f : 410.0f);
+                rect_fn(dst_x+x*sx, dst_y+y*sy, w*sx, h*sy, ui_rgba((int)(237*f),(int)(193*f),(int)(136*f),255));
+                text_fn(dst_x+x*sx, dst_y+(y+h*0.5f)*sy-7*sz, sz,
+                        ui_rgba((int)(50*f),(int)(22*f),(int)(8*f),255), 0, zh, 1, w*sx);
+                draw_za_cursor_overlay(dst_x,dst_y,dst_w,dst_h,fb,fw,fh,
+                                       (float)x/fw,(float)y/fh,(float)(x+w)/fw,
+                                       (float)(y+h)/fh,f,rect_fn);
+            }
+        }
+    }
+    /* The map title is part of the parchment. Only cover the ink inside
+       the small rolled label when the map and both rollers are present. */
+    if (fb && fw == 768 && fh == 280 && rect_fn && text_fn &&
+        near_rgb(fb[64*fw + 50], 0, 0, 0, 5)) {
+        static const int paper[][5] = {
+            {110,80,239,173,124}, {120,90,163,115,76}, {226,63,239,153,105},
+            {230,87,105,58,38}, {410,54,250,230,211}
+        };
+        float f = parchment_fade(fb, paper, 5);
+        const char *zh = ui_zh_lookup("Tolemac");
+        if (f > 0 && zh) {
+            float sx = dst_w / fw, sy = dst_h / fh;
+            rect_fn(dst_x+125*sx, dst_y+67*sy, 96*sx, 18*sy,
+                    ui_rgba((int)(255*f),(int)(226*f),(int)(199*f),255));
+            text_fn(dst_x+125*sx, dst_y+70*sy, dst_h/360.0f,
+                    ui_rgba((int)(42*f),(int)(19*f),(int)(6*f),255), 0, zh, 1, 96*sx);
+        }
+    }
+    float fade = rect_fn ? detect_za_menu_fade(fb, fw, fh) : 0.0f;
+    if (fade > 0.0f) {
+        draw_za_file_menu(dst_x, dst_y, dst_w, dst_h, fb, fw, fh, fade, rect_fn, text_fn);
     }
 
     const char *osd = ui_zh_get_osd();

@@ -20,29 +20,147 @@ index 860f1cd..6687518 100644
 +  set_source_files_properties(${CMAKE_SOURCE_DIR}/runtime/ui_zh.c ${CMAKE_SOURCE_DIR}/runtime/subtitle.c PROPERTIES COMPILE_OPTIONS "/utf-8")
 +endif()
 diff --git a/runtime/audio.c b/runtime/audio.c
-index 0991bdc..19932b1 100644
+index 0991bdc..4f044ff 100644
 --- a/runtime/audio.c
 +++ b/runtime/audio.c
-@@ -97,8 +97,18 @@ static Ring disc_ring;
+@@ -64,21 +64,25 @@ static int coding_rate(int coding) { return ((coding >> 2) & 3) == 1 ? 18900 : 3
+ /* ---------------------------------------------------------------- streams */
+ typedef struct {
+     int16_t *buf;       /* stereo interleaved at OUT_RATE */
++    int *vid;           /* parallel voice id per frame (0 = none) */
++    double *vt;         /* parallel voice seconds per frame */
+     int cap, rd, wr;    /* ring */
+ } Ring;
+ 
+ static int ring_count(Ring *r) { return (r->wr - r->rd + r->cap) % r->cap; }
+-static void ring_put(Ring *r, int16_t l, int16_t rr) {
++static void ring_put_v(Ring *r, int16_t l, int16_t rr, int vid, double vt) {
+     int n = (r->wr + 1) % r->cap;
+     if (n == r->rd) return;
+     r->buf[r->wr * 2] = l; r->buf[r->wr * 2 + 1] = rr;
++    if (r->vid) r->vid[r->wr] = vid;
++    if (r->vt)  r->vt[r->wr] = vt;
+     r->wr = n;
+ }
+ 
+ /* resampler state per source */
+ typedef struct { double pos; int16_t lastL, lastR; } Resamp;
+ 
+-static void push_resampled(Ring *r, Resamp *rs, const int16_t *L, const int16_t *R, int n, int rate) {
++static void push_resampled_v(Ring *r, Resamp *rs, const int16_t *L, const int16_t *R, int n, int rate, int vid, double vt0) {
+     double step = (double)rate / OUT_RATE;
+     double pos = rs->pos;
+     while (pos < n) {
+@@ -86,7 +90,8 @@ static void push_resampled(Ring *r, Resamp *rs, const int16_t *L, const int16_t
+         double f = pos - i;
+         int16_t l0 = i == 0 ? rs->lastL : L[i - 1], r0 = i == 0 ? rs->lastR : R[i - 1];
+         int16_t l1 = L[i], r1 = R[i];
+-        ring_put(r, (int16_t)(l0 + (l1 - l0) * f), (int16_t)(r0 + (r1 - r0) * f));
++        double vt = vid ? (vt0 + (pos > 0.0 ? pos / (double)rate : 0.0)) : 0.0;
++        ring_put_v(r, (int16_t)(l0 + (l1 - l0) * f), (int16_t)(r0 + (r1 - r0) * f), vid, vt);
+         pos += step;
+     }
+     rs->pos = pos - n;
+@@ -97,13 +102,43 @@ static Ring disc_ring;
  static Resamp disc_rs;
  static AdpcmState disc_st;
  
+-void audio_feed_sector(const uint8_t *sec) {
 +static long g_voice_sec;      /* 18.9 kHz mono voice sectors fed so far */
 +
 +extern double g_voice_time;
++extern int g_voice_grp_vid;
++extern double g_voice_rel;
++
++int audio_voice_pos(int *out_vid, double *out_vt) {
++    int pvid = 0; double pvt = 0.0;
++    if (host_audio_played_voice(&pvid, &pvt)) {
++        if (out_vid) *out_vid = pvid;
++        if (out_vt)  *out_vt  = pvid ? pvt : 0.0;
++        return pvid > 0;
++    }
++    if (out_vid) *out_vid = g_voice_grp_vid;
++    if (out_vt)  *out_vt  = g_voice_grp_vid ? g_voice_rel : 0.0;
++    return g_voice_grp_vid > 0;
++}
 +
 +double audio_voice_time(void) {
-+    /* set from the voice sector map; 0.0 when no voice line is active */
++    int pvid = 0; double pvt = 0.0;
++    if (host_audio_played_voice(&pvid, &pvt)) return pvid ? pvt : 0.0;
++    /* headless / no audio device fallback */
 +    return g_voice_time;
 +}
 +
- void audio_feed_sector(const uint8_t *sec) {
++void audio_feed_sector_voice(const uint8_t *sec, int vid, double vt0) {
      int coding = sec[19];
 +    if (coding == 4) g_voice_sec++;
      const uint8_t *d = sec + 24;
      int16_t L[18 * 224], R[18 * 224];
      int n = 0;
-@@ -250,13 +260,14 @@ static void sm_out(int id, uint32_t asy) {
+     for (int g = 0; g < 18; g++) n += decode_group(d + g * 128, coding, &disc_st, L + n, R + n);
+-    push_resampled(&disc_ring, &disc_rs, L, R, n, coding_rate(coding));
++    push_resampled_v(&disc_ring, &disc_rs, L, R, n, coding_rate(coding), vid, vt0);
++}
++
++void audio_feed_sector(const uint8_t *sec) {
++    audio_feed_sector_voice(sec, 0, 0.0);
+ }
+ 
+ /* ---------------------------------------------------------------- soundmaps */
+@@ -174,6 +209,8 @@ static void asy_done(uint32_t asy, int pid) {
+ 
+ /* ---------------------------------------------------------------- mixing */
+ static int16_t mixbuf[2 * 8192];
++static int mix_vid[8192];
++static double mix_vt[8192];
+ static int mixn;
+ 
+ static double gain_of(int a) {
+@@ -181,12 +218,17 @@ static double gain_of(int a) {
+     return pow(10.0, -a / 20.0);
+ }
+ 
++static int hold_vid;
++static double hold_vt;
++static int hold_gap;
++
+ static void render_until(int64_t target) {
+     if (target <= rendered) return;
+     double gll = gain_of(atten[0]), glr = gain_of(atten[1]), grr = gain_of(atten[2]), grl = gain_of(atten[3]);
+     while (rendered < target) {
+         int l = 0, r = 0;
+-        int have = 0;
++        int have = 0, vid = 0;
++        double vt = 0.0;
+         if (cur.active && rendered >= cur.start && rendered < cur.start + cur.len) {
+             int64_t i = rendered - cur.start;
+             l = cur.pcm[i * 2]; r = cur.pcm[i * 2 + 1];
+@@ -195,12 +237,24 @@ static void render_until(int64_t target) {
+         if (!have && ring_count(&disc_ring)) {
+             l = disc_ring.buf[disc_ring.rd * 2];
+             r = disc_ring.buf[disc_ring.rd * 2 + 1];
++            if (disc_ring.vid) vid = disc_ring.vid[disc_ring.rd];
++            if (disc_ring.vt)  vt  = disc_ring.vt[disc_ring.rd];
+             disc_ring.rd = (disc_ring.rd + 1) % disc_ring.cap;
++            if (vid > 0) { hold_vid = vid; hold_vt = vt; hold_gap = 0; }
++            else { hold_vid = 0; hold_gap = 0; }
++        } else if (!have && hold_vid > 0 && ++hold_gap < OUT_RATE / 12) {
++            vid = hold_vid;
++            hold_vt += 1.0 / OUT_RATE;
++            vt = hold_vt;
++        } else if (!have) {
++            hold_vid = 0;
+         }
+         if (mixn < 8192) {
+             double ol = l * gll + r * grl, or_ = r * grr + l * glr;
+             mixbuf[mixn * 2] = clamp16((int)ol);
+             mixbuf[mixn * 2 + 1] = clamp16((int)or_);
++            mix_vid[mixn] = vid;
++            mix_vt[mixn] = vt;
+             mixn++;
+         }
+         rendered++;
+@@ -250,13 +304,14 @@ static void sm_out(int id, uint32_t asy) {
      sm_decode(&cur, id, 0);
      cur.start = now_sample();
      cur.active = 1;
@@ -58,11 +176,89 @@ index 0991bdc..19932b1 100644
      if (nxt.active) { nxt.active = 0; asy_done(nxt.asy, nxt.pid); }
      if (cur.active) { cur.active = 0; asy_done(cur.asy, cur.pid); }
  }
+@@ -355,6 +410,8 @@ int audio_getstat(uint32_t code) {
+ void audio_init(void) {
+     disc_ring.cap = OUT_RATE * 4;
+     disc_ring.buf = (int16_t *)calloc((size_t)disc_ring.cap * 2, sizeof(int16_t));
++    disc_ring.vid = (int *)calloc((size_t)disc_ring.cap, sizeof(int));
++    disc_ring.vt  = (double *)calloc((size_t)disc_ring.cap, sizeof(double));
+     host_audio_init(OUT_RATE);
+ }
+ 
+@@ -363,7 +420,7 @@ void audio_field_tick(void) {
+     /* keep disc audio latency bounded */
+     while (ring_count(&disc_ring) > OUT_RATE / 2) disc_ring.rd = (disc_ring.rd + 1) % disc_ring.cap;
+     render_until(now_sample());
+-    if (!g_ra_active) host_audio_push(mixbuf, mixn);   /* run-ahead is silent */
++    if (!g_ra_active) host_audio_push_tagged(mixbuf, mix_vid, mix_vt, mixn);   /* run-ahead is silent */
+     mixn = 0;
+ }
+ 
+@@ -381,6 +438,43 @@ static void pcm_io(SBuf *b, SmPlay *p) {
+     if (has) sio(b, p->pcm, sizeof(int16_t) * 2 * (size_t)p->len);
+ }
+ 
++static int *ra_vid_bak;
++static double *ra_vt_bak;
++static int ra_mix_vid_bak[8192];
++static double ra_mix_vt_bak[8192];
++static int ra_hold_vid, ra_hold_gap, ra_in_restore, ra_cnt_bak;
++static double ra_hold_vt;
++
++void audio_ra_save_tags(void) {
++    if (!disc_ring.vid || !disc_ring.vt || disc_ring.cap <= 0) return;
++    if (!ra_vid_bak) ra_vid_bak = (int *)malloc((size_t)disc_ring.cap * sizeof(int));
++    if (!ra_vt_bak)  ra_vt_bak  = (double *)malloc((size_t)disc_ring.cap * sizeof(double));
++    int cnt = ring_count(&disc_ring);
++    ra_cnt_bak = cnt;
++    for (int i = 0; i < cnt; i++) {
++        int k = (disc_ring.rd + i) % disc_ring.cap;
++        if (ra_vid_bak) ra_vid_bak[i] = disc_ring.vid[k];
++        if (ra_vt_bak)  ra_vt_bak[i]  = disc_ring.vt[k];
++    }
++    memcpy(ra_mix_vid_bak, mix_vid, sizeof mix_vid);
++    memcpy(ra_mix_vt_bak,  mix_vt,  sizeof mix_vt);
++    ra_hold_vid = hold_vid; ra_hold_vt = hold_vt; ra_hold_gap = hold_gap;
++}
++
++void audio_ra_restore_tags(void) {
++    ra_in_restore = 1;
++}
++
++void audio_ra_apply_tags(void) {
++    if (!ra_in_restore) return;
++    ra_in_restore = 0;
++    if (disc_ring.vid && ra_vid_bak) memcpy(disc_ring.vid, ra_vid_bak, (size_t)ra_cnt_bak * sizeof(int));
++    if (disc_ring.vt  && ra_vt_bak)  memcpy(disc_ring.vt,  ra_vt_bak,  (size_t)ra_cnt_bak * sizeof(double));
++    memcpy(mix_vid, ra_mix_vid_bak, sizeof mix_vid);
++    memcpy(mix_vt,  ra_mix_vt_bak,  sizeof mix_vt);
++    hold_vid = ra_hold_vid; hold_vt = ra_hold_vt; hold_gap = ra_hold_gap;
++}
++
+ void audio_state_io(SBuf *b) {
+     /* disc audio ring: only the queued samples */
+     int cnt = b->load ? 0 : ring_count(&disc_ring);
+@@ -389,7 +483,14 @@ void audio_state_io(SBuf *b) {
+         int k = b->load ? i : (disc_ring.rd + i) % disc_ring.cap;
+         sio(b, &disc_ring.buf[k * 2], 2 * sizeof(int16_t));
+     }
+-    if (b->load) { disc_ring.rd = 0; disc_ring.wr = cnt; }
++    if (b->load) {
++        disc_ring.rd = 0; disc_ring.wr = cnt;
++        if (!ra_in_restore) {
++            if (disc_ring.vid) memset(disc_ring.vid, 0, (size_t)disc_ring.cap * sizeof(int));
++            if (disc_ring.vt)  memset(disc_ring.vt,  0, (size_t)disc_ring.cap * sizeof(double));
++            hold_vid = 0; hold_vt = 0.0; hold_gap = 0;
++        }
++    }
+     SIO(b, disc_rs);
+     SIO(b, disc_st);
+     SIO(b, sms);
 diff --git a/runtime/cdfm.c b/runtime/cdfm.c
-index 2f93a1a..5c8f8d3 100644
+index 2f93a1a..2671f5d 100644
 --- a/runtime/cdfm.c
 +++ b/runtime/cdfm.c
-@@ -12,13 +12,46 @@
+@@ -12,13 +12,77 @@
  
  typedef struct {
      int used;
@@ -72,12 +268,16 @@ index 2f93a1a..5c8f8d3 100644
  } CdHandle;
  
 +int g_mute_music;          /* set by --no-music */
-+double g_voice_time;       /* seconds into the cutscene voice track */
++double g_voice_time;       /* seconds into the concatenated cutscene voice track */
++int g_voice_grp_vid;       /* 1-based cutscene group id (group start sector + 1) */
++double g_voice_rel;        /* seconds into the current cutscene group */
 +double g_cutscene_at = -1; /* --cutscene: play the cutscene containing this voice time */
 +static int cutscene_done;
 +static unsigned long long cutscene_lock;   /* ignore new plays until this field */
 +
-+static unsigned *vmap;     /* sector index -> ordinal among voice sectors */
++static unsigned *vmap;     /* sector index -> 1-based ordinal among voice sectors */
++static unsigned *vgrp_sec; /* sector index -> first sector of its cutscene group */
++static unsigned *vgrp_v0;  /* sector index -> 1-based ordinal of group's first voice sector */
 +static unsigned vmap_n;
 +
 +static void voice_map_load(void) {
@@ -87,18 +287,45 @@ index 2f93a1a..5c8f8d3 100644
 +    fseek(f, 0, SEEK_END); long sz = ftell(f); fseek(f, 0, SEEK_SET);
 +    vmap_n = (unsigned)(sz / 4);
 +    vmap = (unsigned *)malloc(sz);
-+    if (vmap && fread(vmap, 4, vmap_n, f) != vmap_n) { free(vmap); vmap = NULL; }
++    vgrp_sec = (unsigned *)calloc(vmap_n, sizeof(unsigned));
++    vgrp_v0  = (unsigned *)calloc(vmap_n, sizeof(unsigned));
++    if (!vmap || !vgrp_sec || !vgrp_v0 || fread(vmap, 4, vmap_n, f) != vmap_n) {
++        free(vmap); free(vgrp_sec); free(vgrp_v0);
++        vmap = vgrp_sec = vgrp_v0 = NULL;
++        fclose(f);
++        return;
++    }
 +    fclose(f);
-+    LOG("voice map: %u sectors", vmap_n);
++    unsigned grp_s0 = 0, grp_ord0 = 0, prev_s = 0;
++    int have = 0, ngroups = 0;
++    for (unsigned i = 0; i < vmap_n; i++) {
++        if (!vmap[i]) continue;
++        if (!have || i - prev_s > 300) {
++            grp_s0 = i;
++            grp_ord0 = vmap[i];
++            have = 1;
++            ngroups++;
++        }
++        vgrp_sec[i] = grp_s0;
++        vgrp_v0[i] = grp_ord0;
++        prev_s = i;
++    }
++    LOG("voice map: %u sectors (%d cutscene groups)", vmap_n, ngroups);
 +}
 +
 +static void voice_set_sector(unsigned idx) {
 +    voice_map_load();
-+    if (!vmap || idx >= vmap_n) { g_voice_time = 0.0; return; }
-+    g_voice_time = vmap[idx] ? (double)vmap[idx] * 4032.0 / 18900.0 : 0.0;
++    if (!vmap || idx >= vmap_n || !vmap[idx]) {
++        g_voice_time = 0.0; g_voice_grp_vid = 0; g_voice_rel = 0.0;
++        return;
++    }
++    /* vmap entries are 1-based ordinals matching voice_lanim.wav sectors */
++    g_voice_time = (double)(vmap[idx] - 1) * 4032.0 / 18900.0;
++    g_voice_grp_vid = (int)(vgrp_sec[idx] + 1);
++    g_voice_rel = (double)(vmap[idx] - vgrp_v0[idx]) * 4032.0 / 18900.0;
 +}
 +
-+static void voice_clear(void) { g_voice_time = 0.0; }
++static void voice_clear(void) { g_voice_time = 0.0; g_voice_grp_vid = 0; g_voice_rel = 0.0; }
 +
  static CdHandle hs[16];
  
@@ -109,7 +336,7 @@ index 2f93a1a..5c8f8d3 100644
  static struct {
      int active;
      int h;
-@@ -28,7 +61,7 @@ static struct {
+@@ -28,7 +92,7 @@ static struct {
      int pid;               /* process that started the play */
  } play;
  
@@ -118,7 +345,7 @@ index 2f93a1a..5c8f8d3 100644
  
  int cdfm_open(const char *name, int mode) {
      (void)mode;
-@@ -37,6 +70,7 @@ int cdfm_open(const char *name, int mode) {
+@@ -37,6 +101,7 @@ int cdfm_open(const char *name, int mode) {
      for (int i = 0; i < 16; i++) {
          if (!hs[i].used) {
              hs[i].used = 1; hs[i].f = f; hs[i].pos = 0;
@@ -126,7 +353,7 @@ index 2f93a1a..5c8f8d3 100644
              return i;
          }
      }
-@@ -44,7 +78,7 @@ int cdfm_open(const char *name, int mode) {
+@@ -44,7 +109,7 @@ int cdfm_open(const char *name, int mode) {
  }
  
  void cdfm_close(int h) {
@@ -135,7 +362,7 @@ index 2f93a1a..5c8f8d3 100644
      hs[h].used = 0;
  }
  
-@@ -65,7 +99,8 @@ int cdfm_read(int h, uint32_t buf, uint32_t n, uint32_t *got) {
+@@ -65,7 +130,8 @@ int cdfm_read(int h, uint32_t buf, uint32_t n, uint32_t *got) {
          disc_read_raw(f->lsn + sec, raw);
          uint32_t k = 2048 - off;
          if (k > n - done) k = n - done;
@@ -145,7 +372,7 @@ index 2f93a1a..5c8f8d3 100644
          done += k;
          c->pos += k;
      }
-@@ -83,6 +118,7 @@ static void play_finish(int err) {
+@@ -83,6 +149,7 @@ static void play_finish(int err) {
      uint16_t sig = RW(pcb + 2);
      if (err) WW(pcb + 2, (uint32_t)err);
      play.active = 0;
@@ -153,17 +380,26 @@ index 2f93a1a..5c8f8d3 100644
      TRACE("play finished (err %d), sig %u", err, sig);
      if (sig) sig_send_pid(play.pid, sig);
  }
-@@ -147,7 +183,9 @@ void cdfm_sector_tick(void) {
+@@ -147,7 +214,17 @@ void cdfm_sector_tick(void) {
          if (!(is_v || is_a || is_d)) {
              /* empty sector: only its EOR/trigger/EOF bits matter */
          } else if (is_a && chan < 16 && (achan & (1u << chan))) {
+-            audio_feed_sector(raw);
++            int vid = 0;
++            double vt0 = 0.0;
 +            if (c->muted) memset(raw, 0, sizeof raw);
-             audio_feed_sector(raw);
-+            if (!strcmp(c->f->name, "lanim.rtr")) voice_set_sector(play.sector - 1);
++            if (!strcmp(c->f->name, "lanim.rtr")) {
++                voice_set_sector(play.sector - 1);
++                if (g_voice_grp_vid > 0) {
++                    vid = g_voice_grp_vid;
++                    vt0 = g_voice_rel;
++                }
++            }
++            audio_feed_sector_voice(raw, vid, vt0);
          } else {
              uint32_t cil = is_v ? RL(pcb + 14) : is_a ? RL(pcb + 18) : RL(pcb + 22);
              if (cil && !(is_a && chan >= 16)) deliver_to_pcl(cil, chan, raw, size, submode, coding);
-@@ -168,9 +206,21 @@ void cdfm_sector_tick(void) {
+@@ -168,9 +245,21 @@ void cdfm_sector_tick(void) {
      if (submode & 0x80) { play_finish(0); return; }
  }
  
@@ -185,17 +421,17 @@ index 2f93a1a..5c8f8d3 100644
          if (play.active) {
              char bt[256]; int k = 0;
              for (int i = 0; i < 40 && k < 200; i++) {
-@@ -185,6 +235,20 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -185,6 +274,20 @@ int cdfm_setstat(int h, uint32_t code) {
          play.pcb = A(0);
          play.pid = os9_cur_pid();
          play.sector = hs[h].pos / 2048;
-+        if (strcmp(hs[h].f->name, "lanim.rtr") != 0) voice_clear();
++        voice_clear();
 +        if (g_cutscene_at >= 0.0) LOG("ss_play: %s field %llu flag %.1f done %d", hs[h].f->name, video_fields(), g_cutscene_at, cutscene_done);
-+        if (g_cutscene_at >= 0.0 && !cutscene_done && video_fields() >= 1500 && !strcmp(hs[h].f->name, "lanim.rtr")) {
++        if (g_cutscene_at >= 0.0 && !cutscene_done && (RW(play.pcb + 12) & 1u) && video_fields() >= 1500 && !strcmp(hs[h].f->name, "lanim.rtr")) {
 +            voice_map_load();
-+            unsigned want = (unsigned)(g_cutscene_at * 18900.0 / 4032.0);
++            unsigned want = 1u + (unsigned)(g_cutscene_at * 18900.0 / 4032.0);
 +            for (unsigned i = 0; i < vmap_n; i++)
-+                if (vmap[i] >= want) { play.sector = i; break; }
++                if (vmap[i] >= want) { play.sector = vgrp_sec[i]; break; }
 +            cutscene_done = 1;
 +            cutscene_lock = video_fields() + 900;   /* ~15 s at 60 Hz */
 +            LOG("cutscene: forced to sector %u for voice %.1fs", play.sector, g_cutscene_at);
@@ -206,7 +442,7 @@ index 2f93a1a..5c8f8d3 100644
          play.nsec = (hs[h].f->size + 2047) / 2048;
          WW(play.pcb, 0);
          TRACE("SS_Play %s pcb %06x from sector %u chan %08x achan %04x rec %u",
-@@ -207,6 +271,7 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -207,6 +310,7 @@ int cdfm_setstat(int h, uint32_t code) {
          if (play.active) {
              TRACE("SS_Abort");
              play.active = 0;
@@ -214,13 +450,14 @@ index 2f93a1a..5c8f8d3 100644
          }
          return 0;
      case 0x30: /* SS_Seek (async) */
-@@ -242,4 +307,7 @@ void cdfm_state_io(SBuf *b) {
+@@ -242,4 +346,8 @@ void cdfm_state_io(SBuf *b) {
          if (b->load) hs[i].f = fi >= 0 ? disc_file(fi) : NULL;
      }
      SIO(b, play);
 +    SIO(b, play_start_field);
 +    SIO(b, play_start_sector);
 +    SIO(b, g_voice_time);
++    if (b->load) { g_voice_grp_vid = 0; g_voice_rel = 0.0; }
  }
 diff --git a/runtime/cheats.c b/runtime/cheats.c
 index 6daaeaa..78bfe74 100644
@@ -248,7 +485,7 @@ index 6daaeaa..78bfe74 100644
      int n = (int)strlen(osd_text);
      int tw = n * 6 * sx, th = 7 * sy;
 diff --git a/runtime/host_win32.c b/runtime/host_win32.c
-index 22629b9..914f7d4 100644
+index 22629b9..ad60162 100644
 --- a/runtime/host_win32.c
 +++ b/runtime/host_win32.c
 @@ -216,8 +216,11 @@ void host_sleep_until(double t) {
@@ -263,7 +500,7 @@ index 22629b9..914f7d4 100644
  int g_dump_frames;
  int g_dump_from;      /* first field to dump */      /* write frames to BMP files (debug) */
  int g_max_frames;       /* exit after N fields (debug) */
-@@ -243,6 +246,18 @@ void host_present(const uint32_t *fb, int w, int h) {
+@@ -243,6 +246,19 @@ void host_present(const uint32_t *fb, int w, int h) {
          LOG("reached %d fields, exiting", g_max_frames);
          exit(0);
      }
@@ -274,7 +511,8 @@ index 22629b9..914f7d4 100644
 +        static const char *last_sub;
 +        const char *sub = subtitle_at(video_fields());
 +        if (sub != last_sub) {
-+            LOG("subtitle @%llu (vt=%.2f aq=%d): %s", video_fields(), audio_voice_time(), host_audio_queued(), sub ? sub : "(none)");
++            extern double g_voice_time;
++            LOG("subtitle @%llu (read=%.2f play=%.2f aq=%d): %s", video_fields(), g_voice_time, audio_voice_time(), host_audio_queued(), sub ? sub : "(none)");
 +            last_sub = sub;
 +        }
 +        render_set_subtitle(g_headless ? NULL : sub);
@@ -282,7 +520,7 @@ index 22629b9..914f7d4 100644
      if (!g_headless && hwnd && gpu_ok && render_present(fb, w, h) != 0) {
          LOG("GPU present failed; falling back to GDI");
          gpu_ok = 0;
-@@ -390,6 +405,7 @@ void host_poll(void) {
+@@ -390,6 +406,7 @@ void host_poll(void) {
              case 'M': if ((long long)poll_counter == e->field) cheat_add_rubies(100); break;
              case 'B': inventory_key = 1; break;
              case 'S': if ((long long)poll_counter == e->field) savestate_request(0); break;
@@ -290,6 +528,113 @@ index 22629b9..914f7d4 100644
              case 'O': if ((long long)poll_counter == e->field) savestate_request(1); break;
              }
          }
+@@ -416,13 +433,69 @@ void host_poll(void) {
+ #define NBUF 12
+ #define BUF_FRAMES 735          /* one field of audio per buffer */
+ #define AUDIO_MAX_QUEUED 4      /* about 65 ms queued: keeps sound effects responsive */
++#define AUDIO_TAG_CAP 4096
++typedef struct { uint64_t sample_pos; int vid; double vt; } AudioTagEv;
+ static HWAVEOUT wo;
+ static WAVEHDR hdrs[NBUF];
+ static int16_t bufs[NBUF][BUF_FRAMES * 2];
+ static int cur_buf, cur_fill;
++static int audio_rate = 44100;
++static AudioTagEv atags[AUDIO_TAG_CAP];
++static uint32_t atag_wr, atag_cnt;
++static uint64_t total_pushed, total_submitted;
++static int last_tag_vid;
++static double last_tag_vt;
++static uint64_t last_tag_pos;
++
++static void record_audio_tag(uint64_t pos, int vid, double vt) {
++    int need = 0;
++    if (atag_cnt == 0) need = 1;
++    else if (vid != last_tag_vid) need = 1;
++    else if (vid != 0) {
++        double exp_vt = last_tag_vt + (double)(pos - last_tag_pos) / (double)audio_rate;
++        double diff = vt - exp_vt;
++        if (diff > 0.008 || diff < -0.008 || (pos - last_tag_pos) >= 1102) need = 1;
++    }
++    if (!need) return;
++    atags[atag_wr].sample_pos = pos;
++    atags[atag_wr].vid = vid;
++    atags[atag_wr].vt = vt;
++    atag_wr = (atag_wr + 1) & (AUDIO_TAG_CAP - 1);
++    if (atag_cnt < AUDIO_TAG_CAP) atag_cnt++;
++    last_tag_vid = vid;
++    last_tag_vt = vt;
++    last_tag_pos = pos;
++}
++
++int host_audio_played_voice(int *out_vid, double *out_vt) {
++    if (!wo || atag_cnt == 0) return 0;
++    MMTIME mmt;
++    memset(&mmt, 0, sizeof mmt);
++    mmt.wType = TIME_SAMPLES;
++    if (waveOutGetPosition(wo, &mmt, sizeof mmt) != MMSYSERR_NOERROR) return 0;
++    uint64_t played = 0;
++    if (mmt.wType == TIME_SAMPLES) played = mmt.u.sample;
++    else if (mmt.wType == TIME_BYTES) played = mmt.u.cb / 4;
++    else if (mmt.wType == TIME_MS) played = (uint64_t)((double)mmt.u.ms * (double)audio_rate / 1000.0);
++    else return 0;
++    if (played > total_submitted) played = total_submitted;
++    for (uint32_t k = 0; k < atag_cnt; k++) {
++        uint32_t idx = (atag_wr - 1 - k) & (AUDIO_TAG_CAP - 1);
++        if (atags[idx].sample_pos <= played) {
++            *out_vid = atags[idx].vid;
++            *out_vt = atags[idx].vid ? (atags[idx].vt + (double)(played - atags[idx].sample_pos) / (double)audio_rate) : 0.0;
++            return 1;
++        }
++    }
++    return 0;
++}
+ 
+ void host_audio_init(int rate) {
+     if (g_headless) return;
++    audio_rate = rate > 0 ? rate : 44100;
++    atag_wr = atag_cnt = 0;
++    total_pushed = total_submitted = 0;
++    last_tag_vid = 0; last_tag_vt = 0.0; last_tag_pos = 0;
+     WAVEFORMATEX wf = {0};
+     wf.wFormatTag = WAVE_FORMAT_PCM;
+     wf.nChannels = 2;
+@@ -465,7 +538,7 @@ static void wav_close(void) {
+     fseek(wavf, 0, SEEK_SET); fwrite(h, 1, 44, wavf); fclose(wavf); wavf = NULL;
+ }
+ 
+-void host_audio_push(const int16_t *s, int frames) {
++void host_audio_push_tagged(const int16_t *s, const int *vids, const double *vts, int frames) {
+     if (wavf) {
+         fwrite(s, 4, (size_t)frames, wavf);
+         wav_frames += frames;
+@@ -480,6 +553,13 @@ void host_audio_push(const int16_t *s, int frames) {
+         int k = BUF_FRAMES - cur_fill;
+         if (k > frames) k = frames;
+         memcpy(bufs[cur_buf] + cur_fill * 2, s, (size_t)k * 4);
++        if (vids && vts) {
++            for (int i = 0; i < k; i++) record_audio_tag(total_pushed + (uint64_t)i, vids[i], vts[i]);
++            vids += k; vts += k;
++        } else {
++            record_audio_tag(total_pushed, 0, 0.0);
++        }
++        total_pushed += (uint64_t)k;
+         cur_fill += k; s += k * 2; frames -= k;
+         if (cur_fill == BUF_FRAMES) {
+             if (h->dwFlags & WHDR_PREPARED) waveOutUnprepareHeader(wo, h, sizeof *h);
+@@ -487,8 +567,13 @@ void host_audio_push(const int16_t *s, int frames) {
+             h->dwBufferLength = BUF_FRAMES * 4;
+             waveOutPrepareHeader(wo, h, sizeof *h);
+             waveOutWrite(wo, h, sizeof *h);
++            total_submitted += BUF_FRAMES;
+             cur_buf = (cur_buf + 1) % NBUF;
+             cur_fill = 0;
+         }
+     }
+ }
++
++void host_audio_push(const int16_t *s, int frames) {
++    host_audio_push_tagged(s, NULL, NULL, frames);
++}
 diff --git a/runtime/main.c b/runtime/main.c
 index 3d5230f..cc1f53b 100644
 --- a/runtime/main.c
@@ -350,10 +695,17 @@ index 8de100e..9dbffac 100644
 +void render_set_subtitle(const char *text);   /* NULL clears */
 +void render_request_shot(const char *path);   /* debug: save next presented frame */
 diff --git a/runtime/render_d3d11.c b/runtime/render_d3d11.c
-index 20feab9..49b500b 100644
+index 20feab9..31329c8 100644
 --- a/runtime/render_d3d11.c
 +++ b/runtime/render_d3d11.c
-@@ -16,6 +16,10 @@
+@@ -10,12 +10,17 @@
+ #include <string.h>
+ #include "render.h"
+ #include "runtime.h"
++#include "gpu_preference.h"
+ 
+ #pragma comment(lib, "d3d11.lib")
+ #pragma comment(lib, "dxgi.lib")
  #pragma comment(lib, "dxguid.lib")
  #pragma comment(lib, "d3dcompiler.lib")
  
@@ -364,7 +716,7 @@ index 20feab9..49b500b 100644
  static ID3D11Device *dev;
  static ID3D11DeviceContext *ctx;
  static IDXGISwapChain *swap;
-@@ -34,6 +38,10 @@ static ID3D11SamplerState *samp_lin, *samp_point;
+@@ -34,6 +39,10 @@ static ID3D11SamplerState *samp_lin, *samp_point;
  static int tex_w, tex_h, tex_mips;
  static UINT buf_w, buf_h;
  static HWND rwnd;
@@ -375,7 +727,22 @@ index 20feab9..49b500b 100644
  
  typedef struct {
      float rect[4];   /* destination rect in NDC: left, top, right, bottom */
-@@ -247,8 +255,12 @@ int render_init(HWND hwnd) {
+@@ -233,22 +242,19 @@ int render_init(HWND hwnd) {
+     sd.Windowed = TRUE;
+     sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+     D3D_FEATURE_LEVEL fl[] = {D3D_FEATURE_LEVEL_11_0, D3D_FEATURE_LEVEL_10_1, D3D_FEATURE_LEVEL_10_0};
+-    HRESULT hr = D3D11CreateDeviceAndSwapChain(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, 0, fl, 3, D3D11_SDK_VERSION,
+-                                               &sd, &swap, &dev, NULL, &ctx);
+-    if (FAILED(hr)) {
+-        sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+-        sd.BufferCount = 1;
+-        hr = D3D11CreateDeviceAndSwapChain(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, 0, fl, 3, D3D11_SDK_VERSION,
+-                                           &sd, &swap, &dev, NULL, &ctx);
+-    }
++    HRESULT hr = create_game_device(sd, fl, ARRAYSIZE(fl), &swap, &dev, &ctx);
+     if (FAILED(hr)) { LOG("Direct3D 11 unavailable (%08lx); using GDI", (unsigned long)hr); return -1; }
+     /* we handle Alt+Enter ourselves (borderless fullscreen) */
+     {
          IDXGIDevice *xd = NULL; IDXGIAdapter *ad = NULL; IDXGIFactory *fa = NULL;
          if (SUCCEEDED(ID3D11Device_QueryInterface(dev, &IID_IDXGIDevice, (void **)&xd)) &&
              SUCCEEDED(IDXGIDevice_GetAdapter(xd, &ad)) &&
@@ -389,7 +756,7 @@ index 20feab9..49b500b 100644
          if (fa) IDXGIFactory_Release(fa);
          if (ad) IDXGIAdapter_Release(ad);
          if (xd) IDXGIDevice_Release(xd);
-@@ -301,6 +313,7 @@ int render_init(HWND hwnd) {
+@@ -301,6 +307,7 @@ int render_init(HWND hwnd) {
      ID3D11Device_CreateSamplerState(dev, &s, &samp_lin);
      s.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
      ID3D11Device_CreateSamplerState(dev, &s, &samp_point);
@@ -397,7 +764,7 @@ index 20feab9..49b500b 100644
      LOG("renderer: Direct3D 11, %ux%u", buf_w, buf_h);
      return 0;
  }
-@@ -423,6 +436,367 @@ static int present_hd(const uint32_t *fb, int w, int h, float l, float t, float
+@@ -423,6 +430,367 @@ static int present_hd(const uint32_t *fb, int w, int h, float l, float t, float
      return 0;
  }
  
@@ -765,7 +1132,7 @@ index 20feab9..49b500b 100644
  int render_present(const uint32_t *fb, int w, int h) {
      if (!dev) return -1;
      RECT cr;
-@@ -478,6 +852,9 @@ int render_present(const uint32_t *fb, int w, int h) {
+@@ -478,6 +846,9 @@ int render_present(const uint32_t *fb, int w, int h) {
      } else {
          draw(l, t, r, b, 0, 0, 1, 1, 0, 0, 1, (float)pw, (float)ph);
      }
@@ -776,20 +1143,22 @@ index 20feab9..49b500b 100644
      return 0;
  }
 diff --git a/runtime/runtime.h b/runtime/runtime.h
-index 6b5fd74..425741d 100644
+index 6b5fd74..92400d2 100644
 --- a/runtime/runtime.h
 +++ b/runtime/runtime.h
-@@ -83,7 +83,8 @@ int  cdfm_busy(void);
+@@ -83,7 +83,10 @@ int  cdfm_busy(void);
  void audio_init(void);
  int  audio_setstat(uint32_t code);          /* SS_SM / SS_SC / SS_SD on the audio path */
  int  audio_getstat(uint32_t code);
 -void audio_feed_sector(const uint8_t *sector2352);   /* ADPCM sector to the audio processor */
 +void audio_feed_sector(const uint8_t *sector2352);
++void audio_feed_sector_voice(const uint8_t *sector2352, int voice_id, double voice_t0);
 +double audio_voice_time(void);   /* seconds into the cutscene voice track */   /* ADPCM sector to the audio processor */
++int    audio_voice_pos(int *out_vid, double *out_vt);
  void audio_field_tick(void);
  void audio_shutdown(void);
  
-@@ -94,6 +95,14 @@ int  ucm_getstat(uint32_t code);
+@@ -94,6 +97,14 @@ int  ucm_getstat(uint32_t code);
  void video_field(void);             /* run display program for one field, render */
  extern uint32_t *video_fb;          /* 32bpp host framebuffer */
  extern int video_w, video_h;
@@ -804,11 +1173,140 @@ index 6b5fd74..425741d 100644
  
  /* ---- input */
  typedef struct {
+@@ -114,6 +125,8 @@ double host_time(void);
+ void host_sleep_until(double t);
+ void host_audio_init(int rate);
+ void host_audio_push(const int16_t *stereo, int frames);
++void host_audio_push_tagged(const int16_t *stereo, const int *vids, const double *vts, int frames);
++int  host_audio_played_voice(int *out_vid, double *out_vt);
+ int  host_audio_queued(void);
+ 
+ /* ---- cheats / on-screen messages (cheats.c) */
+diff --git a/runtime/sprinterp.c b/runtime/sprinterp.c
+index 7d641b6..a8be839 100644
+--- a/runtime/sprinterp.c
++++ b/runtime/sprinterp.c
+@@ -55,6 +55,7 @@ typedef struct {
+ static SprFrame fr[SPR_BUFS];
+ static int cur_disp = -1, prev_disp = -1;
+ static int capturing = -1;          /* frame being drawn into, or -1 */
++static int spr_suspend_depth;
+ 
+ /* patch bookkeeping for the field being composed */
+ static int composing, patched;
+@@ -62,6 +63,32 @@ static int64_t field_now;
+ static SprWrite *undo;              /* addr + original byte */
+ static int nundo, capundo;
+ 
++void spr_reset(void) {
++    capturing = -1;
++    cur_disp = prev_disp = -1;
++    composing = patched = 0;
++    nundo = 0;
++    for (int i = 0; i < SPR_BUFS; i++) {
++        fr[i].used = fr[i].sealed = fr[i].overflow = 0;
++        fr[i].ndraw = fr[i].nw = 0;
++        fr[i].shown_at = 0;
++    }
++}
++
++/* Keep temporary run-ahead fields from accumulating menu entries. */
++int spr_get_suspension(void) { return spr_suspend_depth; }
++void spr_restore_suspension(int depth) { spr_suspend_depth = depth; }
++
++void spr_set_suspended(int s) {
++    if (s) {
++        spr_suspend_depth++;
++        spr_reset();
++    } else {
++        if (spr_suspend_depth > 0) spr_suspend_depth--;
++        if (spr_suspend_depth == 0) spr_reset();
++    }
++}
++
+ /* the buffer containing address a (the closest buffer start at or below it) */
+ static int find_buf(uint32_t a) {
+     int best = -1;
+@@ -76,7 +103,7 @@ int spr_capturing(void) { return capturing >= 0; }
+ 
+ void spr_call_begin(uint32_t ret, int32_t idx, int32_t x, int32_t y, uint32_t buf, uint32_t tab) {
+     capturing = -1;
+-    if (!g_smooth_motion || buf < 0x1000 || tab < 0x1000) return;
++    if (!g_smooth_motion || spr_suspend_depth > 0 || buf < 0x1000 || tab < 0x1000) return;
+     uint32_t stride = RL(tab + 4) - RL(tab);
+     if (RL(tab) != 0 || stride < 64 || stride > 2048) return;   /* only linear frame buffers */
+     int f = -1;
+@@ -154,6 +181,20 @@ static void apply_patch(int c) {
+     if (period > 8) period = 8;
+     double t = (double)(field_now - C->shown_at + 1) / (double)period;
+     if (t >= 1.0) return;
++    /* Integrity guard: abort and clear if a non-sprite blit overwrote this buffer. */
++    if (C->nw > 0) {
++        int step = C->nw > 2048 ? (C->nw / 1024) : 1;
++        int checked = 0, bad = 0;
++        for (int i = 0; i < C->nw; i += step) {
++            uint8_t cur = RAM[C->w[i].addr];
++            checked++;
++            if (cur != C->w[i].newv && cur != C->w[i].oldv) bad++;
++        }
++        if (checked > 0 && bad * 8 >= checked) {
++            spr_reset();
++            return;
++        }
++    }
+     /* 1: remove this frame's sprites (reverse order restores the background) */
+     for (int i = C->nw - 1; i >= 0; i--) set_byte(C->w[i].addr, C->w[i].oldv);
+     /* 2: draw them again at interpolated positions */
+@@ -184,7 +225,7 @@ static void apply_patch(int c) {
+ 
+ /* the decoder starts a line at address vsr */
+ void spr_vsr(uint32_t vsr) {
+-    if (!g_smooth_motion) return;
++    if (!g_smooth_motion || spr_suspend_depth > 0) return;
+     int f = find_buf(vsr);
+     if (f < 0) return;
+     SprFrame *F = &fr[f];
+@@ -201,7 +242,7 @@ void spr_vsr(uint32_t vsr) {
+ 
+ void spr_field_begin(int64_t field, int compose) {
+     field_now = field;
+-    composing = compose && g_smooth_motion;
++    composing = compose && g_smooth_motion && spr_suspend_depth == 0;
+     patched = 0;
+     nundo = 0;
+ }
 diff --git a/runtime/state.c b/runtime/state.c
-index a860814..552e033 100644
+index a860814..72a5366 100644
 --- a/runtime/state.c
 +++ b/runtime/state.c
-@@ -135,7 +135,7 @@ void runahead_top_level(void) {
+@@ -116,6 +116,14 @@ void runahead_top_level(void) {
+     if (!ra_pending) return;
+     ra_pending = 0;
+     host_poll();          /* freshest input: used by the frames emulated ahead and the next real field */
++    { extern void audio_ra_save_tags(void); audio_ra_save_tags(); }
++    extern int spr_get_suspension(void);
++    extern void spr_restore_suspension(int);
++    int suspension = spr_get_suspension();
++    extern int g_voice_grp_vid;
++    extern double g_voice_rel;
++    int voice_id = g_voice_grp_vid;
++    double voice_sec = g_voice_rel;
+     state_save(&snap);
+     int depth = g_cpu_depth, nested = g_sched_nested;
+     ra_left = g_runahead;
+@@ -128,14 +136,19 @@ void runahead_top_level(void) {
+     g_ra_active = 0;
+     g_cpu_depth = depth;
+     g_sched_nested = nested;
++    { extern void audio_ra_restore_tags(void); audio_ra_restore_tags(); }
+     state_load(&snap);
++    spr_restore_suspension(suspension);
++    g_voice_grp_vid = voice_id;
++    g_voice_rel = voice_sec;
++    { extern void audio_ra_apply_tags(void); audio_ra_apply_tags(); }
+     if (!ra_presented)
+         host_present(video_fb, video_w, video_h);   /* show the previous picture again */
+ }
  
  /* ---------------------------------------------------------------- save states */
  #define STATE_MAGIC   "LFOE-SS1"
@@ -817,6 +1315,15 @@ index a860814..552e033 100644
  
  typedef struct {
      char magic[8];
+@@ -226,6 +239,8 @@ static void do_load(void) {
+     if (!ok) { free(b.p); osd_message("STATE %d IS DAMAGED", ss_slot); return; }
+     os9_close_host_files();
+     state_load(&b);
++    { extern void spr_restore_suspension(int); extern void ui_zh_clear_all(void);
++      spr_restore_suspension(0); ui_zh_clear_all(); }
+     free(b.p);
+     osd_message("STATE %d LOADED", ss_slot);
+ }
 diff --git a/runtime/video.c b/runtime/video.c
 index ea9e0b6..7dfe71a 100644
 --- a/runtime/video.c
@@ -830,3 +1337,39 @@ index ea9e0b6..7dfe71a 100644
  void video_field(void) {
      /* 0 normal, 1 real field shown later by run-ahead, 2 run-ahead (hidden),
         3 last run-ahead field (shown) */
+diff --git a/tools/gen.py b/tools/gen.py
+index b2ffc41..4952769 100644
+--- a/tools/gen.py
++++ b/tools/gen.py
+@@ -294,6 +294,9 @@ class Gen:
+                         break
+                 out.append('  CYC(%d);\n' % n)
+             out.append('  /* %06x: %s */\n' % (a, str(i).replace('*/', '* /')))
++            # Emit the localization hooks on every build, including non-label RTS instructions.
++            if a in ZH_HOOKS:
++                out.append(ZH_HOOKS[a] + '\n')
+             try:
+                 body = self.gen_insn(i, f)
+             except Exception as ex:
+@@ -1070,6 +1073,21 @@ HOOKS = {
+ }
+ 
+ 
++# Instruction addresses in the supported US release. Keep gen/ disposable.
++ZH_HOOKS = {
++    0x101a90: '  { extern int ui_zh_link_hook(uint32_t); if (ui_zh_link_hook(0x101a90u)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
++    0x101b3e: '  { extern int ui_zh_link_hook(uint32_t); if (ui_zh_link_hook(0x101b3eu)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
++    0x101bf0: '  { extern int ui_zh_link_hook(uint32_t); ui_zh_link_hook(0x101bf0u); }',
++    0x10788e: '  { extern void spr_set_suspended(int); spr_set_suspended(1); }',
++    0x107928: '  { extern void spr_set_suspended(int); spr_set_suspended(0); }',
++    0x107936: '  { extern int ui_zh_link_hook(uint32_t); ui_zh_link_hook(0x107936u); }',
++    0x10799a: '  { extern int ui_zh_link_hook(uint32_t); ui_zh_link_hook(0x10799au); }',
++    0x119946: '  { extern void spr_set_suspended(int); spr_set_suspended(1); }',
++    0x119ae0: '  { extern void spr_set_suspended(int); extern int ui_zh_link_hook(uint32_t); ui_zh_link_hook(0x119ad8u); spr_set_suspended(0); }',
++    0x119df4: '  { extern int ui_zh_link_hook(uint32_t); ui_zh_link_hook(0x119df4u); }',
++    0x119eba: '  { extern int ui_zh_link_hook(uint32_t); if (ui_zh_link_hook(0x119ebau)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
++}
++
+ def main():
+     import glob
+     ensure_extracted()
