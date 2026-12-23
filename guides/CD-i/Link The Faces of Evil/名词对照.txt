@@ -1,0 +1,58 @@
+Link: The Faces of Evil	林克：邪恶之面
+Koridai	科里代岛
+Link	林克
+Zelda	塞尔达
+Gwonam	格沃南
+King Harkinian	哈基尼安国王
+Morshu	莫舒
+Anutu	阿努图
+Ganon	加农
+Goronu	戈罗努
+Harlequin	哈勒奎因（小丑）
+Militron	米利特隆
+Glutko	格鲁特科
+Lupay	卢佩
+Ganon's Lair	加农巢穴
+Nortinka	诺丁卡
+Crater Cove	火山口海湾
+Toyku Lighthouse	托伊库灯塔
+Firestone Lake	火石湖
+Spearfish Falls	矛鱼瀑布
+Serigon Caves	塞里贡洞穴
+Fortress Centrum	中心要塞
+Harlequin Bazaar	哈勒奎因集市
+Shipwreck Cliff	沉船悬崖
+Hermit Flat	隐士平地
+Bell	铃铛
+Bomb	炸弹
+Book of Koridai	科里代之书
+Canteen	水壶
+Firestone	火石
+Lantern	提灯
+Lantern of Vision	真视提灯
+Magic Lantern	魔法提灯
+Power Glove	力量手套
+Rope	绳索
+Snowball	雪球
+Water of Life	生命之水
+Winged Helmet	羽翼头盔
+Sword	剑
+Power Sword	力量之剑
+Shield	盾
+Reflecting Shield	反射盾
+Crystal of Reflection	反射水晶
+Crystal of Vision	真视水晶
+Fire Diamond	火焰钻石
+Grapple Berries	抓钩浆果
+Ice Crystal	冰晶
+Necklace	项链
+Key	钥匙
+Lantern Oil	灯油
+Life Heart	生命之心
+Ruby	卢比
+Continue	继续
+Load	加载
+Save Game	保存游戏
+New Game	新游戏
+Options	选项
+Quit	退出

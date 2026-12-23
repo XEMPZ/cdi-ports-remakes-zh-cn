@@ -1,0 +1,108 @@
+{
+  "project": "FOER/WOGR v1.4.2 Simplified Chinese patch kit",
+  "language": "zh-CN",
+  "language_codes": {
+    "English": "0",
+    "Russian slot replaced with Simplified Chinese": "6"
+  },
+  "patch_format": "xdelta3",
+  "xdelta3_version": "3.0.11",
+  "source_zips": {
+    "FOER_v1.4.2_Windows.zip": {
+      "sha256": "a2ba1c78da0889f92120b1e5d6dd4df5ada4f82eddb1d8c1de35395f044964fe",
+      "name": "57bae6a8efde1dcc6d67d738_FOERv1.4.2(Windows).zip"
+    },
+    "WOGR_v1.4.2_Windows.zip": {
+      "sha256": "ef7f5a709113365c6bbbe6d6d2964c06df804ae16944c5964b92d975e58ffa07",
+      "name": "e008d93d82247a66e9d10a94_WOGRv1.4.2(Windows).zip"
+    }
+  },
+  "patches": [
+    {
+      "game": "FOER",
+      "source_file": "FOER.exe",
+      "patch_file": "patches/FOER_v1.4.2_zh-CN.exe.xdelta",
+      "source_sha256": "e5fb340865a99d0ca8326fc1d3af9275478072bcfc6713521528fec965a1cf50",
+      "source_bytes": 13470720,
+      "target_sha256": "3ec454bc44391fb23fb8b49e21ab327d7a2cf2e1814adaee721daab7599f49c3",
+      "target_bytes": 13470720,
+      "patch_sha256": "805dcec5bb1974b153049aab1b435b056754813fbe89ae427d53f5348e54df21",
+      "patch_bytes": 11390
+    },
+    {
+      "game": "FOER",
+      "source_file": "data.win",
+      "patch_file": "patches/FOER_v1.4.2_zh-CN.data.win.xdelta",
+      "source_sha256": "a3bd7f00ad1fa1c26869a8b82036e50bbda8154c8248080fcddd29155e81ea42",
+      "source_bytes": 20301868,
+      "target_sha256": "487f34d7aa615a42d9cbf2378bc11ced353bc470e7d2ac9b88d156777084f2a8",
+      "target_bytes": 20450908,
+      "patch_sha256": "bd072be46eb756556c0a586ee43e3706f89ab18e2b7ea2f7728f8e3c32d91520",
+      "patch_bytes": 231534
+    },
+    {
+      "game": "WOGR",
+      "source_file": "WOGR.exe",
+      "patch_file": "patches/WOGR_v1.4.2_zh-CN.exe.xdelta",
+      "source_sha256": "cb1bc820374338710922e8cf6ca784a31a0ed3dedfc7b3b5cf7827e943601bae",
+      "source_bytes": 13646336,
+      "target_sha256": "3b7e261d8068439f9acc4efceccf2506e4ca3413d30b8933ad31d4244f3a4ac9",
+      "target_bytes": 13646336,
+      "patch_sha256": "d181d9c49a87723b7fc50617daf185db4f22db04cc3319b7a47eec27fb18a91f",
+      "patch_bytes": 10756
+    },
+    {
+      "game": "WOGR",
+      "source_file": "data.win",
+      "patch_file": "patches/WOGR_v1.4.2_zh-CN.data.win.xdelta",
+      "source_sha256": "0733567f2065985d48dcc40b3dca71ac5e6f7bcc695b38878c4d547c7a18c9ed",
+      "source_bytes": 18948116,
+      "target_sha256": "3175dd6be0ec7ae0e3a2889b65502f8fc7754d49888b458d3b0e1a0e4dbf7846",
+      "target_bytes": 19092580,
+      "patch_sha256": "c89fd7054f8cd54a81eee1337052aff0ec960037ca6da5177dd7a7e48d0b8427",
+      "patch_bytes": 238176
+    }
+  ],
+  "delivery_scope": "Four delta patches and verification materials only; no complete modified game directory is included.",
+  "status": "partially_complete",
+  "movie_subtitles": {
+    "status": "partially_complete",
+    "counts": {
+      "FOER": {
+        "new": 146,
+        "exact_reuse": 16,
+        "excluded_non_caption_candidates": 69,
+        "written_literals": 162
+      },
+      "WOGR": {
+        "new": 128,
+        "exact_reuse": 29,
+        "excluded_non_caption_candidates": 327,
+        "written_literals": 157
+      },
+      "total": {
+        "new": 274,
+        "exact_reuse": 45,
+        "excluded_non_caption_candidates": 396,
+        "written_literals": 319
+      }
+    },
+    "transcript_only_missing": [
+      {
+        "game": "WOGR",
+        "text": "Thanks for watching!",
+        "time_seconds": [
+          534.04,
+          535.44
+        ],
+        "reason": "Absent from EN cs_sub literals and readable EXE/data.win strings; no safe source literal to patch."
+      }
+    ],
+    "runtime_validation": "not_performed"
+  },
+  "verification": {
+    "xdelta_roundtrip": "all four decoded outputs byte-identical to rebuilt targets",
+    "end_to_end_apply": "validated against clean v1.4.2 bases using apply_patches.py",
+    "runtime_game_test": "not_performed"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "target_release": "Zelda's Adventure Remastered v0.1.4",
+  "target_build": "/workspace/ZAR_CN_work/build/ZAR_CN",
+  "source_translatable_strings": 496,
+  "source_categories": {
+    "FirstSetupMenu": 7,
+    "MainMenu": 8,
+    "NameEntryMenu": 2,
+    "SettingsMenu": 42,
+    "InventoryMenu": 4,
+    "MapMenu": 13,
+    "ExitMenu": 3,
+    "SkipCutsceneHint": 1,
+    "Cutscenes": 104,
+    "Dialogue": 312
+  },
+  "source_high_level_categories": {
+    "UI": 80,
+    "Cutscenes": 104,
+    "Dialogue": 312
+  },
+  "keys_exactly_match_source": true,
+  "missing_source_keys": [],
+  "extra_target_keys": [],
+  "complete_nonempty_strings": 496,
+  "missing_or_empty_paths": [],
+  "unchanged_english_paths": [],
+  "gb_exact_english_key_matches": 0,
+  "gb_unique_normalized_english_key_matches": 19,
+  "gb_ambiguous_normalized_keys": [],
+  "cdi_candidate_paths_reviewed": 53,
+  "cdi_high_confidence_accepted": 38,
+  "cdi_rejected_or_unmatched_total": 378,
+  "cdi_rejected_candidates": {
+    "Subtitles.Dialogue.ForestOfOgham.OghamMerchant.PlentyToBuy.Line01": "cross-line composite; actual English is only “Merchant: Come here, bright young lady.”",
+    "Subtitles.Dialogue.ForestOfOgham.OghamMerchant.PlentyToBuy.Line02": "cross-line composite; actual English is only “I have a wonderful bargain for you!”",
+    "Subtitles.Dialogue.ForestOfOgham.OghamMerchant.PlentyToBuy.Line04": "path mismatch; actual English is “There's plenty to buy!”, not a wise-purchase acknowledgement.",
+    "Subtitles.Dialogue.GreatWimbich.Yvonne.GiveFlute.Line08": "partial translation; actual English begins “Heh heh!” and then says the flute can calm a snake.",
+    "Subtitles.Dialogue.GreatWimbich.Alice.IfYaLikeMusic.Line01": "cross-line composite; actual English ends after “follow your ear to Yvonne,”.",
+    "Subtitles.Dialogue.GreatWimbich.Alice.NothingMoreToSay.Line01": "cross-line composite; actual English is “Alice: Zelda, it's been fun visiting with you,”.",
+    "Subtitles.Dialogue.GreatWimbich.TwinFather.WelcomeToMyHome.Line05": "cross-line composite; actual English ends “No, wait! That can't be true, you just came in.”; the final “You must be Zelda!” is Line06.",
+    "Subtitles.Dialogue.GreatWimbich.TwinFather.CoalAndRubies.Line02": "path mismatch; actual English is the continuation about being a miner on the Plain of Hobel, not coal and rubies.",
+    "Subtitles.Dialogue.GreatWimbich.TwinFather.CoalAndRubies.Line05": "partial/composite mismatch; actual English also asks “are you Eric or Ian?” after “go in peace, little one.”",
+    "Subtitles.Dialogue.GreatWimbich.TwinFather.VaguelyFamiliar.Line01": "cross-line composite; actual English Line01 is only “You seem... vaguely familiar, but, um...”.",
+    "Subtitles.Dialogue.PlainOfAndor.MobilinsHeadInn.LotharTheInnKeeper.Intro.Line02": "manual strict review: partial: Chinese omits the offered cup of Andor cider",
+    "Subtitles.Dialogue.PlainOfAndor.MobilinsHeadInn.LotharTheInnKeeper.PurchaseCalmSpell.Line03": "manual strict review: composite: Chinese adds content not present in this English line",
+    "Subtitles.Dialogue.ShrineOfEarth.YellowSardak.ShesComing.Line01": "manual strict review: name mismatch: English says Llort, candidate says Zelda",
+    "Subtitles.Dialogue.GreatWimbich.Alice.PeculiarLittleTown.Line03": "manual strict review: composite: candidate adds the next line's market-square content",
+    "Subtitles.Dialogue.GreatWimbich.Alice.NothingMoreToSay.Line02": "manual strict review: mismatch: candidate means 'come visit me again', not this English line"
+  },
+  "cdi_gb_overlap": 3,
+  "direct_reuse_unique_paths": 54,
+  "direct_reuse_by_category": {
+    "Dialogue": 54
+  },
+  "non_direct_source_alignment_paths": 442,
+  "source_placeholder_control_tokens": 0,
+  "target_placeholder_control_tokens": 0,
+  "placeholder_control_token_mismatches": [],
+  "validation": "PASS"
+}

@@ -1,0 +1,106 @@
+{
+  "project": "Zelda's Adventure Remastered",
+  "release": "v0.1.4",
+  "language": "zh-Hans",
+  "base_release_archive": "ZeldasAdventurev0.1.4.zip",
+  "base_data_win": {
+    "path": "data.win",
+    "sha256": "7a924cf9bec27abc421fcd0076c3baa0fd8abbed70f54f35c1b3d24e1140d3ea"
+  },
+  "target_data_win": {
+    "sha256": "13cf5a9d076db434c4f8874b66418550bb1c4cfda011e7bc18fb1deb818bd4fb",
+    "standalone_file_in_package": false
+  },
+  "patch": {
+    "path": "patch/data.win.xdelta",
+    "format": "xdelta3",
+    "size_bytes": 2017767,
+    "sha256": "048cbc7184eb9bdafa9b95ba1ae47c266499d73ead3f314f681fcac437c3c476",
+    "replay_validation": {
+      "result": "PASS",
+      "decoded_output_matches_target_byte_for_byte": true,
+      "decoded_output_sha256": "13cf5a9d076db434c4f8874b66418550bb1c4cfda011e7bc18fb1deb818bd4fb"
+    }
+  },
+  "translation": {
+    "source_string_count": 496,
+    "categories": {
+      "ui": 80,
+      "cutscenes": 104,
+      "dialogue": 312
+    },
+    "keys_exact": true,
+    "missing_or_empty": 0,
+    "placeholder_control_mismatches": 0,
+    "direct_reuse": {
+      "gb_exact_english_key_matches": 0,
+      "gb_unique_normalized_english_matches": 19,
+      "cdi_candidates_reviewed": 53,
+      "cdi_high_confidence_accepted": 38,
+      "cdi_gb_overlap": 3,
+      "unique_direct_reuse_paths": 54,
+      "direct_reuse_category_counts": {
+        "dialogue": 54
+      },
+      "non_direct_alignment_paths": 442,
+      "non_direct_category_counts": {
+        "ui": 80,
+        "cutscenes": 104,
+        "dialogue": 258
+      }
+    },
+    "sources": [
+      {
+        "description": "User-provided Zelda's Adventure DX Simplified Chinese package",
+        "version": "v2.2.0",
+        "reused_unique_normalized_matches": 19
+      },
+      {
+        "description": "User-provided Philips CD-i four-game Chinese subtitle technical report and accompanying Zelda's Adventure European/PAL subtitle material",
+        "report_date": "2026-12-22",
+        "za_subtitle_lines_in_report": 523,
+        "separate_release_version_label": null,
+        "accepted_line_matches": 38
+      }
+    ]
+  },
+  "font_and_layout_validation": {
+    "font_atlases": 17,
+    "unique_codepoints": 979,
+    "font_codepoint_pairs_read_back": 16643,
+    "subtitle_strings_checked": 416,
+    "ui_strings_checked": 80,
+    "missing_glyphs": 0,
+    "ui_overflows": 0,
+    "subtitle_overflows": 0,
+    "max_subtitle_line_width_px": 224,
+    "status": "PASS_OFFLINE_TOOL_VALIDATION"
+  },
+  "sprite_validation": {
+    "map_sign_pngs": 14,
+    "item_and_pickup_pngs": 5,
+    "total_pngs": 19,
+    "map_dimensions_px": [384, 240],
+    "validation": "PASS"
+  },
+  "application_tests": {
+    "linux_macos_apply_patch_sh_temporary_copy": {
+      "status": "PASS",
+      "decoded_data_win_matches_target": true,
+      "overlay_png_count": 19,
+      "credits_file_present": true,
+      "original_source_sha_unchanged": true
+    },
+    "windows_apply_patch_bat": "NOT_TESTED_ON_WINDOWS",
+    "in_game_runtime_validation": "NOT_PERFORMED"
+  },
+  "attribution": {
+    "upstream_and_existing_translator_credits_preserved": true,
+    "added_credit": "简体中文翻译与资源整合：Cue"
+  },
+  "package_contents": {
+    "includes_full_game_directory": false,
+    "includes_original_data_win": false,
+    "includes_standalone_target_data_win": false
+  }
+}

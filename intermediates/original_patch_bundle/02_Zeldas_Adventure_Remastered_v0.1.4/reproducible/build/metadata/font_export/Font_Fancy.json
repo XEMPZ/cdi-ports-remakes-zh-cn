@@ -1,0 +1,1745 @@
+{
+  "Name": "Font_Fancy",
+  "DisplayName": "DucDeBerry",
+  "EmSize": 16.0,
+  "Bold": false,
+  "Italic": false,
+  "Charset": 0,
+  "AntiAliasing": 1,
+  "ScaleX": 1.0,
+  "ScaleY": 1.0,
+  "RangeStart": 32,
+  "RangeEnd": 9647,
+  "GlyphCount": 192,
+  "Glyphs": [
+    {
+      "Character": 32,
+      "SourceX": 2,
+      "SourceY": 2,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 33,
+      "SourceX": 171,
+      "SourceY": 89,
+      "SourceWidth": 4,
+      "SourceHeight": 27,
+      "Shift": 6,
+      "Offset": 1
+    },
+    {
+      "Character": 34,
+      "SourceX": 177,
+      "SourceY": 89,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 1
+    },
+    {
+      "Character": 35,
+      "SourceX": 184,
+      "SourceY": 89,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 36,
+      "SourceX": 196,
+      "SourceY": 89,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": -1
+    },
+    {
+      "Character": 37,
+      "SourceX": 209,
+      "SourceY": 89,
+      "SourceWidth": 14,
+      "SourceHeight": 27,
+      "Shift": 14,
+      "Offset": 0
+    },
+    {
+      "Character": 38,
+      "SourceX": 225,
+      "SourceY": 89,
+      "SourceWidth": 13,
+      "SourceHeight": 27,
+      "Shift": 14,
+      "Offset": 1
+    },
+    {
+      "Character": 39,
+      "SourceX": 240,
+      "SourceY": 89,
+      "SourceWidth": 3,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 40,
+      "SourceX": 245,
+      "SourceY": 89,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 2
+    },
+    {
+      "Character": 41,
+      "SourceX": 252,
+      "SourceY": 89,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 42,
+      "SourceX": 271,
+      "SourceY": 89,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 1
+    },
+    {
+      "Character": 43,
+      "SourceX": 365,
+      "SourceY": 89,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 44,
+      "SourceX": 281,
+      "SourceY": 89,
+      "SourceWidth": 3,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 45,
+      "SourceX": 286,
+      "SourceY": 89,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 1
+    },
+    {
+      "Character": 46,
+      "SourceX": 295,
+      "SourceY": 89,
+      "SourceWidth": 3,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 47,
+      "SourceX": 300,
+      "SourceY": 89,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": -1
+    },
+    {
+      "Character": 48,
+      "SourceX": 312,
+      "SourceY": 89,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 49,
+      "SourceX": 324,
+      "SourceY": 89,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 50,
+      "SourceX": 331,
+      "SourceY": 89,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": -1
+    },
+    {
+      "Character": 51,
+      "SourceX": 342,
+      "SourceY": 89,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": -1
+    },
+    {
+      "Character": 52,
+      "SourceX": 353,
+      "SourceY": 89,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 53,
+      "SourceX": 158,
+      "SourceY": 89,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": -2
+    },
+    {
+      "Character": 54,
+      "SourceX": 259,
+      "SourceY": 89,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 55,
+      "SourceX": 147,
+      "SourceY": 89,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": 0
+    },
+    {
+      "Character": 56,
+      "SourceX": 427,
+      "SourceY": 60,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 57,
+      "SourceX": 316,
+      "SourceY": 60,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 58,
+      "SourceX": 327,
+      "SourceY": 60,
+      "SourceWidth": 3,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 59,
+      "SourceX": 332,
+      "SourceY": 60,
+      "SourceWidth": 3,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 60,
+      "SourceX": 337,
+      "SourceY": 60,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 61,
+      "SourceX": 350,
+      "SourceY": 60,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 62,
+      "SourceX": 363,
+      "SourceY": 60,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 63,
+      "SourceX": 376,
+      "SourceY": 60,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": 0
+    },
+    {
+      "Character": 64,
+      "SourceX": 386,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 65,
+      "SourceX": 405,
+      "SourceY": 60,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 66,
+      "SourceX": 438,
+      "SourceY": 60,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 67,
+      "SourceX": 104,
+      "SourceY": 89,
+      "SourceWidth": 14,
+      "SourceHeight": 27,
+      "Shift": 14,
+      "Offset": 0
+    },
+    {
+      "Character": 68,
+      "SourceX": 458,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 69,
+      "SourceX": 477,
+      "SourceY": 60,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 70,
+      "SourceX": 494,
+      "SourceY": 60,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 11,
+      "Offset": 0
+    },
+    {
+      "Character": 71,
+      "SourceX": 2,
+      "SourceY": 89,
+      "SourceWidth": 16,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 72,
+      "SourceX": 20,
+      "SourceY": 89,
+      "SourceWidth": 19,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": -2
+    },
+    {
+      "Character": 73,
+      "SourceX": 41,
+      "SourceY": 89,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 74,
+      "SourceX": 53,
+      "SourceY": 89,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": -1
+    },
+    {
+      "Character": 75,
+      "SourceX": 66,
+      "SourceY": 89,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 14,
+      "Offset": 0
+    },
+    {
+      "Character": 76,
+      "SourceX": 83,
+      "SourceY": 89,
+      "SourceWidth": 19,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": -2
+    },
+    {
+      "Character": 77,
+      "SourceX": 120,
+      "SourceY": 89,
+      "SourceWidth": 25,
+      "SourceHeight": 27,
+      "Shift": 24,
+      "Offset": 0
+    },
+    {
+      "Character": 78,
+      "SourceX": 378,
+      "SourceY": 89,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 19,
+      "Offset": 0
+    },
+    {
+      "Character": 79,
+      "SourceX": 400,
+      "SourceY": 89,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 80,
+      "SourceX": 420,
+      "SourceY": 89,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 81,
+      "SourceX": 206,
+      "SourceY": 118,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 82,
+      "SourceX": 226,
+      "SourceY": 118,
+      "SourceWidth": 19,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 83,
+      "SourceX": 247,
+      "SourceY": 118,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 84,
+      "SourceX": 266,
+      "SourceY": 118,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 85,
+      "SourceX": 285,
+      "SourceY": 118,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 86,
+      "SourceX": 304,
+      "SourceY": 118,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 87,
+      "SourceX": 323,
+      "SourceY": 118,
+      "SourceWidth": 23,
+      "SourceHeight": 27,
+      "Shift": 23,
+      "Offset": 0
+    },
+    {
+      "Character": 88,
+      "SourceX": 348,
+      "SourceY": 118,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 16,
+      "Offset": -2
+    },
+    {
+      "Character": 89,
+      "SourceX": 368,
+      "SourceY": 118,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 90,
+      "SourceX": 385,
+      "SourceY": 118,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 14,
+      "Offset": -1
+    },
+    {
+      "Character": 91,
+      "SourceX": 402,
+      "SourceY": 118,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 2
+    },
+    {
+      "Character": 92,
+      "SourceX": 409,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": -1
+    },
+    {
+      "Character": 93,
+      "SourceX": 421,
+      "SourceY": 118,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 94,
+      "SourceX": 428,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 95,
+      "SourceX": 440,
+      "SourceY": 118,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 11,
+      "Offset": 0
+    },
+    {
+      "Character": 96,
+      "SourceX": 453,
+      "SourceY": 118,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 97,
+      "SourceX": 460,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 98,
+      "SourceX": 472,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 99,
+      "SourceX": 484,
+      "SourceY": 118,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 100,
+      "SourceX": 494,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 101,
+      "SourceX": 2,
+      "SourceY": 147,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 102,
+      "SourceX": 194,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 6,
+      "Offset": 0
+    },
+    {
+      "Character": 103,
+      "SourceX": 182,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": -1
+    },
+    {
+      "Character": 104,
+      "SourceX": 170,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 105,
+      "SourceX": 48,
+      "SourceY": 118,
+      "SourceWidth": 6,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 106,
+      "SourceX": 439,
+      "SourceY": 89,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 107,
+      "SourceX": 446,
+      "SourceY": 89,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 108,
+      "SourceX": 459,
+      "SourceY": 89,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 109,
+      "SourceX": 470,
+      "SourceY": 89,
+      "SourceWidth": 16,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 110,
+      "SourceX": 488,
+      "SourceY": 89,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 111,
+      "SourceX": 2,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 112,
+      "SourceX": 14,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 113,
+      "SourceX": 26,
+      "SourceY": 118,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 114,
+      "SourceX": 37,
+      "SourceY": 118,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": -1
+    },
+    {
+      "Character": 115,
+      "SourceX": 56,
+      "SourceY": 118,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": -1
+    },
+    {
+      "Character": 116,
+      "SourceX": 161,
+      "SourceY": 118,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 6,
+      "Offset": 0
+    },
+    {
+      "Character": 117,
+      "SourceX": 67,
+      "SourceY": 118,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 118,
+      "SourceX": 80,
+      "SourceY": 118,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 119,
+      "SourceX": 91,
+      "SourceY": 118,
+      "SourceWidth": 14,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 0
+    },
+    {
+      "Character": 120,
+      "SourceX": 107,
+      "SourceY": 118,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": -2
+    },
+    {
+      "Character": 121,
+      "SourceX": 120,
+      "SourceY": 118,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": -1
+    },
+    {
+      "Character": 122,
+      "SourceX": 132,
+      "SourceY": 118,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 123,
+      "SourceX": 143,
+      "SourceY": 118,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 1
+    },
+    {
+      "Character": 124,
+      "SourceX": 150,
+      "SourceY": 118,
+      "SourceWidth": 2,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 125,
+      "SourceX": 154,
+      "SourceY": 118,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 1
+    },
+    {
+      "Character": 126,
+      "SourceX": 303,
+      "SourceY": 60,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 160,
+      "SourceX": 301,
+      "SourceY": 60,
+      "SourceWidth": 0,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 161,
+      "SourceX": 295,
+      "SourceY": 60,
+      "SourceWidth": 4,
+      "SourceHeight": 27,
+      "Shift": 6,
+      "Offset": 1
+    },
+    {
+      "Character": 162,
+      "SourceX": 126,
+      "SourceY": 31,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": 0
+    },
+    {
+      "Character": 163,
+      "SourceX": 390,
+      "SourceY": 2,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 164,
+      "SourceX": 403,
+      "SourceY": 2,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 165,
+      "SourceX": 415,
+      "SourceY": 2,
+      "SourceWidth": 14,
+      "SourceHeight": 27,
+      "Shift": 12,
+      "Offset": 0
+    },
+    {
+      "Character": 166,
+      "SourceX": 431,
+      "SourceY": 2,
+      "SourceWidth": 2,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 167,
+      "SourceX": 435,
+      "SourceY": 2,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": -1
+    },
+    {
+      "Character": 168,
+      "SourceX": 448,
+      "SourceY": 2,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": -1
+    },
+    {
+      "Character": 169,
+      "SourceX": 457,
+      "SourceY": 2,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 170,
+      "SourceX": 476,
+      "SourceY": 2,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 6,
+      "Offset": 0
+    },
+    {
+      "Character": 171,
+      "SourceX": 485,
+      "SourceY": 2,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 172,
+      "SourceX": 2,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 173,
+      "SourceX": 117,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 1
+    },
+    {
+      "Character": 174,
+      "SourceX": 15,
+      "SourceY": 31,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 175,
+      "SourceX": 34,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": -1
+    },
+    {
+      "Character": 176,
+      "SourceX": 43,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 1
+    },
+    {
+      "Character": 177,
+      "SourceX": 52,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 178,
+      "SourceX": 65,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": -1
+    },
+    {
+      "Character": 179,
+      "SourceX": 74,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 6,
+      "Offset": -1
+    },
+    {
+      "Character": 180,
+      "SourceX": 83,
+      "SourceY": 31,
+      "SourceWidth": 5,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 181,
+      "SourceX": 90,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 182,
+      "SourceX": 103,
+      "SourceY": 31,
+      "SourceWidth": 12,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 183,
+      "SourceX": 385,
+      "SourceY": 2,
+      "SourceWidth": 3,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 184,
+      "SourceX": 495,
+      "SourceY": 2,
+      "SourceWidth": 4,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 1
+    },
+    {
+      "Character": 185,
+      "SourceX": 379,
+      "SourceY": 2,
+      "SourceWidth": 4,
+      "SourceHeight": 27,
+      "Shift": 4,
+      "Offset": 0
+    },
+    {
+      "Character": 186,
+      "SourceX": 168,
+      "SourceY": 2,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 187,
+      "SourceX": 9,
+      "SourceY": 2,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 1
+    },
+    {
+      "Character": 188,
+      "SourceX": 18,
+      "SourceY": 2,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 189,
+      "SourceX": 35,
+      "SourceY": 2,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 190,
+      "SourceX": 52,
+      "SourceY": 2,
+      "SourceWidth": 16,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": -1
+    },
+    {
+      "Character": 191,
+      "SourceX": 70,
+      "SourceY": 2,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 8,
+      "Offset": 0
+    },
+    {
+      "Character": 192,
+      "SourceX": 80,
+      "SourceY": 2,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 193,
+      "SourceX": 102,
+      "SourceY": 2,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 194,
+      "SourceX": 124,
+      "SourceY": 2,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 195,
+      "SourceX": 146,
+      "SourceY": 2,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 196,
+      "SourceX": 177,
+      "SourceY": 2,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 197,
+      "SourceX": 345,
+      "SourceY": 2,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": -2
+    },
+    {
+      "Character": 198,
+      "SourceX": 199,
+      "SourceY": 2,
+      "SourceWidth": 24,
+      "SourceHeight": 27,
+      "Shift": 22,
+      "Offset": -1
+    },
+    {
+      "Character": 199,
+      "SourceX": 225,
+      "SourceY": 2,
+      "SourceWidth": 14,
+      "SourceHeight": 27,
+      "Shift": 14,
+      "Offset": 0
+    },
+    {
+      "Character": 200,
+      "SourceX": 241,
+      "SourceY": 2,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 201,
+      "SourceX": 258,
+      "SourceY": 2,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 202,
+      "SourceX": 275,
+      "SourceY": 2,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 203,
+      "SourceX": 292,
+      "SourceY": 2,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 15,
+      "Offset": 0
+    },
+    {
+      "Character": 204,
+      "SourceX": 309,
+      "SourceY": 2,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 205,
+      "SourceX": 321,
+      "SourceY": 2,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 206,
+      "SourceX": 333,
+      "SourceY": 2,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 207,
+      "SourceX": 367,
+      "SourceY": 2,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 208,
+      "SourceX": 136,
+      "SourceY": 31,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 209,
+      "SourceX": 414,
+      "SourceY": 31,
+      "SourceWidth": 20,
+      "SourceHeight": 27,
+      "Shift": 19,
+      "Offset": 0
+    },
+    {
+      "Character": 210,
+      "SourceX": 155,
+      "SourceY": 31,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 211,
+      "SourceX": 456,
+      "SourceY": 31,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 212,
+      "SourceX": 476,
+      "SourceY": 31,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 213,
+      "SourceX": 2,
+      "SourceY": 60,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 214,
+      "SourceX": 22,
+      "SourceY": 60,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 215,
+      "SourceX": 42,
+      "SourceY": 60,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 216,
+      "SourceX": 55,
+      "SourceY": 60,
+      "SourceWidth": 18,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 217,
+      "SourceX": 75,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 218,
+      "SourceX": 94,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 219,
+      "SourceX": 113,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 220,
+      "SourceX": 142,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 221,
+      "SourceX": 278,
+      "SourceY": 60,
+      "SourceWidth": 15,
+      "SourceHeight": 27,
+      "Shift": 17,
+      "Offset": 0
+    },
+    {
+      "Character": 222,
+      "SourceX": 161,
+      "SourceY": 60,
+      "SourceWidth": 17,
+      "SourceHeight": 27,
+      "Shift": 18,
+      "Offset": 0
+    },
+    {
+      "Character": 223,
+      "SourceX": 180,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 224,
+      "SourceX": 192,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 225,
+      "SourceX": 204,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 226,
+      "SourceX": 216,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 227,
+      "SourceX": 228,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 228,
+      "SourceX": 240,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 229,
+      "SourceX": 252,
+      "SourceY": 60,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 230,
+      "SourceX": 264,
+      "SourceY": 60,
+      "SourceWidth": 12,
+      "SourceHeight": 27,
+      "Shift": 12,
+      "Offset": 0
+    },
+    {
+      "Character": 231,
+      "SourceX": 446,
+      "SourceY": 31,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 232,
+      "SourceX": 132,
+      "SourceY": 60,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 233,
+      "SourceX": 436,
+      "SourceY": 31,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 234,
+      "SourceX": 268,
+      "SourceY": 31,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 235,
+      "SourceX": 175,
+      "SourceY": 31,
+      "SourceWidth": 8,
+      "SourceHeight": 27,
+      "Shift": 7,
+      "Offset": 0
+    },
+    {
+      "Character": 236,
+      "SourceX": 185,
+      "SourceY": 31,
+      "SourceWidth": 6,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 237,
+      "SourceX": 193,
+      "SourceY": 31,
+      "SourceWidth": 6,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": 0
+    },
+    {
+      "Character": 238,
+      "SourceX": 201,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": -1
+    },
+    {
+      "Character": 239,
+      "SourceX": 210,
+      "SourceY": 31,
+      "SourceWidth": 7,
+      "SourceHeight": 27,
+      "Shift": 5,
+      "Offset": -1
+    },
+    {
+      "Character": 240,
+      "SourceX": 219,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 241,
+      "SourceX": 231,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 242,
+      "SourceX": 244,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 243,
+      "SourceX": 256,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 244,
+      "SourceX": 278,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 245,
+      "SourceX": 402,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 246,
+      "SourceX": 290,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 247,
+      "SourceX": 302,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 13,
+      "Offset": 1
+    },
+    {
+      "Character": 248,
+      "SourceX": 315,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 0
+    },
+    {
+      "Character": 249,
+      "SourceX": 327,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 250,
+      "SourceX": 340,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 251,
+      "SourceX": 353,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 252,
+      "SourceX": 366,
+      "SourceY": 31,
+      "SourceWidth": 11,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": 0
+    },
+    {
+      "Character": 253,
+      "SourceX": 379,
+      "SourceY": 31,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": -1
+    },
+    {
+      "Character": 254,
+      "SourceX": 391,
+      "SourceY": 31,
+      "SourceWidth": 9,
+      "SourceHeight": 27,
+      "Shift": 9,
+      "Offset": 1
+    },
+    {
+      "Character": 255,
+      "SourceX": 12,
+      "SourceY": 147,
+      "SourceWidth": 10,
+      "SourceHeight": 27,
+      "Shift": 10,
+      "Offset": -1
+    },
+    {
+      "Character": 9647,
+      "SourceX": 24,
+      "SourceY": 147,
+      "SourceWidth": 13,
+      "SourceHeight": 27,
+      "Shift": 20,
+      "Offset": 3
+    }
+  ],
+  "TexturePNG": "Font_Fancy.png"
+}

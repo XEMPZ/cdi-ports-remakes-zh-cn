@@ -1,0 +1,35 @@
+{
+  "game": "WOGR",
+  "atlas": "/workspace/FOER_WOGR_CN/work/subtitle_audit/font_atlas/WOGR/font_atlas.png",
+  "atlas_size": [
+    2048,
+    512
+  ],
+  "source_texture": "/workspace/FOER_WOGR_CN/work/texture_previews/WOGR_texture1.png",
+  "source_font_crop": [
+    936,
+    1737,
+    256,
+    256
+  ],
+  "retained_original_font_block": true,
+  "font_file": "/workspace/FOER_WOGR_CN/work/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf",
+  "font_sha256": "0582247a2d5e5240ac8ccb2e18de2253eab59a0764ac807420eb2fdfb6910b42",
+  "texture_sha256": "b8b7bba713bec3b7d9aaed3f4b1f4d8850692d3b73a5c1622beee12dde236d93",
+  "render_size_px": 16,
+  "glyph_cell_px": [
+    22,
+    28
+  ],
+  "glyph_source_px": [
+    18,
+    26
+  ],
+  "glyphs_in_map": 920,
+  "han_chars_in_map": 812,
+  "caption_tsv": "/workspace/FOER_WOGR_CN/docs/subtitles/WOGR_en_caption_translation.tsv",
+  "caption_tsv_sha256": "56467c830f1a74711a8f88ebe3e8dbbd2befeaaac1dbb51c284c9b024b8b76c0",
+  "caption_translation_rows": 157,
+  "full_printable_ascii_requested": true,
+  "capacity": 1458
+}

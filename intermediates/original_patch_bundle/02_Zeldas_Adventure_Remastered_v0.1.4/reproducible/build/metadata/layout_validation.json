@@ -1,0 +1,602 @@
+{
+  "method": "GameMaker glyph Shift advances and injected atlas PNGs; line breaks preserve authored newlines",
+  "canvas": {
+    "width": 384,
+    "height": 240
+  },
+  "source_boxes": {
+    "subtitle_px": 230.39999999999998,
+    "tooltip_px": 280.32
+  },
+  "safe_wrap_limits_px": {
+    "subtitle": 224.0,
+    "tooltip": 272.0
+  },
+  "subtitle_strings_checked": 416,
+  "subtitle_strings_wrapped": 0,
+  "max_subtitle_line_width_px": 224.0,
+  "tooltip_and_feature_strings_max_line_width_px": 235.0,
+  "ui_strings_checked": 80,
+  "ui_overflows": 0,
+  "subtitle_overflows": 0,
+  "missing_glyph_count": 0,
+  "missing_glyphs": [],
+  "codepoints_not_in_font_manifest_count": 0,
+  "codepoints_not_in_font_manifest": [],
+  "samples": {
+    "subtitle_path": "Subtitles.Dialogue.GreatWimbich.TownMerchant.ForThirtySuns.Line01",
+    "subtitle_lines": 2,
+    "subtitle_line_widths_px": [
+      136.0,
+      112.0
+    ],
+    "feature_lines": 5,
+    "tooltip_lines": 3
+  },
+  "wrapped_paths": [],
+  "ui_results": [
+    {
+      "path": "UI.FirstSetupMenu.PreferencesInstructions",
+      "font": "Font_Settings",
+      "max_line_width_px": 77.0,
+      "limit_px": 360,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.FirstSetupMenu.RemasteredModeQuestion",
+      "font": "Font_Settings",
+      "max_line_width_px": 99.0,
+      "limit_px": 360,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.FirstSetupMenu.RemasteredModeFeatureList",
+      "font": "Font_Subtitles_1x",
+      "max_line_width_px": 235.0,
+      "limit_px": 272.0,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.FirstSetupMenu.CurrentMode",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.FirstSetupMenu.OptionClassicMode",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.FirstSetupMenu.OptionRemasteredMode",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.FirstSetupMenu.Confirm",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.PlayButton",
+      "font": "Font_Menu",
+      "max_line_width_px": 48.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.DeleteButton",
+      "font": "Font_Menu",
+      "max_line_width_px": 24.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.DeleteYouSure",
+      "font": "Font_Menu",
+      "max_line_width_px": 48.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.DeleteDeleted",
+      "font": "Font_Menu",
+      "max_line_width_px": 36.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.SettingsButton",
+      "font": "Font_Menu",
+      "max_line_width_px": 24.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.TutorialButton",
+      "font": "Font_Menu",
+      "max_line_width_px": 24.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.ExitButton",
+      "font": "Font_Fancy",
+      "max_line_width_px": 32.0,
+      "limit_px": 96,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MainMenu.EmptySaveFile",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 120,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.NameEntryMenu.EnterThyName",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.NameEntryMenu.DoneButton",
+      "font": "Font_Fancy",
+      "max_line_width_px": 32.0,
+      "limit_px": 120,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.Back",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.MainSubMenu.Game",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.MainSubMenu.AudioVolume",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.MainSubMenu.Controls",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.MainSubMenu.ResetSettings",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.MainSubMenu.SaveSettings",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.MainSubMenu.UnsavedChangesHint",
+      "font": "Font_Subtitles_1x",
+      "max_line_width_px": 128.0,
+      "limit_px": 272.0,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.ToggleOff",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.ToggleOn",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.RemasteredMode",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.RemasteredModeHint",
+      "font": "Font_Subtitles_1x",
+      "max_line_width_px": 172.0,
+      "limit_px": 272.0,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.WindowMode",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.Window",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.Full",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.AspectRatio",
+      "font": "Font_Settings",
+      "max_line_width_px": 33.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.Resolution",
+      "font": "Font_Settings",
+      "max_line_width_px": 33.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.Language",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.GameSubMenu.Subtitles",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.AudioSubMenu.MasterVolume",
+      "font": "Font_Settings",
+      "max_line_width_px": 33.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.AudioSubMenu.MusicVolume",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.AudioSubMenu.SoundFXVolume",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.AudioSubMenu.DialogueVolume",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.DeviceToConfig",
+      "font": "Font_Settings",
+      "max_line_width_px": 44.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.Keys",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.Gamepad",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Left",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Right",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Up",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Down",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Action1",
+      "font": "Font_Settings",
+      "max_line_width_px": 71.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Action2",
+      "font": "Font_Settings",
+      "max_line_width_px": 73.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Inventory",
+      "font": "Font_Settings",
+      "max_line_width_px": 33.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Map",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.BindingNames.Menu",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Left",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Right",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Up",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Down",
+      "font": "Font_Settings",
+      "max_line_width_px": 11.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Escape",
+      "font": "Font_Settings",
+      "max_line_width_px": 23.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Enter",
+      "font": "Font_Settings",
+      "max_line_width_px": 46.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.Arrow",
+      "font": "Font_Settings",
+      "max_line_width_px": 33.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SettingsMenu.ControlsSubMenu.InputNames.StickClick",
+      "font": "Font_Settings",
+      "max_line_width_px": 22.0,
+      "limit_px": 180,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.InventoryMenu.TreasuresCategory",
+      "font": "Font_Small",
+      "max_line_width_px": 18.0,
+      "limit_px": 72,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.InventoryMenu.WeaponsCategory",
+      "font": "Font_Small",
+      "max_line_width_px": 18.0,
+      "limit_px": 72,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.InventoryMenu.MapButton",
+      "font": "Font_Fancy",
+      "max_line_width_px": 32.0,
+      "limit_px": 70,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.InventoryMenu.ExitButton",
+      "font": "Font_Fancy",
+      "max_line_width_px": 32.0,
+      "limit_px": 70,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.Tolemac",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfEarth",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfIllusion",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfAir",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfDestiny",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfWater",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfStrength",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.ShrineOfFire",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 36.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.LocationTitles.GanonsGauntlet",
+      "font": "Font_WorldMap_Title",
+      "max_line_width_px": 45.0,
+      "limit_px": 60,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.CompassDirections.North",
+      "font": "Font_WorldMap_Compass",
+      "max_line_width_px": 10.0,
+      "limit_px": 24,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.CompassDirections.West",
+      "font": "Font_WorldMap_Compass",
+      "max_line_width_px": 10.0,
+      "limit_px": 24,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.CompassDirections.East",
+      "font": "Font_WorldMap_Compass",
+      "max_line_width_px": 10.0,
+      "limit_px": 24,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.MapMenu.CompassDirections.South",
+      "font": "Font_WorldMap_Compass",
+      "max_line_width_px": 10.0,
+      "limit_px": 24,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.ExitMenu.SaveAndQuit",
+      "font": "Font_Regular",
+      "max_line_width_px": 80.0,
+      "limit_px": 232,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.ExitMenu.QuitWithoutSave",
+      "font": "Font_Regular",
+      "max_line_width_px": 96.0,
+      "limit_px": 232,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.ExitMenu.ReturnToGame",
+      "font": "Font_Regular",
+      "max_line_width_px": 64.0,
+      "limit_px": 232,
+      "status": "PASS"
+    },
+    {
+      "path": "UI.SkipCutsceneHint",
+      "font": "Font_Regular",
+      "max_line_width_px": 112.0,
+      "limit_px": 180,
+      "status": "PASS"
+    }
+  ],
+  "offline_preview": "/workspace/ZAR_CN_work/build/metadata/layout_preview.png",
+  "applied_to_strings": false,
+  "validation": "PASS"
+}

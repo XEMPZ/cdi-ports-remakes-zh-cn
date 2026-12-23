@@ -1,0 +1,2 @@
+Trying to load file: '/workspace/FOER_WOGR_CN/work/original_base/WOGR/data.win'
+sprites=579; matched=0

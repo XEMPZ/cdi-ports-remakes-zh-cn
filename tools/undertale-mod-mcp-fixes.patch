@@ -1,0 +1,38 @@
+diff --git a/UndertaleModMcp/Services/GameDataSession.cs b/UndertaleModMcp/Services/GameDataSession.cs
+index 36f97af..4c03eff 100644
+--- a/UndertaleModMcp/Services/GameDataSession.cs
++++ b/UndertaleModMcp/Services/GameDataSession.cs
+@@ -35,10 +35,17 @@ public class GameDataSession : IDisposable
+             Data = UndertaleIO.Read(fs, (warning, isImportant) =>
+             {
+                 Console.Error.WriteLine($"[WARN] {(isImportant ? "IMPORTANT " : "")}{warning}");
+-            }, message => Console.WriteLine($"[INFO] {message}"));
++            }, message => Console.Error.WriteLine($"[INFO] {message}"));
+             FilePath = path;
+-            DecompileContext = new GlobalDecompileContext(Data);
+-            GlobalDecompileContext.BuildGlobalFunctionCache(Data);
++            if (!Data.IsYYC() && Data.Code != null)
++            {
++                DecompileContext = new GlobalDecompileContext(Data);
++                GlobalDecompileContext.BuildGlobalFunctionCache(Data);
++            }
++            else
++            {
++                DecompileContext = null;
++            }
+         }
+     }
+ 
+@@ -54,8 +61,10 @@ public class GameDataSession : IDisposable
+             string tempPath = dest + ".temp";
+             try
+             {
+-                using var fs = new FileStream(tempPath, FileMode.Create, FileAccess.Write);
+-                UndertaleIO.Write(fs, Data, message => Console.WriteLine($"[INFO] {message}"));
++                using (var fs = new FileStream(tempPath, FileMode.Create, FileAccess.Write))
++                {
++                    UndertaleIO.Write(fs, Data, message => Console.Error.WriteLine($"[INFO] {message}"));
++                }
+                 File.Move(tempPath, dest, true);
+             }
+             catch

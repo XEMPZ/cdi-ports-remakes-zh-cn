@@ -1,0 +1,4039 @@
+{
+  "game": "WOGR",
+  "input": "/workspace/FOER_WOGR_CN/work/final_modified_files/WOGR/WOGR.exe",
+  "output": "/workspace/FOER_WOGR_CN/work/subtitle_audit/rebuilt/WOGR.exe",
+  "dry_run": false,
+  "input_sha256": "eafb0c0262fd750f308ebfdf4ef052e6e7657bb0a3c00433af470abdd1bae6da",
+  "output_sha256": "3b7e261d8068439f9acc4efceccf2506e4ca3413d30b8933ad31d4244f3a4ac9",
+  "input_bytes": 13646336,
+  "output_bytes": 13646336,
+  "pe_offset": 288,
+  "candidate_rows": 484,
+  "status_counts": {
+    "new": 128,
+    "exclude": 327,
+    "reuse": 29
+  },
+  "written_occurrences": 157,
+  "written_script_lines": 157,
+  "skipped_rows": [
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "5",
+      "source_en": ", gamepad=\"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "7",
+      "source_en": "Binding \"axis_negative\" not found; binding is corrupted",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "8",
+      "source_en": "Warning! Legacy gamepad constant found, updating value (=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "9",
+      "source_en": "\" not recognised",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "10",
+      "source_en": ", threshold=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "11",
+      "source_en": "mouse wheel up",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "12",
+      "source_en": "Binding \"value\" not found; binding is corrupted",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "13",
+      "source_en": "mouse wheel down",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "14",
+      "source_en": "empty binding",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "15",
+      "source_en": "Binding type \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": "16",
+      "source_en": "Binding \"type\" not found; binding is corrupted",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "3",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "4",
+      "source_en": "\" is a chord verb. Verbs passed to this function must be basic verb",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "5",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "6",
+      "source_en": "Value provided is not a binding",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "7",
+      "source_en": "\" doesn't exist",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "8",
+      "source_en": "Profile name \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "9",
+      "source_en": "\" not recognised",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "10",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "11",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": "12",
+      "source_en": "Warning! Cannot test binding collisions, profile was <undefined>",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": "4",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": "5",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": "6",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": "7",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_11",
+      "line_no": "2",
+      "source_en": "This key opens the gate.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "3",
+      "source_en": "I know!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "5",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "6",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "7",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "8",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "9",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "10",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "11",
+      "source_en": "Invalid source player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "12",
+      "source_en": "Source player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "13",
+      "source_en": "Destination player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": "14",
+      "source_en": "Invalid destination player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "2",
+      "source_en": "Hahahahahaha....next!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "5",
+      "source_en": "music/m_sakado_map11.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "6",
+      "source_en": "Figo !",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "7",
+      "source_en": "music/m_dordung_cave_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "8",
+      "source_en": "music/m_aru_ainu_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "9",
+      "source_en": "music/m_sakado_map10.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "10",
+      "source_en": "music/m_reesong_palace_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "11",
+      "source_en": "music/m_nokani_forest_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "12",
+      "source_en": "music/m_shutoy_lake_map9.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "13",
+      "source_en": "music/m_tykogi_tower_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "14",
+      "source_en": "music/m_sakado_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "15",
+      "source_en": "music/m_hanyu_forest_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "16",
+      "source_en": "music/m_shutoy_lake_map5.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "17",
+      "source_en": "music/m_dodomai_palace_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "18",
+      "source_en": "music/m_shutoy_lake_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "19",
+      "source_en": "music/m_dodomai_palace_map6.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "20",
+      "source_en": "music/m_dodomai_palace_map11.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "21",
+      "source_en": "music/m_tykogi_tower_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "22",
+      "source_en": "music/m_dodomai_palace_map5.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "23",
+      "source_en": "music/m_tykogi_tower_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "24",
+      "source_en": "music/m_shutoy_lake_map6.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "25",
+      "source_en": "music/m_sakado_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "26",
+      "source_en": "music/m_tykogi_tower_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "27",
+      "source_en": "music/m_nokani_forest_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "28",
+      "source_en": "music/m_reesong_palace_map9.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "29",
+      "source_en": "music/m_gobiyan_ship_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "30",
+      "source_en": "music/m_hanyu_forest_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "31",
+      "source_en": "music/m_shutoy_lake_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "32",
+      "source_en": "music/m_shutoy_lake_map8.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "33",
+      "source_en": "music/m_washubi_swamp_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "34",
+      "source_en": "music/m_shutoy_lake_map7.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "35",
+      "source_en": "music/m_dodomai_palace_map10.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "36",
+      "source_en": "music/m_shutoy_lake_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "37",
+      "source_en": "music/m_dodomai_palace_map9.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "38",
+      "source_en": "music/m_dodomai_palace_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "39",
+      "source_en": "music/m_shrine_of_gamelon_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "40",
+      "source_en": "music/m_gobiyan_ship_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "41",
+      "source_en": "music/m_sakado_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "42",
+      "source_en": "music/m_dodomai_palace_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "43",
+      "source_en": "music/m_dodomai_palace_map8.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "44",
+      "source_en": "music/m_sakado_map5.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "45",
+      "source_en": "music/m_reesong_palace_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "46",
+      "source_en": "music/m_sakado_map12.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "47",
+      "source_en": "Oh ja?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "48",
+      "source_en": "music/m_reesong_palace_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "49",
+      "source_en": "music/m_ahitaru_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "50",
+      "source_en": "music/m_shutoy_lake_map10.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "51",
+      "source_en": "music/m_sakado_map8.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "52",
+      "source_en": "music/m_reesong_palace_map5.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "53",
+      "source_en": "music/m_shutoy_lake_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "54",
+      "source_en": "music/m_reesong_palace_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "55",
+      "source_en": "music/m_aru_ainu_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "56",
+      "source_en": "music/m_shrine_of_gamelon_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "57",
+      "source_en": "music/m_sakado_map13.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "58",
+      "source_en": "(old=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "59",
+      "source_en": "music/m_sakado_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "60",
+      "source_en": "music/m_aru_ainu_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "61",
+      "source_en": "music/m_reesong_palace_map8.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "62",
+      "source_en": "music/m_dodomai_palace_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "63",
+      "source_en": "music/m_kobitan_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "64",
+      "source_en": "music/m_kobitan_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "65",
+      "source_en": "music/m_nokani_forest_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "66",
+      "source_en": "music/m_kobitan_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "68",
+      "source_en": "music/m_sakado_map9.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "69",
+      "source_en": "music/m_shrine_of_gamelon_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "70",
+      "source_en": "music/m_sakado_map6.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "71",
+      "source_en": "music/m_washubi_swamp_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "72",
+      "source_en": "music/m_reesong_palace_map6.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "73",
+      "source_en": "music/m_kobitan_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "74",
+      "source_en": "music/m_sakado_map7.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "75",
+      "source_en": "music/m_washubi_swamp_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "76",
+      "source_en": "music/m_fairy_pool.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "77",
+      "source_en": "music/m_gobiyan_ship_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "78",
+      "source_en": "music/m_dodomai_palace_map7.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "79",
+      "source_en": "music/m_dordung_cave_map1.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "80",
+      "source_en": "music/m_ahitaru_map2.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "81",
+      "source_en": "music/m_ahitaru_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "82",
+      "source_en": "music/m_ahitaru_map4.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "83",
+      "source_en": "music/m_main_menu.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "84",
+      "source_en": "music/m_reesong_palace_map7.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": "85",
+      "source_en": "music/m_gobiyan_ship_map3.ogg",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "1",
+      "source_en": "Виззроуб боится только самого себя. Найди способ отразить его атаки. Мало того, он держит у себя стерво- ой, то есть прекрасную Леди Альму. Может она согласится помочь если ты ее спасешь?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "4",
+      "source_en": "Дай бедному дитя Макото хоть что-нибудь поесть! Она ведь любит яйца, верно? Прекрасно, значит тебе надо украсть парочку из гнезда Арпагосов в Сакадо.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "5",
+      "source_en": "Was um alles in der Welt ist mit Herzog Onkleds Palast los?! Der Zauberer Hektan hält den tapferen Lord Kiro gefangen! Er scheint anfällig für einen direkten Angriff auf seine Brust zu sein...",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "6",
+      "source_en": "Quando avrai trovato delle fate per la loro polvere, Lika ti farà un bel mantello magico.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "7",
+      "source_en": "Le capitaine de ce navire était connu pour 'réfléchir' assez souvent. Vous devriez voir ce qui réside dans ses quartiers. Oh, mais n'oubliez pas de fouiller ce nid d'Arpagos, Zelda!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "8",
+      "source_en": "N'oubliez pas de prendre la clé de la porte de Reesong que le duc a laissée tomber!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "10",
+      "source_en": "Ah, Sakado, the bustling port town...wait, where is everyone? Oh dear, there are monsters! Worse, a foul Gibdo has taken up residency in the church! He's shrouded in darkness, but maybe a 'shroud' is the key to his unwrapping!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "12",
+      "source_en": "Diese abscheulichen Hexen sollen zur Hölle fahren! Heiz ihnen ordentlich ein und befreie die gefrorenen Feen!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "13",
+      "source_en": "Myra la amistosa hada del bosque ayuda a viajeros de buen corazón. Le gustan mucho en particular las plumas. ¿Quizá puedas tomar una de un nido de Arpagos?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "14",
+      "source_en": "Donnez à manger à cette pauvre enfant affamée, Makoto! Je crois qu'elle veut une sorte d'oeuf au plat, n'est-ce pas? Je sais qu'un nid d'Arpagos a infesté l'une des maisons de la ruelle de Sakado.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "15",
+      "source_en": "Избавь город от противного Вира, поселившегося в амбаре. Без фонаря ты, правда, долго не продержишься...может, стоит поискать в одном из заброшенных домов?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "16",
+      "source_en": "Yokan heeft z'n hengel in de wilgen gehangen en is een smid geworden! Hij kan jouw zwaard verbeteren als je 'm een kristal geeft.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "19",
+      "source_en": "Wizzrobe solo puede ser vencido por sus propios hechizos. Necesitarás una forma para 'reflejar' sus ataques. Tiene a la presumida - quiero decir, hermosa - Dama Alma capturada. ¿Quizá ella te recompense si la liberas?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "20",
+      "source_en": "¡No olvides tomar la llave a la Puerta de Reesong que el Duque dejó caer!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "21",
+      "source_en": "Si dice nel villaggio che Yokan il povero pescatore è bloccato a Ahitaru. Dovresti andare a vedere !",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": "25",
+      "source_en": "Ah, Sakado, bella città portuaria... Aspetta, dove sono tutti ? Oh mio dio, ci sono i mostri ! E Gibdo risiede nella chiesa ! Che oscura sindone... Ma forse una sindone sarà il mezzo per batterlo !",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_fairy_pool_1",
+      "line_no": "5",
+      "source_en": "Hotswap callback set to an illegal value (typeof=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_fairy_pool_1",
+      "line_no": "6",
+      "source_en": "Warning! Cannot hotswap because player 0 is a ghost",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": "3",
+      "source_en": "Merci.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": "7",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": "8",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": "9",
+      "source_en": "Ehi !",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": "10",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": "11",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "18",
+      "source_en": "Verb \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "19",
+      "source_en": "controls.ini",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "20",
+      "source_en": "Verb \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "21",
+      "source_en": "Ouch !",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "22",
+      "source_en": "\" (vendor=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "23",
+      "source_en": "not a gamepad trigger",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "24",
+      "source_en": ", product=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "25",
+      "source_en": "switch joycon right",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "26",
+      "source_en": "no mapping",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "27",
+      "source_en": "), description = \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "28",
+      "source_en": "Valve Streaming Gamepad",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "29",
+      "source_en": ", guessed=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "30",
+      "source_en": "Warning! Resetting Input's mapping for gamepad",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "31",
+      "source_en": "switch joycon left",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "32",
+      "source_en": "cannot remove GameMaker's native mapping string, this feature is not supported by Input on this platform",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "33",
+      "source_en": "has a custom mapping, clearing GameMaker's native mapping string",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "34",
+      "source_en": "Impa ?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "35",
+      "source_en": "Setting Stadia controller to analogue trigger mapping for gamepad",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "36",
+      "source_en": "xbox 360",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "37",
+      "source_en": "Recalibrated XInput trigger scale for gamepad",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "38",
+      "source_en": "discovered, type = \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "39",
+      "source_en": "controls.ini",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "40",
+      "source_en": "Merci.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "41",
+      "source_en": "Impa?!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "42",
+      "source_en": "controller type definitions found",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "43",
+      "source_en": "Loaded in",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": "44",
+      "source_en": "Loading controller type CSV from \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": "3",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": "4",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": "5",
+      "source_en": "not a gamepad trigger",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": "6",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": "7",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": "1",
+      "source_en": "It's too dark to see Ganon,",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": "4",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": "5",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": "6",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": "7",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_8_1",
+      "line_no": "3",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_8_1",
+      "line_no": "4",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_8_1",
+      "line_no": "5",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_8_1",
+      "line_no": "6",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_reesong_palace_8_2",
+      "line_no": "1",
+      "source_en": "Ahhh...THE CHAINS! NOOO!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "4",
+      "source_en": "Verb \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "5",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "6",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "7",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "8",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "9",
+      "source_en": "State \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "10",
+      "source_en": "\" not recognised",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "11",
+      "source_en": "Verb \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "12",
+      "source_en": "Hotswap callback must be a function, a script, or <undefined>",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "13",
+      "source_en": "\"alternate\" argument too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "14",
+      "source_en": "Impa?!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "15",
+      "source_en": "\" not recognised",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "16",
+      "source_en": ")\nIncrease INPUT_MAX_ALTERNATE_BINDINGS for more alternate binding slots",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "17",
+      "source_en": "\" is a chord verb. Verbs passed to this function must be basic verb",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "18",
+      "source_en": "Invalid \"alternate\" argument (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "19",
+      "source_en": "\" not supported",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "20",
+      "source_en": "\" doesn't exist",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "21",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "22",
+      "source_en": "Source must be specified when getting a binding from the default player",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "23",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "24",
+      "source_en": "Player \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "25",
+      "source_en": "Profile name \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "26",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": "27",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "1",
+      "source_en": "Qu'est-il arrivé au palais du Duc d'Onkled?! Hektan le sorcier a emprisonné le brave Lord Kiro! Il semble faible à un coup direct dans la poitrine...",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "2",
+      "source_en": "Gleeoks houden van donkere grotten en schatten. Misschien bewaakt hij een kristal?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "4",
+      "source_en": "Alle inwoners van Sakado zijn gevangen genomen! Bevrijd die arme bakker Harbanno en Burgemeester Cravendish, lieverd. En laat die Iron Knuckle je vechthandschoen maar goed voelen!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "5",
+      "source_en": "Вы поглядите как Ганон здесь обосновался! О, боже, я чувствую присутствие твоего отца! Жаль, что без Света Фей мы ни за что в жизни его не отыщем. Быть может, лесная фея Мира сможет помочь тебе пронзить тьму?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "7",
+      "source_en": "These hideous witches need to go to the underworld! Cleanse the pool of their presence and free the frozen fairies.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "8",
+      "source_en": "You've explored this place to the best of your ability, dearie.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "9",
+      "source_en": "The captain of this ship was known to 'reflect' quite often. You should see what resides in his quarters. Oh, but don't forget to search that Apargos nest, Zelda!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "10",
+      "source_en": "Lubonga weigerde haar huis en breiwerk achter te laten. Helaas wordt de sleutel voor haar huis bewaakt door een Dodongo. Misschien wilt ze, als je haar ziet, iets breien om Gibdo af te schrikken?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "11",
+      "source_en": "Oh malheur! Je ne peux pas croire que le duc ait pu trahir Hyrule comme ça! Vous avez entendu Lord Kiro, allez dans une pièce avec un grand tableau à côté de la porte et frappez-la pour recevoir la clé des appartements d'Onkled.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "12",
+      "source_en": "Hmm, dieser Palast wurde zu Ganons neuem Unterschlupf. Ohje, Dein Vater ist auch hier! Leider kannst Du die Gegner nicht richtig sehen. Vielleicht kann Dir die Waldfee Myra klare Sicht verschaffen?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "13",
+      "source_en": "Warning! GUID was empty",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "14",
+      "source_en": "Geef die hongerige Makoto iets te eten! Volgens mij wilt ze iets met een ei klaarmaken? Misschien kan je een ei vinden in de toren in Sakado, in het steegje.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "15",
+      "source_en": "Zelda, hoewel je moedig en goed voorbereid bent, maak je geen kans tegen Ganon zonder de heilige schat van het land, de Toverstaf van Gamelon. Zoek deze in de Graftombe van Gamelon!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "16",
+      "source_en": "Questo palazzo è diventato la tana di Ganon ! Tuo padre è lì ! Ma ti manca il potere per vedere i nemici. Forse Myra, la fata della foresta, ti darà qualcosa per aiutarti ?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "17",
+      "source_en": "Habla con Grimbo, el alquimista loco, al borde del pantano. Una vez tengas una espora del bosque e Hanyu, deberías ir a buscarlo y ver qué puede hacer por tí.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "18",
+      "source_en": "\" driver ID does not match expected (Found",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "19",
+      "source_en": "¡Lika es la única suficientemente loca como para quedarse ahí en medio de esos monstruos! Bueno, aparte de Ushrom, el tendero codicioso. Deberías ver si ella tiene algo para aquellos que luchan contra las fuerzas del mal.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "20",
+      "source_en": "\" does not fit expected pattern. VID+PID cannot be extracted",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "21",
+      "source_en": ", expect either 0300 or 0500)",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "22",
+      "source_en": "Warning! GUID \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "23",
+      "source_en": "Ich hörte, dass der hilfsbereite Fischer Yokan mit dem Schmieden angefangen hat. Sicherlich kann er Dein Schwert härten, wenn Du ihm die richtige Kristallsorte vorbeibringst.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "24",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "25",
+      "source_en": "Oh jee, dit wrak is te eng! Een Arpagos nest is te vinden boven op de mast van het schip. De Arpagos de sleutel van de kajuit gestolen en naar hun nest gebracht. Maar zo te zien is dat niet alles...",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "26",
+      "source_en": "Verb not recognised (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "27",
+      "source_en": "Sei pronta a combattere Ganon e a salvare tuo padre. Sono fiera di te. La Triforza della Saggezza dice 'un pozzo di speranza possiede la chiave per Ganon e ti dice di cadere... buona fortuna !",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "28",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "29",
+      "source_en": "¡Oh, este espantoso lugar está de miedo! Puedo vislumbrar un nido de Arpagos al tope del puesto de vigía del barco. Pienso que han llevado ahí la llave a la recámara del capitán. Hm, también parece haber algo más en ese nido...",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "30",
+      "source_en": "Ce palais est devenu le nouveau repaire de Ganon! Oh mon Dieu, votre père est là! Mais vous n'avez pas la vue pour voir les ennemis à l'intérieur. Peut-être que Myra, la fée de la forêt, peut clarifier votre vision?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "31",
+      "source_en": "Je crois avoir vu Myra la fée de la forêt grimper à la cime des arbres, ma chérie. Vous devriez voir ce qu'elle fait.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "32",
+      "source_en": "Ho visto Myra scalare gli alberi nella foresta. Dovresti vedere cosa fà.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "33",
+      "source_en": "Если какие-нибудь особо щедрые феи дадут тебе немного своей пыльцы - отнеси ее Лике, она сделает тебе плащ-невидимку.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": "34",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "2",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "3",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "4",
+      "source_en": "Verb not recognised (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "5",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "6",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "7",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "8",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "9",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": "10",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "3",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "4",
+      "source_en": "Profile name \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "5",
+      "source_en": ")\nIncrease INPUT_MAX_ALTERNATE_BINDINGS for more alternate binding slots",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "6",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "7",
+      "source_en": "\" doesn't exist",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "8",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "9",
+      "source_en": "\"alternate\" argument too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "10",
+      "source_en": "Invalid \"alternate\" argument (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": "11",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": "4",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": "5",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": "6",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": "7",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_1",
+      "line_no": "5",
+      "source_en": "Jeu Un",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_2",
+      "line_no": "2",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_2",
+      "line_no": "3",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_2",
+      "line_no": "4",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_2",
+      "line_no": "5",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_2",
+      "line_no": "6",
+      "source_en": "Verb not recognised (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_3",
+      "line_no": "1",
+      "source_en": "Les mystérieuses Spores d'Hanyu poussent dans les profondeurs de la forêt. Je crois que Grimbo en cherchait une, alors essayez d'en chercher.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_3",
+      "line_no": "2",
+      "source_en": "юбонга довольно храбра - все никак не хочет отвлекаться от вязания у себя дома. К сожалению, ключ от ее дома украло страшное рогатое чудовище. Если встретишь ее - спроси, нет ли у нее чего-нибудь против плотно закутанных негодяев.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_3",
+      "line_no": "3",
+      "source_en": "Lika is de enige die gek genoeg is om in Sakado te blijven, tussen al die Daira. Naast Ushrom, de winkeleigenaar in ieder geval. Misschien heeft Lika iets te bieden om het tegen Ganon op te nemen.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_sakado_6_3",
+      "line_no": "5",
+      "source_en": "Oh, what has happened to the guest palace? There are invisible monsters everywhere! The front gate is locked, but maybe Duke Onkled has the key?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": "2",
+      "source_en": "Feeën",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": "5",
+      "source_en": "(voll)",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": "7",
+      "source_en": "Flûte",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": "9",
+      "source_en": "Impa?!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "1",
+      "source_en": "¡Estas horribles brujas deberían irse al inframundo! Limpia el estanque de su presencia y libera a las hadas de su conjuro.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "2",
+      "source_en": "Sconfiggi questa creature nel fenile, cara. Avrai bisogno di qualcosa per illuminare il buio. Cerca qualcosa in una casa aperta.",
+      "status": "exclude",
+      "reason": "其他语言误提取（非英文字幕）"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "3",
+      "source_en": "Попался!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "5",
+      "source_en": "Рыбак Йокан выбрал поистине ужасное место для забрасывания невода. Принеси что-нибудь, что может снести камень и освободи его, дорогуша.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "6",
+      "source_en": "Gib dem armen, hungrigen Kind Makoto etwas zu essen! Sie möchte ein Gericht mit Eiern, oder? Ich glaube außerdem, dass eines der Häuser in Sakados Seitenstraßen von Arpagos befallen wurde, die dort ihre Nester gebaut haben.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "7",
+      "source_en": "Не забудь проверить гнездо Арпагосов!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "8",
+      "source_en": "Das Gebäude in der Seitenstraße ist zu einem schmutzigen Arpagos-Nest verkommen. Vielleicht haben sie ja ein brauchbares Ei zurückgelassen? Solche Eier eignen sich perfekt für Omeletts!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "9",
+      "source_en": "Ах, какое несчастье постигло гостевой дворец? Он весь кишит невидимыми монстрами! Главные ворота закрыты, но может у Онкледа найдется ключ?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "10",
+      "source_en": "Hmm, comment est-il possible d'avoir vu ça, ma chère? C'est curieux.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "11",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "12",
+      "source_en": "Ce bâtiment dans la ruelle arrière est devenu un sale perchoir d'Arpagos! Ils ont peut-être laissé un œuf précieux dans leur nid. Ils font de bonnes omelettes!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "13",
+      "source_en": "Dispose of that nasty Vire in the barn, dear. Oh, but you'll need something to light up the dark...perhaps you should search one of the unlocked homes?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "14",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "15",
+      "source_en": "Die tapfere Lubonga weigert sich den Ort zu verlassen und strickt stattdessen munter wieter. Traurigerweise wurde ihr der Haustürschlüssel von einer schmutzigen, gehörnten Kreatur gestohlen. Wenn Du sie triffst, kann sie Dir vielleicht etwas fertigen, womit Du mit diesem Mullbindenmisthaufen fertig wirst?",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "16",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "1",
+      "source_en": "Sla op het hoofd om zijn kamer binnen te gaan!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": "2",
+      "source_en": "Graaf Onkled bedroog de Koning!",
+      "status": "exclude",
+      "reason": "其他语言误提取（非英文字幕）"
+    },
+    {
+      "script_key": "en_tykogi_tower_2",
+      "line_no": "1",
+      "source_en": "Come on! Hurry!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_2",
+      "line_no": "4",
+      "source_en": "Come see me in Sakado!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "4",
+      "source_en": "\" doesn't exist\nPlease make sure it has been defined in __input_config_verbs()",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "5",
+      "source_en": "Verb group \"",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "6",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "7",
+      "source_en": "Cannot claim",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "8",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "9",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "10",
+      "source_en": ", no gamepad bindings have been created in a default profile (see __input_config_verbs_and_bindings())",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "11",
+      "source_en": ", no virtual button bindings have been created in a default profile (see __input_config_verbs_and_bindings())",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "12",
+      "source_en": ", no mouse bindings have been created in a default profile (see __input_config_verbs_and_bindings())",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "13",
+      "source_en": ", no keyboard or mouse bindings have been created in a default profile (see __input_config_verbs_and_bindings())",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "14",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": "15",
+      "source_en": "Invalid source provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_1",
+      "line_no": "2",
+      "source_en": "Oh, the indignity!",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "2",
+      "source_en": "Thank you, Princess.",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "4",
+      "source_en": "(vendor=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "5",
+      "source_en": ", product=",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "6",
+      "source_en": "Warning! No SDL definition found for",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "7",
+      "source_en": "Verb not recognised (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "8",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "9",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "10",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": "11",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": "5",
+      "source_en": "Invalid player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": "6",
+      "source_en": "Player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": "7",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": "8",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": "3",
+      "source_en": "Invalid destination player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": "4",
+      "source_en": ")\nIncrease INPUT_MAX_PLAYERS to support more players",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": "5",
+      "source_en": "must be less than",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": "6",
+      "source_en": "Destination player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": "7",
+      "source_en": "Source player index too large (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": "8",
+      "source_en": "Invalid source player index provided (",
+      "status": "exclude",
+      "reason": "资源路径/调试/菜单或其他语言误提取"
+    }
+  ],
+  "operations": [
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": 1,
+      "source": "Nice jump over the Gohma pit! Here, have a drink.",
+      "zh": "跳过戈玛坑！来，喝点。",
+      "source_bytes": 49,
+      "translation_bytes": 33,
+      "offset": 11162464,
+      "script_begin": 11162384,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": 2,
+      "source": "Hey, there's a fisherman trapped in the fish head!",
+      "zh": "嘿，鱼头里困着个渔夫！",
+      "source_bytes": 50,
+      "translation_bytes": 33,
+      "offset": 11162520,
+      "script_begin": 11162384,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": 3,
+      "source": "Really?",
+      "zh": "真？",
+      "source_bytes": 7,
+      "translation_bytes": 6,
+      "offset": 11162576,
+      "script_begin": 11162384,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": 4,
+      "source": "Thanks. [drinks]",
+      "zh": "谢（饮水）",
+      "source_bytes": 16,
+      "translation_bytes": 15,
+      "offset": 11162584,
+      "script_begin": 11162384,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_3_1",
+      "line_no": 6,
+      "source": "Hey!",
+      "zh": "嘿",
+      "source_bytes": 4,
+      "translation_bytes": 3,
+      "offset": 11163444,
+      "script_begin": 11162384,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_3_2",
+      "line_no": 1,
+      "source": "Thanks. [drinks]",
+      "zh": "谢（饮水）",
+      "source_bytes": 16,
+      "translation_bytes": 15,
+      "offset": 11321856,
+      "script_begin": 11321704,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_3_2",
+      "line_no": 2,
+      "source": "Nice jump over the Gohma pit! Here, have a drink.",
+      "zh": "跳过戈玛坑！来，喝点。",
+      "source_bytes": 49,
+      "translation_bytes": 33,
+      "offset": 11321880,
+      "script_begin": 11321704,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": 1,
+      "source": "That's the LAST time I'm going fishing! See you in Sakado!",
+      "zh": "再也不钓鱼了！萨卡多见！",
+      "source_bytes": 58,
+      "translation_bytes": 36,
+      "offset": 11078168,
+      "script_begin": 11078096,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ahitaru_4",
+      "line_no": 2,
+      "source": "Thanks! You saved me!",
+      "zh": "谢谢你救了我",
+      "source_bytes": 21,
+      "translation_bytes": 18,
+      "offset": 11078232,
+      "script_begin": 11078096,
+      "status": "new"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": 1,
+      "source": "Everyone ran when the Gleeok came!",
+      "zh": "格利奥克来，大家跑了！",
+      "source_bytes": 34,
+      "translation_bytes": 33,
+      "offset": 11298000,
+      "script_begin": 11297920,
+      "status": "new"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": 2,
+      "source": "Here's a shroud that scares the wraps off Gibdo!",
+      "zh": "这块裹布能把吉布多吓得屁滚尿流。",
+      "source_bytes": 48,
+      "translation_bytes": 48,
+      "offset": 11298040,
+      "script_begin": 11297920,
+      "status": "new"
+    },
+    {
+      "script_key": "en_aru_ainu_3_1",
+      "line_no": 3,
+      "source": "But monsters know better than bothering me!",
+      "zh": "可那些怪物就只会来烦我。",
+      "source_bytes": 43,
+      "translation_bytes": 36,
+      "offset": 11298096,
+      "script_begin": 11297920,
+      "status": "new"
+    },
+    {
+      "script_key": "en_aru_ainu_3_2",
+      "line_no": 1,
+      "source": "But monsters know better than bothering me!",
+      "zh": "可那些怪物就只会来烦我。",
+      "source_bytes": 43,
+      "translation_bytes": 36,
+      "offset": 11223392,
+      "script_begin": 11223312,
+      "status": "new"
+    },
+    {
+      "script_key": "en_aru_ainu_3_2",
+      "line_no": 2,
+      "source": "Everyone ran when the Gleeok came!",
+      "zh": "格利奥克来，大家跑了！",
+      "source_bytes": 34,
+      "translation_bytes": 33,
+      "offset": 11223440,
+      "script_begin": 11223312,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_1",
+      "line_no": 1,
+      "source": "Yeeeess, Masterrr.",
+      "zh": "是，主人。",
+      "source_bytes": 18,
+      "translation_bytes": 15,
+      "offset": 11203256,
+      "script_begin": 11203184,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_1",
+      "line_no": 2,
+      "source": "YOU are my prisoner.",
+      "zh": "你是囚犯。",
+      "source_bytes": 20,
+      "translation_bytes": 15,
+      "offset": 11203280,
+      "script_begin": 11203184,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_1",
+      "line_no": 3,
+      "source": "SILENCE! Hektan, keep the runt in chains!",
+      "zh": "住口！赫克坦，锁好小崽子！",
+      "source_bytes": 41,
+      "translation_bytes": 39,
+      "offset": 11203304,
+      "script_begin": 11203184,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_1",
+      "line_no": 4,
+      "source": "Look how your father was captured!",
+      "zh": "看你父亲被抓！",
+      "source_bytes": 34,
+      "translation_bytes": 21,
+      "offset": 11203352,
+      "script_begin": 11203184,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_11",
+      "line_no": 1,
+      "source": "D-Don't hurt me, Zelda!",
+      "zh": "别伤我！",
+      "source_bytes": 23,
+      "translation_bytes": 12,
+      "offset": 11302448,
+      "script_begin": 11302376,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_11",
+      "line_no": 3,
+      "source": "You better talk fast!",
+      "zh": "你最好快说。",
+      "source_bytes": 21,
+      "translation_bytes": 18,
+      "offset": 11302504,
+      "script_begin": 11302376,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_dodomai_11",
+      "line_no": 4,
+      "source": "Go all the way left and move the rock.",
+      "zh": "一直往左，移开石头。",
+      "source_bytes": 38,
+      "translation_bytes": 30,
+      "offset": 11302528,
+      "script_begin": 11302376,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_11",
+      "line_no": 5,
+      "source": "I'll make sure he doesn't get away!",
+      "zh": "我保证不会让他跑掉。",
+      "source_bytes": 35,
+      "translation_bytes": 30,
+      "offset": 11302568,
+      "script_begin": 11302376,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_dodomai_11",
+      "line_no": 6,
+      "source": "I'll tell you the secret way into Reesong Palace.",
+      "zh": "我告诉你进雷松宫的秘道。",
+      "source_bytes": 49,
+      "translation_bytes": 36,
+      "offset": 11302608,
+      "script_begin": 11302376,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_6",
+      "line_no": 1,
+      "source": "YOOOOOUUU'VE....K-KILLED MEEEE!",
+      "zh": "你杀了我！",
+      "source_bytes": 31,
+      "translation_bytes": 15,
+      "offset": 11251360,
+      "script_begin": 11251288,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_6",
+      "line_no": 2,
+      "source": "[searing sword hit]",
+      "zh": "（剑击声）",
+      "source_bytes": 19,
+      "translation_bytes": 15,
+      "offset": 11251392,
+      "script_begin": 11251288,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": 1,
+      "source": "Duke Onkled betrayed the King!",
+      "zh": "昂克莱德公爵叛变",
+      "source_bytes": 30,
+      "translation_bytes": 24,
+      "offset": 11275832,
+      "script_begin": 11275656,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": 2,
+      "source": "Strike the head of the portrait to enter Onkled's chamber!",
+      "zh": "打画像的头，进入昂克莱德的房间！",
+      "source_bytes": 58,
+      "translation_bytes": 48,
+      "offset": 11275864,
+      "script_begin": 11275656,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_7",
+      "line_no": 4,
+      "source": "Thanks!",
+      "zh": "谢！",
+      "source_bytes": 7,
+      "translation_bytes": 6,
+      "offset": 11275936,
+      "script_begin": 11275656,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": 1,
+      "source": "Ready? Am I here....or here....or here?",
+      "zh": "准备好？这儿？还是那儿？",
+      "source_bytes": 39,
+      "translation_bytes": 36,
+      "offset": 11097704,
+      "script_begin": 11097632,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": 3,
+      "source": "Hektan is dangerous!",
+      "zh": "赫克坦危险！",
+      "source_bytes": 20,
+      "translation_bytes": 18,
+      "offset": 11097768,
+      "script_begin": 11097632,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": 4,
+      "source": "[explosion]",
+      "zh": "爆炸",
+      "source_bytes": 11,
+      "translation_bytes": 6,
+      "offset": 11097792,
+      "script_begin": 11097632,
+      "status": "new"
+    },
+    {
+      "script_key": "en_dodomai_9",
+      "line_no": 67,
+      "source": "¡Hey!",
+      "zh": "嘿！",
+      "source_bytes": 6,
+      "translation_bytes": 6,
+      "offset": 11099804,
+      "script_begin": 11097632,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 2,
+      "source": "Yes, My Liege!",
+      "zh": "陛下！",
+      "source_bytes": 14,
+      "translation_bytes": 9,
+      "offset": 11144408,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 3,
+      "source": "[heavy footsteps]",
+      "zh": "脚步声",
+      "source_bytes": 17,
+      "translation_bytes": 9,
+      "offset": 11144424,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 9,
+      "source": "[boisterous, hearty, joyful laughter]",
+      "zh": "（欢快大笑声）",
+      "source_bytes": 37,
+      "translation_bytes": 21,
+      "offset": 11145304,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 11,
+      "source": "Hehe, nothing Link. We were just about to have a feast!",
+      "zh": "没什么，林克。我们正打算开宴会呢。",
+      "source_bytes": 55,
+      "translation_bytes": 51,
+      "offset": 11145576,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 17,
+      "source": "Oh, he was a bore, anyway!",
+      "zh": "他反正很无聊。",
+      "source_bytes": 26,
+      "translation_bytes": 21,
+      "offset": 11146536,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 18,
+      "source": "Father!",
+      "zh": "爸！",
+      "source_bytes": 7,
+      "translation_bytes": 6,
+      "offset": 11146568,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 22,
+      "source": "What happened?",
+      "zh": "怎么了？",
+      "source_bytes": 14,
+      "translation_bytes": 12,
+      "offset": 11146984,
+      "script_begin": 11142904,
+      "status": "new"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 23,
+      "source": "I wonder what happened to Link?",
+      "zh": "不知道林克怎么样了。",
+      "source_bytes": 31,
+      "translation_bytes": 30,
+      "offset": 11147000,
+      "script_begin": 11142904,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_ending",
+      "line_no": 24,
+      "source": "Here's the traitor, Your Majesty!",
+      "zh": "陛下，叛徒带到了。",
+      "source_bytes": 33,
+      "translation_bytes": 27,
+      "offset": 11147032,
+      "script_begin": 11142904,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_fairy_pool_1",
+      "line_no": 1,
+      "source": "[sound of darkness coming down]",
+      "zh": "（黑暗降临声）",
+      "source_bytes": 31,
+      "translation_bytes": 21,
+      "offset": 11327512,
+      "script_begin": 11327304,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_1",
+      "line_no": 2,
+      "source": "We have frozen the Fountain of Liiiife...!",
+      "zh": "我们冻住了生命之泉。",
+      "source_bytes": 42,
+      "translation_bytes": 30,
+      "offset": 11327544,
+      "script_begin": 11327304,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_1",
+      "line_no": 3,
+      "source": "Let's bring the darkness down!",
+      "zh": "让黑暗降临吧。",
+      "source_bytes": 30,
+      "translation_bytes": 21,
+      "offset": 11327592,
+      "script_begin": 11327304,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_fairy_pool_1",
+      "line_no": 4,
+      "source": "All that was good we have made EEEEVIIIIL!",
+      "zh": "好极了。我们造出了邪恶。",
+      "source_bytes": 42,
+      "translation_bytes": 36,
+      "offset": 11327624,
+      "script_begin": 11327304,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_2",
+      "line_no": 1,
+      "source": "NOOOOO! AAAAAAAAH!! [Three Witches blowing away]",
+      "zh": "不——啊——！（女巫飞走声）",
+      "source_bytes": 48,
+      "translation_bytes": 42,
+      "offset": 11179808,
+      "script_begin": 11179728,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_2",
+      "line_no": 2,
+      "source": "ALL of our lovely evil RUINED!",
+      "zh": "邪恶全毁了！",
+      "source_bytes": 30,
+      "translation_bytes": 18,
+      "offset": 11179864,
+      "script_begin": 11179728,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_3",
+      "line_no": 1,
+      "source": "Have some Water of Life!",
+      "zh": "来点生命之水吧！",
+      "source_bytes": 24,
+      "translation_bytes": 24,
+      "offset": 11226872,
+      "script_begin": 11226792,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_fairy_pool_3",
+      "line_no": 2,
+      "source": "And some Fairy Dust!",
+      "zh": "还有仙尘！",
+      "source_bytes": 20,
+      "translation_bytes": 15,
+      "offset": 11226904,
+      "script_begin": 11226792,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_3",
+      "line_no": 3,
+      "source": "You saved us!",
+      "zh": "获救了！",
+      "source_bytes": 13,
+      "translation_bytes": 12,
+      "offset": 11226928,
+      "script_begin": 11226792,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_3",
+      "line_no": 4,
+      "source": "We're free!",
+      "zh": "自由！",
+      "source_bytes": 11,
+      "translation_bytes": 9,
+      "offset": 11226944,
+      "script_begin": 11226792,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_3",
+      "line_no": 5,
+      "source": "Here's a Life Heart!",
+      "zh": "生命之心！",
+      "source_bytes": 20,
+      "translation_bytes": 15,
+      "offset": 11226960,
+      "script_begin": 11226792,
+      "status": "new"
+    },
+    {
+      "script_key": "en_fairy_pool_4",
+      "line_no": 1,
+      "source": "Have some Water of Life!",
+      "zh": "来点生命之水吧！",
+      "source_bytes": 24,
+      "translation_bytes": 24,
+      "offset": 11327976,
+      "script_begin": 11327896,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_1",
+      "line_no": 1,
+      "source": "Greetings, Princess Zelda!",
+      "zh": "你好，塞尔达！",
+      "source_bytes": 26,
+      "translation_bytes": 21,
+      "offset": 11211280,
+      "script_begin": 11211192,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_1",
+      "line_no": 2,
+      "source": "Do you have any Arpagos Feathers?",
+      "zh": "有阿尔帕戈斯羽毛吗？",
+      "source_bytes": 33,
+      "translation_bytes": 30,
+      "offset": 11211312,
+      "script_begin": 11211192,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": 1,
+      "source": "[chuckles]",
+      "zh": "（笑）",
+      "source_bytes": 10,
+      "translation_bytes": 9,
+      "offset": 11070360,
+      "script_begin": 11070272,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": 2,
+      "source": "Do you have any Arpagos Feathers?",
+      "zh": "有阿尔帕戈斯羽毛吗？",
+      "source_bytes": 33,
+      "translation_bytes": 30,
+      "offset": 11070376,
+      "script_begin": 11070272,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": 4,
+      "source": "Good! Then let us make a Cape from your shroud!",
+      "zh": "好！用你的裹布做斗篷吧！",
+      "source_bytes": 47,
+      "translation_bytes": 36,
+      "offset": 11070424,
+      "script_begin": 11070272,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": 5,
+      "source": "Greetings, Princess Zelda!",
+      "zh": "你好，塞尔达！",
+      "source_bytes": 26,
+      "translation_bytes": 21,
+      "offset": 11070472,
+      "script_begin": 11070272,
+      "status": "new"
+    },
+    {
+      "script_key": "en_hanyu_forest_2_2",
+      "line_no": 6,
+      "source": "Here, I must be off!",
+      "zh": "我得走了。",
+      "source_bytes": 20,
+      "translation_bytes": 15,
+      "offset": 11070504,
+      "script_begin": 11070272,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 1,
+      "source": "Oh BOY! I'm so hungry, I could eat an OCTOROCK!",
+      "zh": "哇！我饿得能吃下一整只章鱼怪！",
+      "source_bytes": 47,
+      "translation_bytes": 45,
+      "offset": 11082072,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 2,
+      "source": "Wake up, Impa...we're going to Gamelon.",
+      "zh": "醒醒，英帕。去加梅隆了。",
+      "source_bytes": 39,
+      "translation_bytes": 36,
+      "offset": 11082120,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 3,
+      "source": "I'm certain he's alright...",
+      "zh": "我确信他没事的。",
+      "source_bytes": 27,
+      "translation_bytes": 24,
+      "offset": 11082160,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 4,
+      "source": "I wonder what's for dinner?",
+      "zh": "不知道晚饭吃什么。",
+      "source_bytes": 27,
+      "translation_bytes": 27,
+      "offset": 11082192,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 5,
+      "source": "I'll take the Triforce of Courage to protect me!",
+      "zh": "我会带上勇气三角力量护身。",
+      "source_bytes": 48,
+      "translation_bytes": 39,
+      "offset": 11082224,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 6,
+      "source": "If you don't hear from me in a month, send Link.",
+      "zh": "一个月没消息，就派林克来。",
+      "source_bytes": 48,
+      "translation_bytes": 39,
+      "offset": 11082296,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 7,
+      "source": "Link, go to Gamelon and find my father.",
+      "zh": "林克，去加梅隆找我父亲。",
+      "source_bytes": 39,
+      "translation_bytes": 36,
+      "offset": 11082368,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 8,
+      "source": "Enough. My ship sails in the morning...",
+      "zh": "够了。我的船明早就开。",
+      "source_bytes": 39,
+      "translation_bytes": 33,
+      "offset": 11082408,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 9,
+      "source": "But father, what if something happens to you?",
+      "zh": "可是父亲，万一您出了事怎么办？",
+      "source_bytes": 45,
+      "translation_bytes": 45,
+      "offset": 11082448,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 10,
+      "source": "GREAT! I can't WAIT to bomb some dodongos!",
+      "zh": "太棒了！我要炸多多哥！",
+      "source_bytes": 42,
+      "translation_bytes": 33,
+      "offset": 11082496,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 11,
+      "source": "The Triforce of Wisdom promises the King will safely return!",
+      "zh": "智慧三角力量预示，国王会平安归来的。",
+      "source_bytes": 60,
+      "translation_bytes": 54,
+      "offset": 11082544,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 12,
+      "source": "I'm going to Gamelon to aid him.",
+      "zh": "我要去加梅隆救他。",
+      "source_bytes": 32,
+      "translation_bytes": 27,
+      "offset": 11082608,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 13,
+      "source": "Don't worry, Zelda...",
+      "zh": "别担心！",
+      "source_bytes": 21,
+      "translation_bytes": 12,
+      "offset": 11082648,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 14,
+      "source": "Zelda, Duke Onkled is under attack by the evil forces of Ganon!",
+      "zh": "塞尔达，昂克莱德公爵遭加农势力袭击！",
+      "source_bytes": 63,
+      "translation_bytes": 54,
+      "offset": 11082672,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 15,
+      "source": "[tiredly] Alright dear...I'll get the Triforce of Wisdom...",
+      "zh": "好的，亲爱的。我去拿智慧三角力量。",
+      "source_bytes": 59,
+      "translation_bytes": 51,
+      "offset": 11082736,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 16,
+      "source": "[sighs] A whole month gone, and still no word...",
+      "zh": "（叹气）一个月了，仍无消息……",
+      "source_bytes": 48,
+      "translation_bytes": 45,
+      "offset": 11082800,
+      "script_begin": 11081984,
+      "status": "new"
+    },
+    {
+      "script_key": "en_intro",
+      "line_no": 17,
+      "source": "Yeah! That old Ganon's NO match for the King!",
+      "zh": "就是！老加农哪是国王的对手。",
+      "source_bytes": 45,
+      "translation_bytes": 42,
+      "offset": 11082872,
+      "script_begin": 11081984,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": 1,
+      "source": "Those darn Moblin have eaten everything!",
+      "zh": "该死的莫布林吃光了一切！",
+      "source_bytes": 40,
+      "translation_bytes": 36,
+      "offset": 11210016,
+      "script_begin": 11209936,
+      "status": "new"
+    },
+    {
+      "script_key": "en_kobitan_4_1",
+      "line_no": 2,
+      "source": "I'd give ANYTHING for an Arpagos Egg!",
+      "zh": "阿尔帕戈斯蛋，啥都换！",
+      "source_bytes": 37,
+      "translation_bytes": 33,
+      "offset": 11210064,
+      "script_begin": 11209936,
+      "status": "new"
+    },
+    {
+      "script_key": "en_kobitan_4_2",
+      "line_no": 1,
+      "source": "[plays note] Thanks!",
+      "zh": "（奏音）谢谢",
+      "source_bytes": 20,
+      "translation_bytes": 18,
+      "offset": 11210728,
+      "script_begin": 11210648,
+      "status": "new"
+    },
+    {
+      "script_key": "en_kobitan_4_2",
+      "line_no": 2,
+      "source": "[cracking egg open]",
+      "zh": "（敲蛋声）",
+      "source_bytes": 19,
+      "translation_bytes": 15,
+      "offset": 11210752,
+      "script_begin": 11210648,
+      "status": "new"
+    },
+    {
+      "script_key": "en_kobitan_4_2",
+      "line_no": 3,
+      "source": "This'll make a GREAT omelette! Here!",
+      "zh": "这能做超棒的煎蛋！给！",
+      "source_bytes": 36,
+      "translation_bytes": 33,
+      "offset": 11210776,
+      "script_begin": 11210648,
+      "status": "new"
+    },
+    {
+      "script_key": "en_nokani_forest_3_1",
+      "line_no": 1,
+      "source": "But only the Wand can defeat him! Good luck!",
+      "zh": "只有魔杖能打败他！祝你好运！",
+      "source_bytes": 44,
+      "translation_bytes": 42,
+      "offset": 11325568,
+      "script_begin": 11325480,
+      "status": "new"
+    },
+    {
+      "script_key": "en_nokani_forest_3_1",
+      "line_no": 2,
+      "source": "This light will penetrate the dark around Ganon!",
+      "zh": "这束光能穿透加农周围的黑暗。",
+      "source_bytes": 48,
+      "translation_bytes": 42,
+      "offset": 11325616,
+      "script_begin": 11325480,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": 2,
+      "source": "I wonder what that means?",
+      "zh": "那是什么意思？",
+      "source_bytes": 25,
+      "translation_bytes": 21,
+      "offset": 11075744,
+      "script_begin": 11075624,
+      "status": "new"
+    },
+    {
+      "script_key": "en_reesong_palace_2",
+      "line_no": 3,
+      "source": "But the Triforce says 'you can only win by falling!'",
+      "zh": "三角力量说：只能摔下去才赢！",
+      "source_bytes": 52,
+      "translation_bytes": 42,
+      "offset": 11075776,
+      "script_begin": 11075624,
+      "status": "new"
+    },
+    {
+      "script_key": "en_reesong_palace_8_1",
+      "line_no": 1,
+      "source": "YOU MUST DIE! [thunderous explosions]",
+      "zh": "你必须死！",
+      "source_bytes": 37,
+      "translation_bytes": 15,
+      "offset": 11237800,
+      "script_begin": 11237712,
+      "status": "new"
+    },
+    {
+      "script_key": "en_reesong_palace_8_1",
+      "line_no": 2,
+      "source": "You DARE bring LIGHT to my LAIR?!",
+      "zh": "你竟敢带光来？！",
+      "source_bytes": 33,
+      "translation_bytes": 24,
+      "offset": 11237840,
+      "script_begin": 11237712,
+      "status": "new"
+    },
+    {
+      "script_key": "en_reesong_palace_8_2",
+      "line_no": 2,
+      "source": "[warping sounds] [book closing]",
+      "zh": "（传送声）（合书声）",
+      "source_bytes": 31,
+      "translation_bytes": 30,
+      "offset": 11322288,
+      "script_begin": 11322168,
+      "status": "new"
+    },
+    {
+      "script_key": "en_reesong_palace_8_2",
+      "line_no": 3,
+      "source": "YOU HAVEN'T SEEN THE LAST OF ME!",
+      "zh": "我还没完！",
+      "source_bytes": 32,
+      "translation_bytes": 15,
+      "offset": 11322320,
+      "script_begin": 11322168,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": 1,
+      "source": "FOR THE DEAD SHALL RISE...[spooky organ music]",
+      "zh": "死者将复活……（诡异管风琴声）",
+      "source_bytes": 46,
+      "translation_bytes": 45,
+      "offset": 11072792,
+      "script_begin": 11072704,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": 2,
+      "source": "SHE MUST BE STOPPED!",
+      "zh": "必须阻止她。",
+      "source_bytes": 20,
+      "translation_bytes": 18,
+      "offset": 11072840,
+      "script_begin": 11072704,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_12_1",
+      "line_no": 3,
+      "source": "AND THE LIVING SHALL BE THEIR SLAVES...",
+      "zh": "生者将成为他们的奴隶……",
+      "source_bytes": 39,
+      "translation_bytes": 36,
+      "offset": 11072864,
+      "script_begin": 11072704,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": 3,
+      "source": "THE SHROUD! [spooky organ music] NOO...IT'S COLD!",
+      "zh": "裹布！不……好冷！",
+      "source_bytes": 49,
+      "translation_bytes": 27,
+      "offset": 11123672,
+      "script_begin": 11122840,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_12_2",
+      "line_no": 6,
+      "source": "AHHHhh...[sounds of disintegration]",
+      "zh": "啊啊啊……（分解声）",
+      "source_bytes": 35,
+      "translation_bytes": 30,
+      "offset": 11124296,
+      "script_begin": 11122840,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_13_1",
+      "line_no": 1,
+      "source": "Hey, bring a Heat Crystal, I'll fix up your sword!",
+      "zh": "带块热水晶来，我帮你修剑！",
+      "source_bytes": 50,
+      "translation_bytes": 39,
+      "offset": 11277168,
+      "script_begin": 11277088,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_13_1",
+      "line_no": 2,
+      "source": "Look! I got a new job! [flexing]",
+      "zh": "看，我找到新工作了。",
+      "source_bytes": 32,
+      "translation_bytes": 30,
+      "offset": 11277224,
+      "script_begin": 11277088,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_13_2",
+      "line_no": 1,
+      "source": "[massive explosion] Works pretty GOOD!",
+      "zh": "挺好用的。",
+      "source_bytes": 38,
+      "translation_bytes": 15,
+      "offset": 11309840,
+      "script_begin": 11309760,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_13_2",
+      "line_no": 2,
+      "source": "Let's see! [hammers sword]",
+      "zh": "我看看！（敲剑）",
+      "source_bytes": 26,
+      "translation_bytes": 24,
+      "offset": 11309880,
+      "script_begin": 11309760,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_13_2",
+      "line_no": 3,
+      "source": "That ought to do it!",
+      "zh": "这样就行了！",
+      "source_bytes": 20,
+      "translation_bytes": 18,
+      "offset": 11309912,
+      "script_begin": 11309760,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_13_3",
+      "line_no": 1,
+      "source": "Look! I got a new job! [flexing]",
+      "zh": "看，我找到新工作了。",
+      "source_bytes": 32,
+      "translation_bytes": 30,
+      "offset": 11170312,
+      "script_begin": 11170232,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_2_1",
+      "line_no": 1,
+      "source": "'Course I'm on your side...but I still have to sell the stuff!",
+      "zh": "当然我向着你，可东西还是得卖钱。",
+      "source_bytes": 62,
+      "translation_bytes": 48,
+      "offset": 11258536,
+      "script_begin": 11258464,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_2_1",
+      "line_no": 2,
+      "source": "Just...pick what you want! I'll handle the rubies...",
+      "zh": "想要什么尽管挑，卢比我帮你算。",
+      "source_bytes": 52,
+      "translation_bytes": 45,
+      "offset": 11258600,
+      "script_begin": 11258464,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": 1,
+      "source": "You'll have to wipe out a few more GORIYAS to get THAT!",
+      "zh": "想换这个，你还得多干掉几只戈里亚斯。",
+      "source_bytes": 55,
+      "translation_bytes": 54,
+      "offset": 11092176,
+      "script_begin": 11092104,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_2_2",
+      "line_no": 2,
+      "source": "Sorry, ZELDA...not enough RUBIES....",
+      "zh": "抱歉，塞尔达，卢比不够。",
+      "source_bytes": 36,
+      "translation_bytes": 36,
+      "offset": 11092232,
+      "script_begin": 11092104,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": 1,
+      "source": "Hah! The Arpagos will DIE for them!",
+      "zh": "阿尔帕戈斯会送命！",
+      "source_bytes": 35,
+      "translation_bytes": 27,
+      "offset": 11212384,
+      "script_begin": 11212312,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": 2,
+      "source": "Your friend Link could eat TEN of these!",
+      "zh": "林克能吃掉十个这种的！",
+      "source_bytes": 40,
+      "translation_bytes": 33,
+      "offset": 11212424,
+      "script_begin": 11212312,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_5",
+      "line_no": 3,
+      "source": "Heh, at least!",
+      "zh": "起码。",
+      "source_bytes": 14,
+      "translation_bytes": 9,
+      "offset": 11212472,
+      "script_begin": 11212312,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_6_1",
+      "line_no": 1,
+      "source": "Isn't it lovely? Bring some Fairy Dust and I'll make it a magic cloak!",
+      "zh": "很漂亮吧？带点仙尘来，我就给你做成魔法斗篷。",
+      "source_bytes": 70,
+      "translation_bytes": 66,
+      "offset": 11090016,
+      "script_begin": 11089944,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_6_1",
+      "line_no": 2,
+      "source": "[chiptuned sounds of moving back on-screen]",
+      "zh": "（电子音向后移动）",
+      "source_bytes": 43,
+      "translation_bytes": 27,
+      "offset": 11090088,
+      "script_begin": 11089944,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_6_1",
+      "line_no": 3,
+      "source": "[chiptuned sounds of moving off-screen]",
+      "zh": "（电子音向前移出）",
+      "source_bytes": 39,
+      "translation_bytes": 27,
+      "offset": 11090136,
+      "script_begin": 11089944,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_6_1",
+      "line_no": 4,
+      "source": "Hello, dearie! Oh, just a minute.",
+      "zh": "你好呀。哦，等一下。",
+      "source_bytes": 33,
+      "translation_bytes": 30,
+      "offset": 11090176,
+      "script_begin": 11089944,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_6_1",
+      "line_no": 6,
+      "source": "[cabinet opens and closes]",
+      "zh": "（柜门开合声）",
+      "source_bytes": 26,
+      "translation_bytes": 21,
+      "offset": 11090224,
+      "script_begin": 11089944,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_6_2",
+      "line_no": 1,
+      "source": "Isn't it lovely? Bring some Fairy Dust and I'll make it a magic cloak!",
+      "zh": "很漂亮吧？带点仙尘来，我就给你做成魔法斗篷。",
+      "source_bytes": 70,
+      "translation_bytes": 66,
+      "offset": 11072240,
+      "script_begin": 11072128,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_6_3",
+      "line_no": 4,
+      "source": "Oh Good! [Fairy Dust dissipating]",
+      "zh": "哦，太好了。",
+      "source_bytes": 33,
+      "translation_bytes": 18,
+      "offset": 11140136,
+      "script_begin": 11139304,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_8",
+      "line_no": 1,
+      "source": "Yes...ohhh, my! Your father has been captured!",
+      "zh": "是……天哪！你父亲被抓了！",
+      "source_bytes": 46,
+      "translation_bytes": 39,
+      "offset": 11228040,
+      "script_begin": 11227968,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_8",
+      "line_no": 2,
+      "source": "What about Link?",
+      "zh": "那林克呢？",
+      "source_bytes": 16,
+      "translation_bytes": 15,
+      "offset": 11228088,
+      "script_begin": 11227968,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_sakado_8",
+      "line_no": 3,
+      "source": "Do you see anything?",
+      "zh": "看见什么？",
+      "source_bytes": 20,
+      "translation_bytes": 15,
+      "offset": 11228112,
+      "script_begin": 11227968,
+      "status": "new"
+    },
+    {
+      "script_key": "en_sakado_8",
+      "line_no": 4,
+      "source": "He's been in a terrible fight! I can't tell what happened!",
+      "zh": "他经历了一场恶战。我看不出发生了什么。",
+      "source_bytes": 58,
+      "translation_bytes": 57,
+      "offset": 11228136,
+      "script_begin": 11227968,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_shrine_of_gamelon_1",
+      "line_no": 1,
+      "source": "[incinerating and eating sounds]",
+      "zh": "（焚烧吞食声）",
+      "source_bytes": 32,
+      "translation_bytes": 21,
+      "offset": 11215984,
+      "script_begin": 11215888,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shrine_of_gamelon_1",
+      "line_no": 2,
+      "source": "Oh dear, Omfak is guarding the shrine!",
+      "zh": "天哪，奥姆法克守着神殿！",
+      "source_bytes": 38,
+      "translation_bytes": 36,
+      "offset": 11216024,
+      "script_begin": 11215888,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shrine_of_gamelon_1",
+      "line_no": 3,
+      "source": "MMMMMM.",
+      "zh": "嗯。",
+      "source_bytes": 7,
+      "translation_bytes": 6,
+      "offset": 11216064,
+      "script_begin": 11215888,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shrine_of_gamelon_1",
+      "line_no": 4,
+      "source": "Whatever I SEE...I shall DEVOUR.",
+      "zh": "我看见的，都要吞掉。",
+      "source_bytes": 32,
+      "translation_bytes": 30,
+      "offset": 11216072,
+      "script_begin": 11215888,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": 1,
+      "source": "You KISSED him?!",
+      "zh": "你亲了他？",
+      "source_bytes": 16,
+      "translation_bytes": 15,
+      "offset": 11152568,
+      "script_begin": 11152472,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": 3,
+      "source": "YOU know LINK?",
+      "zh": "认识他？",
+      "source_bytes": 14,
+      "translation_bytes": 12,
+      "offset": 11152600,
+      "script_begin": 11152472,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": 4,
+      "source": "Sure! He gave me his canteen for a kiss!",
+      "zh": "当然！他用水壶换了一个吻！",
+      "source_bytes": 40,
+      "translation_bytes": 39,
+      "offset": 11152616,
+      "script_begin": 11152472,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": 6,
+      "source": "Here! It's empty, anyway.",
+      "zh": "给！反正空了。",
+      "source_bytes": 25,
+      "translation_bytes": 21,
+      "offset": 11152672,
+      "script_begin": 11152472,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_10",
+      "line_no": 8,
+      "source": "Link told me about you...",
+      "zh": "林克跟我说过你。",
+      "source_bytes": 25,
+      "translation_bytes": 24,
+      "offset": 11152712,
+      "script_begin": 11152472,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_shutoy_lake_4",
+      "line_no": 1,
+      "source": "[electric magic sounds]",
+      "zh": "（电魔法声）",
+      "source_bytes": 23,
+      "translation_bytes": 18,
+      "offset": 11286696,
+      "script_begin": 11286608,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_4",
+      "line_no": 2,
+      "source": "Oh dear! Wizzrobe has captured Lady Alma!",
+      "zh": "维兹罗布抓走阿尔玛夫人！",
+      "source_bytes": 41,
+      "translation_bytes": 36,
+      "offset": 11286720,
+      "script_begin": 11286608,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_4",
+      "line_no": 3,
+      "source": "I'm not afraid of you!",
+      "zh": "我才不怕你。",
+      "source_bytes": 22,
+      "translation_bytes": 18,
+      "offset": 11286768,
+      "script_begin": 11286608,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_shutoy_lake_4",
+      "line_no": 4,
+      "source": "HA! [casts magic] THEN WAIT HERE UNTIL YOU ARE!",
+      "zh": "哈！那就等到你害怕吧！",
+      "source_bytes": 47,
+      "translation_bytes": 33,
+      "offset": 11286792,
+      "script_begin": 11286608,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_4",
+      "line_no": 5,
+      "source": "[explosion and seagull sounds]",
+      "zh": "（爆炸与海鸥声）",
+      "source_bytes": 30,
+      "translation_bytes": 24,
+      "offset": 11286840,
+      "script_begin": 11286608,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_4",
+      "line_no": 6,
+      "source": "Got him!",
+      "zh": "抓住",
+      "source_bytes": 8,
+      "translation_bytes": 6,
+      "offset": 11286872,
+      "script_begin": 11286608,
+      "status": "new"
+    },
+    {
+      "script_key": "en_shutoy_lake_9",
+      "line_no": 1,
+      "source": "NOT THE DISINTEGRATION SPELL! NOOOO!",
+      "zh": "别用分解咒啊！",
+      "source_bytes": 36,
+      "translation_bytes": 21,
+      "offset": 11096040,
+      "script_begin": 11095952,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_1",
+      "line_no": 4,
+      "source": "My cakes will burn! [flies off screen]",
+      "zh": "我的蛋糕要烤糊啦！",
+      "source_bytes": 38,
+      "translation_bytes": 27,
+      "offset": 11108104,
+      "script_begin": 11107752,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_tykogi_tower_2",
+      "line_no": 2,
+      "source": "Oh, my cakes!",
+      "zh": "我的蛋糕",
+      "source_bytes": 13,
+      "translation_bytes": 12,
+      "offset": 11306200,
+      "script_begin": 11306096,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_2",
+      "line_no": 3,
+      "source": "It's awful! Mayor Cravendish has been chained in the Tower!",
+      "zh": "糟了！克拉文迪什市长被锁塔里！",
+      "source_bytes": 59,
+      "translation_bytes": 45,
+      "offset": 11306216,
+      "script_begin": 11306096,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_1",
+      "line_no": 1,
+      "source": "You DARE defy me?",
+      "zh": "敢违抗我？",
+      "source_bytes": 17,
+      "translation_bytes": 15,
+      "offset": 11239216,
+      "script_begin": 11239128,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_1",
+      "line_no": 2,
+      "source": "Guess again, Iron Knuckle!",
+      "zh": "再猜，铁甲武士",
+      "source_bytes": 26,
+      "translation_bytes": 21,
+      "offset": 11239240,
+      "script_begin": 11239128,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_1",
+      "line_no": 3,
+      "source": "You will DIE.",
+      "zh": "你会死。",
+      "source_bytes": 13,
+      "translation_bytes": 12,
+      "offset": 11239272,
+      "script_begin": 11239128,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": 1,
+      "source": "[is struck, crumbles into pieces]",
+      "zh": "（被击中，碎裂声）",
+      "source_bytes": 33,
+      "translation_bytes": 27,
+      "offset": 11318608,
+      "script_begin": 11318520,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": 2,
+      "source": "Let's get outta here!",
+      "zh": "快离开这儿！",
+      "source_bytes": 21,
+      "translation_bytes": 18,
+      "offset": 11318648,
+      "script_begin": 11318520,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_3_2",
+      "line_no": 3,
+      "source": "He's DEAD.",
+      "zh": "他死了",
+      "source_bytes": 10,
+      "translation_bytes": 9,
+      "offset": 11318672,
+      "script_begin": 11318520,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_1",
+      "line_no": 1,
+      "source": "Please, Your Highness, would you kindly cut the chains that bind me?",
+      "zh": "殿下，求您砍断这锁链！",
+      "source_bytes": 68,
+      "translation_bytes": 33,
+      "offset": 11207760,
+      "script_begin": 11207672,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": 1,
+      "source": "Ouch! [falls to floor]",
+      "zh": "哎呀。",
+      "source_bytes": 22,
+      "translation_bytes": 9,
+      "offset": 11310024,
+      "script_begin": 11309936,
+      "status": "new"
+    },
+    {
+      "script_key": "en_tykogi_tower_4_2",
+      "line_no": 3,
+      "source": "I managed to conceal this Magic Lantern. I hope it can be of use!",
+      "zh": "我藏了这盏魔法提灯，希望有用！",
+      "source_bytes": 65,
+      "translation_bytes": 45,
+      "offset": 11310128,
+      "script_begin": 11309936,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": 1,
+      "source": "I'll do all right.",
+      "zh": "我应付得来。",
+      "source_bytes": 18,
+      "translation_bytes": 18,
+      "offset": 11155536,
+      "script_begin": 11155448,
+      "status": "reuse"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": 2,
+      "source": "Hmm...aren't you a mite puny to go up against Ganon?",
+      "zh": "嗯……凭你这小身板，也想对付加农？",
+      "source_bytes": 52,
+      "translation_bytes": 51,
+      "offset": 11155560,
+      "script_begin": 11155448,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": 3,
+      "source": "Bring some Hanyu Spore if you want a bit more punch!",
+      "zh": "想要更厉害点，就带点汉尤孢子来。",
+      "source_bytes": 52,
+      "translation_bytes": 48,
+      "offset": 11155616,
+      "script_begin": 11155448,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_1",
+      "line_no": 4,
+      "source": "That's the spirit! [throws magic]",
+      "zh": "这才像话！（施法声）",
+      "source_bytes": 33,
+      "translation_bytes": 30,
+      "offset": 11155672,
+      "script_begin": 11155448,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_2",
+      "line_no": 1,
+      "source": "[smoldering fire and electricity]",
+      "zh": "（余烬与电流声）",
+      "source_bytes": 33,
+      "translation_bytes": 24,
+      "offset": 11263688,
+      "script_begin": 11263240,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_2",
+      "line_no": 2,
+      "source": "A Power Glove! Great!",
+      "zh": "力量手套！",
+      "source_bytes": 21,
+      "translation_bytes": 15,
+      "offset": 11263880,
+      "script_begin": 11263240,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_2",
+      "line_no": 3,
+      "source": "Hee hee hee! Don't worry! Here!",
+      "zh": "嘿嘿嘿！别担心。给！",
+      "source_bytes": 31,
+      "translation_bytes": 30,
+      "offset": 11264056,
+      "script_begin": 11263240,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_2",
+      "line_no": 4,
+      "source": "You're back! Now give me your glove!",
+      "zh": "你回来了！把手套给我！",
+      "source_bytes": 36,
+      "translation_bytes": 33,
+      "offset": 11264088,
+      "script_begin": 11263240,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": 1,
+      "source": "Hmm...aren't you a mite puny to go up against Ganon?",
+      "zh": "嗯……凭你这小身板，也想对付加农？",
+      "source_bytes": 52,
+      "translation_bytes": 51,
+      "offset": 11241224,
+      "script_begin": 11241136,
+      "status": "new"
+    },
+    {
+      "script_key": "en_washubi_swamp_3_3",
+      "line_no": 2,
+      "source": "I'll do all right.",
+      "zh": "我应付得来。",
+      "source_bytes": 18,
+      "translation_bytes": 18,
+      "offset": 11241280,
+      "script_begin": 11241136,
+      "status": "new"
+    }
+  ]
+}

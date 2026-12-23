@@ -1,0 +1,832 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 860f1cd..6687518 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -32,7 +32,7 @@ target_compile_definitions(linkfoe_core PRIVATE ${GAME_DEFS})
+ # linkfoe: standard edition; linkfoe_hd: adds the Cartoon HD upscaling filters
+ foreach(ed linkfoe linkfoe_hd)
+   add_executable(${ed} ${EDITION_SOURCES} $<TARGET_OBJECTS:linkfoe_core>)
+-  target_include_directories(${ed} PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen)
++  target_include_directories(${ed} PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen ${CMAKE_SOURCE_DIR})
+   target_compile_options(${ed} PRIVATE ${GAME_OPTS})
+   target_compile_definitions(${ed} PRIVATE ${GAME_DEFS})
+   if(MSVC)
+@@ -58,3 +58,7 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/test/alu_vectors.h)
+   add_executable(alu_test test/alu_test.c runtime/alu.c)
+   target_include_directories(alu_test PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen ${CMAKE_SOURCE_DIR}/test)
+ endif()
++
++if(MSVC)
++  set_source_files_properties(${CMAKE_SOURCE_DIR}/runtime/ui_zh.c ${CMAKE_SOURCE_DIR}/runtime/subtitle.c PROPERTIES COMPILE_OPTIONS "/utf-8")
++endif()
+diff --git a/runtime/audio.c b/runtime/audio.c
+index 0991bdc..19932b1 100644
+--- a/runtime/audio.c
++++ b/runtime/audio.c
+@@ -97,8 +97,18 @@ static Ring disc_ring;
+ static Resamp disc_rs;
+ static AdpcmState disc_st;
+ 
++static long g_voice_sec;      /* 18.9 kHz mono voice sectors fed so far */
++
++extern double g_voice_time;
++
++double audio_voice_time(void) {
++    /* set from the voice sector map; 0.0 when no voice line is active */
++    return g_voice_time;
++}
++
+ void audio_feed_sector(const uint8_t *sec) {
+     int coding = sec[19];
++    if (coding == 4) g_voice_sec++;
+     const uint8_t *d = sec + 24;
+     int16_t L[18 * 224], R[18 * 224];
+     int n = 0;
+@@ -250,13 +260,14 @@ static void sm_out(int id, uint32_t asy) {
+     sm_decode(&cur, id, 0);
+     cur.start = now_sample();
+     cur.active = 1;
+-    TRACE("SM_Out %d start (%d samples)", id, cur.len);
++    LOG("soundmap: %d start at field %llu (%d samples)", id, video_fields(), cur.len);
+     int64_t ev = audio_next_event();
+     if (ev < m68k.cyc_limit) m68k.cyc_limit = ev;
+ }
+ 
+ static void sm_off(void) {
+     render_until(now_sample());
++    LOG("soundmap: off at field %llu", video_fields());
+     if (nxt.active) { nxt.active = 0; asy_done(nxt.asy, nxt.pid); }
+     if (cur.active) { cur.active = 0; asy_done(cur.asy, cur.pid); }
+ }
+diff --git a/runtime/cdfm.c b/runtime/cdfm.c
+index 2f93a1a..5c8f8d3 100644
+--- a/runtime/cdfm.c
++++ b/runtime/cdfm.c
+@@ -12,13 +12,46 @@
+ 
+ typedef struct {
+     int used;
++    int muted;             /* --no-music: drop this stream (keeps voice/SFX) */
+     const DiscFile *f;
+     uint32_t pos;          /* byte position (2048 per sector) */
+ } CdHandle;
+ 
++int g_mute_music;          /* set by --no-music */
++double g_voice_time;       /* seconds into the cutscene voice track */
++double g_cutscene_at = -1; /* --cutscene: play the cutscene containing this voice time */
++static int cutscene_done;
++static unsigned long long cutscene_lock;   /* ignore new plays until this field */
++
++static unsigned *vmap;     /* sector index -> ordinal among voice sectors */
++static unsigned vmap_n;
++
++static void voice_map_load(void) {
++    if (vmap) return;
++    FILE *f = asset_open("voice_map.bin");
++    if (!f) return;
++    fseek(f, 0, SEEK_END); long sz = ftell(f); fseek(f, 0, SEEK_SET);
++    vmap_n = (unsigned)(sz / 4);
++    vmap = (unsigned *)malloc(sz);
++    if (vmap && fread(vmap, 4, vmap_n, f) != vmap_n) { free(vmap); vmap = NULL; }
++    fclose(f);
++    LOG("voice map: %u sectors", vmap_n);
++}
++
++static void voice_set_sector(unsigned idx) {
++    voice_map_load();
++    if (!vmap || idx >= vmap_n) { g_voice_time = 0.0; return; }
++    g_voice_time = vmap[idx] ? (double)vmap[idx] * 4032.0 / 18900.0 : 0.0;
++}
++
++static void voice_clear(void) { g_voice_time = 0.0; }
++
+ static CdHandle hs[16];
+ 
+ /* active play */
++static unsigned long long play_start_field;
++static unsigned play_start_sector;
++
+ static struct {
+     int active;
+     int h;
+@@ -28,7 +61,7 @@ static struct {
+     int pid;               /* process that started the play */
+ } play;
+ 
+-void cdfm_init(void) { memset(hs, 0, sizeof hs); memset(&play, 0, sizeof play); }
++void cdfm_init(void) { memset(hs, 0, sizeof hs); memset(&play, 0, sizeof play); voice_clear(); }
+ 
+ int cdfm_open(const char *name, int mode) {
+     (void)mode;
+@@ -37,6 +70,7 @@ int cdfm_open(const char *name, int mode) {
+     for (int i = 0; i < 16; i++) {
+         if (!hs[i].used) {
+             hs[i].used = 1; hs[i].f = f; hs[i].pos = 0;
++            hs[i].muted = g_mute_music && strstr(name, "music") != NULL;
+             return i;
+         }
+     }
+@@ -44,7 +78,7 @@ int cdfm_open(const char *name, int mode) {
+ }
+ 
+ void cdfm_close(int h) {
+-    if (play.active && play.h == h) play.active = 0;
++    if (play.active && play.h == h) { play.active = 0; voice_clear(); }
+     hs[h].used = 0;
+ }
+ 
+@@ -65,7 +99,8 @@ int cdfm_read(int h, uint32_t buf, uint32_t n, uint32_t *got) {
+         disc_read_raw(f->lsn + sec, raw);
+         uint32_t k = 2048 - off;
+         if (k > n - done) k = n - done;
+-        memcpy(RAM + ((buf + done) & MEM_MASK), raw + 24 + off, k);
++        if (c->muted) memset(RAM + ((buf + done) & MEM_MASK), 0, k);
++        else memcpy(RAM + ((buf + done) & MEM_MASK), raw + 24 + off, k);
+         done += k;
+         c->pos += k;
+     }
+@@ -83,6 +118,7 @@ static void play_finish(int err) {
+     uint16_t sig = RW(pcb + 2);
+     if (err) WW(pcb + 2, (uint32_t)err);
+     play.active = 0;
++    voice_clear();
+     TRACE("play finished (err %d), sig %u", err, sig);
+     if (sig) sig_send_pid(play.pid, sig);
+ }
+@@ -147,7 +183,9 @@ void cdfm_sector_tick(void) {
+         if (!(is_v || is_a || is_d)) {
+             /* empty sector: only its EOR/trigger/EOF bits matter */
+         } else if (is_a && chan < 16 && (achan & (1u << chan))) {
++            if (c->muted) memset(raw, 0, sizeof raw);
+             audio_feed_sector(raw);
++            if (!strcmp(c->f->name, "lanim.rtr")) voice_set_sector(play.sector - 1);
+         } else {
+             uint32_t cil = is_v ? RL(pcb + 14) : is_a ? RL(pcb + 18) : RL(pcb + 22);
+             if (cil && !(is_a && chan >= 16)) deliver_to_pcl(cil, chan, raw, size, submode, coding);
+@@ -168,9 +206,21 @@ void cdfm_sector_tick(void) {
+     if (submode & 0x80) { play_finish(0); return; }
+ }
+ 
++int cdfm_play_state(char *name, size_t n, unsigned *sector, unsigned long long *started) {
++    if (!play.active) return 0;
++    snprintf(name, n, "%s", hs[play.h].f->name);
++    if (sector) *sector = play_start_sector;
++    if (started) *started = play_start_field;
++    return 1;
++}
++
+ int cdfm_setstat(int h, uint32_t code) {
+     switch (code) {
+     case 0x2D: { /* SS_Play */
++        if (cutscene_lock && video_fields() < cutscene_lock) {
++            LOG("ss_play ignored (cutscene lock until %llu)", cutscene_lock);
++            return 0;
++        }
+         if (play.active) {
+             char bt[256]; int k = 0;
+             for (int i = 0; i < 40 && k < 200; i++) {
+@@ -185,6 +235,20 @@ int cdfm_setstat(int h, uint32_t code) {
+         play.pcb = A(0);
+         play.pid = os9_cur_pid();
+         play.sector = hs[h].pos / 2048;
++        if (strcmp(hs[h].f->name, "lanim.rtr") != 0) voice_clear();
++        if (g_cutscene_at >= 0.0) LOG("ss_play: %s field %llu flag %.1f done %d", hs[h].f->name, video_fields(), g_cutscene_at, cutscene_done);
++        if (g_cutscene_at >= 0.0 && !cutscene_done && video_fields() >= 1500 && !strcmp(hs[h].f->name, "lanim.rtr")) {
++            voice_map_load();
++            unsigned want = (unsigned)(g_cutscene_at * 18900.0 / 4032.0);
++            for (unsigned i = 0; i < vmap_n; i++)
++                if (vmap[i] >= want) { play.sector = i; break; }
++            cutscene_done = 1;
++            cutscene_lock = video_fields() + 900;   /* ~15 s at 60 Hz */
++            LOG("cutscene: forced to sector %u for voice %.1fs", play.sector, g_cutscene_at);
++        }
++        play_start_sector = play.sector;
++        play_start_field = video_fields();
++        LOG("cutscene: %s from sector %u at field %llu", hs[h].f->name, play.sector, play_start_field);
+         play.nsec = (hs[h].f->size + 2047) / 2048;
+         WW(play.pcb, 0);
+         TRACE("SS_Play %s pcb %06x from sector %u chan %08x achan %04x rec %u",
+@@ -207,6 +271,7 @@ int cdfm_setstat(int h, uint32_t code) {
+         if (play.active) {
+             TRACE("SS_Abort");
+             play.active = 0;
++            voice_clear();
+         }
+         return 0;
+     case 0x30: /* SS_Seek (async) */
+@@ -242,4 +307,7 @@ void cdfm_state_io(SBuf *b) {
+         if (b->load) hs[i].f = fi >= 0 ? disc_file(fi) : NULL;
+     }
+     SIO(b, play);
++    SIO(b, play_start_field);
++    SIO(b, play_start_sector);
++    SIO(b, g_voice_time);
+ }
+diff --git a/runtime/cheats.c b/runtime/cheats.c
+index 6daaeaa..78bfe74 100644
+--- a/runtime/cheats.c
++++ b/runtime/cheats.c
+@@ -53,6 +53,7 @@ void osd_message(const char *fmt, ...) {
+     vsnprintf(osd_text, sizeof osd_text, fmt, ap);
+     va_end(ap);
+     osd_fields = 150;   /* about 2.5 seconds */
++    { extern void ui_zh_set_osd(const char *, int); ui_zh_set_osd(osd_text, 150); }
+     LOG("%s", osd_text);
+ }
+ 
+@@ -86,8 +87,11 @@ static const uint8_t *glyph(char c) {
+ 
+ /* draw the message onto the 768x240 frame (pixels are 2:1 wide) */
+ void osd_draw(uint32_t *fb, int w, int h) {
++    (void)fb; (void)w; (void)h;
++    { extern void ui_zh_tick_osd(void); ui_zh_tick_osd(); }
++    if (osd_fields > 0) osd_fields--;
++    return;
+     if (osd_fields <= 0) return;
+-    osd_fields--;
+     const int sx = 4, sy = 2;            /* scale: double-res pixels are half width */
+     int n = (int)strlen(osd_text);
+     int tw = n * 6 * sx, th = 7 * sy;
+diff --git a/runtime/host_win32.c b/runtime/host_win32.c
+index 22629b9..914f7d4 100644
+--- a/runtime/host_win32.c
++++ b/runtime/host_win32.c
+@@ -216,8 +216,11 @@ void host_sleep_until(double t) {
+ 
+ int g_turbo;
+ int g_fuzz;
++int g_slow_ms;                     /* --slow-ms N: debug artificial frame stall (ms) */
+ static double next_frame_time = -1;
+ static unsigned long long frame_counter, poll_counter;
++long g_shot_field;                 /* --shot N FILE: save the picture at field N */
++const char *g_shot_file;
+ int g_dump_frames;
+ int g_dump_from;      /* first field to dump */      /* write frames to BMP files (debug) */
+ int g_max_frames;       /* exit after N fields (debug) */
+@@ -243,6 +246,18 @@ void host_present(const uint32_t *fb, int w, int h) {
+         LOG("reached %d fields, exiting", g_max_frames);
+         exit(0);
+     }
++    if (g_slow_ms > 0 && !g_headless) Sleep((DWORD)g_slow_ms);
++    if (g_shot_field && (long)video_fields() == g_shot_field && g_shot_file)
++        render_request_shot(g_shot_file);
++    {
++        static const char *last_sub;
++        const char *sub = subtitle_at(video_fields());
++        if (sub != last_sub) {
++            LOG("subtitle @%llu (vt=%.2f aq=%d): %s", video_fields(), audio_voice_time(), host_audio_queued(), sub ? sub : "(none)");
++            last_sub = sub;
++        }
++        render_set_subtitle(g_headless ? NULL : sub);
++    }
+     if (!g_headless && hwnd && gpu_ok && render_present(fb, w, h) != 0) {
+         LOG("GPU present failed; falling back to GDI");
+         gpu_ok = 0;
+@@ -390,6 +405,7 @@ void host_poll(void) {
+             case 'M': if ((long long)poll_counter == e->field) cheat_add_rubies(100); break;
+             case 'B': inventory_key = 1; break;
+             case 'S': if ((long long)poll_counter == e->field) savestate_request(0); break;
++            case 'N': if ((long long)poll_counter == e->field) savestate_cycle_slot(); break;
+             case 'O': if ((long long)poll_counter == e->field) savestate_request(1); break;
+             }
+         }
+diff --git a/runtime/main.c b/runtime/main.c
+index 3d5230f..cc1f53b 100644
+--- a/runtime/main.c
++++ b/runtime/main.c
+@@ -6,6 +6,15 @@
+ #include <stdarg.h>
+ #include "find_image.inc"
+ 
++FILE *asset_open(const char *name) {
++    char p[600];
++    snprintf(p, sizeof p, "%s/%s", exe_dir, name);
++    FILE *f = fopen(p, "rb");
++    if (f) return f;
++    snprintf(p, sizeof p, "%s/%s", g_data_dir, name);
++    return fopen(p, "rb");
++}
++
+ int log_level = 1;
+ static FILE *logfp;
+ extern int g_headless, g_dump_frames, g_max_frames;
+@@ -65,12 +74,16 @@ int main(int argc, char **argv) {
+     int no_update = 0;
+     for (int i = 1; i < argc; i++) {
+         if (!strcmp(argv[i], "--headless")) g_headless = 1;
++        else if (!strcmp(argv[i], "--no-music")) g_mute_music = 1;
++        else if (!strcmp(argv[i], "--cutscene") && i + 1 < argc) { extern double g_cutscene_at; g_cutscene_at = atof(argv[++i]); }
+         else if (!strcmp(argv[i], "--no-update")) no_update = 1;
+         else if (!strcmp(argv[i], "--portable")) { /* always portable: accepted for shortcuts */ }
+         else if (!strcmp(argv[i], "--trace")) log_level = 2;
+         else if (!strcmp(argv[i], "--trace3")) log_level = 3;
+         else if (!strcmp(argv[i], "--dump") && i + 1 < argc) g_dump_frames = atoi(argv[++i]);
++        else if (!strcmp(argv[i], "--shot") && i + 2 < argc) { extern long g_shot_field; extern const char *g_shot_file; g_shot_field = atol(argv[++i]); g_shot_file = argv[++i]; }
+         else if (!strcmp(argv[i], "--frames") && i + 1 < argc) g_max_frames = atoi(argv[++i]);
++        else if (!strcmp(argv[i], "--slow-ms") && i + 1 < argc) { extern int g_slow_ms; g_slow_ms = atoi(argv[++i]); }
+         else if (!strcmp(argv[i], "--dump-from") && i + 1 < argc) { extern int g_dump_from; g_dump_from = atoi(argv[++i]); }
+         else if (!strcmp(argv[i], "--aspect") || !strcmp(argv[i], "--filter") || !strcmp(argv[i], "--size") ||
+                  !strcmp(argv[i], "--runahead") || !strcmp(argv[i], "--smooth")) {
+@@ -98,6 +111,11 @@ int main(int argc, char **argv) {
+         snprintf(lp, sizeof lp, "%s/recomp.log", g_data_dir);
+         logfp = fopen(lp, "w");
+     }
++    {
++        char sp[600];
++        subtitle_load("subtitles.txt"); { extern void ui_zh_load(const char *); ui_zh_load("ui_strings.txt"); }
++    }
++    { extern double g_cutscene_at; if (g_cutscene_at >= 0) LOG("cutscene request: %.1f", g_cutscene_at); }
+     portable_init(exe_dir);
+     LOG("Link: The Faces of Evil recomp v%s", portable_version());
+     if (!g_headless && !no_update && !g_max_frames) portable_check_update();
+diff --git a/runtime/render.h b/runtime/render.h
+index 8de100e..9dbffac 100644
+--- a/runtime/render.h
++++ b/runtime/render.h
+@@ -24,3 +24,5 @@ const char *render_filter_name(int f);
+ int render_init(HWND hwnd);
+ #endif
+ int render_present(const uint32_t *fb, int w, int h);
++void render_set_subtitle(const char *text);   /* NULL clears */
++void render_request_shot(const char *path);   /* debug: save next presented frame */
+diff --git a/runtime/render_d3d11.c b/runtime/render_d3d11.c
+index 20feab9..49b500b 100644
+--- a/runtime/render_d3d11.c
++++ b/runtime/render_d3d11.c
+@@ -16,6 +16,10 @@
+ #pragma comment(lib, "dxguid.lib")
+ #pragma comment(lib, "d3dcompiler.lib")
+ 
++/* Ask hybrid-GPU drivers (NVIDIA Optimus / AMD PowerXpress) for the discrete GPU. */
++__declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
++__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
++
+ static ID3D11Device *dev;
+ static ID3D11DeviceContext *ctx;
+ static IDXGISwapChain *swap;
+@@ -34,6 +38,10 @@ static ID3D11SamplerState *samp_lin, *samp_point;
+ static int tex_w, tex_h, tex_mips;
+ static UINT buf_w, buf_h;
+ static HWND rwnd;
++static int text_init(void);
++static void text_draw(const char *s, int w, int h);
++static const char *shot_path;
++void render_request_shot(const char *path) { shot_path = path; }
+ 
+ typedef struct {
+     float rect[4];   /* destination rect in NDC: left, top, right, bottom */
+@@ -247,8 +255,12 @@ int render_init(HWND hwnd) {
+         IDXGIDevice *xd = NULL; IDXGIAdapter *ad = NULL; IDXGIFactory *fa = NULL;
+         if (SUCCEEDED(ID3D11Device_QueryInterface(dev, &IID_IDXGIDevice, (void **)&xd)) &&
+             SUCCEEDED(IDXGIDevice_GetAdapter(xd, &ad)) &&
+-            SUCCEEDED(IDXGIAdapter_GetParent(ad, &IID_IDXGIFactory, (void **)&fa)))
++            SUCCEEDED(IDXGIAdapter_GetParent(ad, &IID_IDXGIFactory, (void **)&fa))) {
++            DXGI_ADAPTER_DESC desc;
++            if (SUCCEEDED(IDXGIAdapter_GetDesc(ad, &desc)))
++                LOG("GPU: %ls (%u MB VRAM)", desc.Description, (unsigned)(desc.DedicatedVideoMemory >> 20));
+             IDXGIFactory_MakeWindowAssociation(fa, hwnd, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
++        }
+         if (fa) IDXGIFactory_Release(fa);
+         if (ad) IDXGIAdapter_Release(ad);
+         if (xd) IDXGIDevice_Release(xd);
+@@ -301,6 +313,7 @@ int render_init(HWND hwnd) {
+     ID3D11Device_CreateSamplerState(dev, &s, &samp_lin);
+     s.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+     ID3D11Device_CreateSamplerState(dev, &s, &samp_point);
++    text_init();
+     LOG("renderer: Direct3D 11, %ux%u", buf_w, buf_h);
+     return 0;
+ }
+@@ -423,6 +436,367 @@ static int present_hd(const uint32_t *fb, int w, int h, float l, float t, float
+     return 0;
+ }
+ 
++/* ---------------------------------------------------------------- subtitles */
++/* Text is drawn after the picture has been scaled, so glyphs land on whole
++   output pixels instead of being stretched 4-5x with the 240-line frame. */
++#include "font_atlas.h"
++#include "ui_zh.h"
++
++static ID3D11Texture2D *txt_tex;
++static ID3D11ShaderResourceView *txt_srv;
++static ID3D11VertexShader *txt_vs;
++static ID3D11PixelShader *txt_ps;
++static ID3D11InputLayout *txt_il;
++static ID3D11Buffer *txt_vb, *txt_cb;
++static ID3D11BlendState *txt_blend;
++static const char *txt_current;
++
++typedef struct { float x, y, u, v; uint32_t fg, outc; } TxtVert;
++
++static const char *txt_shader_src =
++"cbuffer S : register(b0) { float2 screen; };\n"
++"struct I { float2 p : POSITION; float2 uv : TEXCOORD0; float4 fg : COLOR0; float4 outc : COLOR1; };\n"
++"struct O { float4 pos : SV_Position; float2 uv : TEXCOORD0; float4 fg : COLOR0; float4 outc : COLOR1; };\n"
++"O vsmain(I i) {\n"
++"  O o; o.pos = float4(i.p.x * 2.0 / screen.x - 1.0, 1.0 - i.p.y * 2.0 / screen.y, 0, 1);\n"
++"  o.uv = i.uv; o.fg = i.fg; o.outc = i.outc; return o;\n"
++"}\n"
++"Texture2D txt : register(t0);\n"
++"SamplerState smp : register(s0);\n"
++"float4 psmain(O i) : SV_Target {\n"
++"  float4 t = txt.Sample(smp, i.uv);\n"
++"  float af = t.r * i.fg.a;\n"
++"  float ao = t.g * i.outc.a;\n"
++"  float a = af + ao;\n"
++"  float3 rgb = (af * i.fg.rgb + ao * i.outc.rgb) / max(a, 1e-4);\n"
++"  return float4(rgb, a);\n"
++"}\n";
++
++void render_set_subtitle(const char *text) { txt_current = text; }
++
++static int text_init(void) {
++    FILE *f = asset_open("font_atlas.rgba");
++    if (!f) { LOG("text: font_atlas.rgba not found, subtitles off"); return 0; }
++    static unsigned char pix[FONT_ATLAS_W * FONT_ATLAS_H * 4];
++    size_t n = fread(pix, 1, sizeof pix, f);
++    fclose(f);
++    if (n != sizeof pix) { LOG("text: atlas is %zu bytes, expected %zu", n, sizeof pix); return 0; }
++
++    D3D11_TEXTURE2D_DESC td = {0};
++    td.Width = FONT_ATLAS_W; td.Height = FONT_ATLAS_H; td.MipLevels = 1; td.ArraySize = 1;
++    td.Format = DXGI_FORMAT_R8G8B8A8_UNORM; td.SampleDesc.Count = 1;
++    td.Usage = D3D11_USAGE_IMMUTABLE; td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
++    D3D11_SUBRESOURCE_DATA sd = {0};
++    sd.pSysMem = pix; sd.SysMemPitch = FONT_ATLAS_W * 4;
++    if (FAILED(ID3D11Device_CreateTexture2D(dev, &td, &sd, &txt_tex))) return -1;
++    if (FAILED(ID3D11Device_CreateShaderResourceView(dev, (ID3D11Resource *)txt_tex, NULL, &txt_srv))) return -1;
++
++    ID3D10Blob *vb = NULL, *pb = NULL, *err = NULL;
++    if (FAILED(D3DCompile(txt_shader_src, strlen(txt_shader_src), "text", NULL, NULL,
++                          "vsmain", "vs_4_0", 0, 0, &vb, &err))) {
++        LOG("text: vs: %s", err ? (const char *)ID3D10Blob_GetBufferPointer(err) : "?");
++        return -1;
++    }
++    if (FAILED(D3DCompile(txt_shader_src, strlen(txt_shader_src), "text", NULL, NULL,
++                          "psmain", "ps_4_0", 0, 0, &pb, &err))) {
++        LOG("text: ps: %s", err ? (const char *)ID3D10Blob_GetBufferPointer(err) : "?");
++        return -1;
++    }
++    ID3D11Device_CreateVertexShader(dev, ID3D10Blob_GetBufferPointer(vb), ID3D10Blob_GetBufferSize(vb), NULL, &txt_vs);
++    ID3D11Device_CreatePixelShader(dev, ID3D10Blob_GetBufferPointer(pb), ID3D10Blob_GetBufferSize(pb), NULL, &txt_ps);
++    D3D11_INPUT_ELEMENT_DESC il[] = {
++        {"POSITION", 0, DXGI_FORMAT_R32G32_FLOAT,   0,  0, D3D11_INPUT_PER_VERTEX_DATA, 0},
++        {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,   0,  8, D3D11_INPUT_PER_VERTEX_DATA, 0},
++        {"COLOR",    0, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 16, D3D11_INPUT_PER_VERTEX_DATA, 0},
++        {"COLOR",    1, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 20, D3D11_INPUT_PER_VERTEX_DATA, 0},
++    };
++    ID3D11Device_CreateInputLayout(dev, il, 4, ID3D10Blob_GetBufferPointer(vb),
++                                   ID3D10Blob_GetBufferSize(vb), &txt_il);
++    ID3D10Blob_Release(vb);
++    ID3D10Blob_Release(pb);
++
++    D3D11_BUFFER_DESC bd = {0};
++    bd.ByteWidth = 6 * 4096 * sizeof(TxtVert);
++    bd.Usage = D3D11_USAGE_DYNAMIC;
++    bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
++    bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
++    ID3D11Device_CreateBuffer(dev, &bd, NULL, &txt_vb);
++    bd.ByteWidth = 16; bd.Usage = D3D11_USAGE_DEFAULT;
++    bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER; bd.CPUAccessFlags = 0;
++    ID3D11Device_CreateBuffer(dev, &bd, NULL, &txt_cb);
++
++    D3D11_BLEND_DESC bl = {0};
++    bl.RenderTarget[0].BlendEnable = TRUE;
++    bl.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
++    bl.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
++    bl.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
++    bl.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
++    bl.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
++    bl.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
++    bl.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
++    ID3D11Device_CreateBlendState(dev, &bl, &txt_blend);
++    LOG("text: atlas %dx%d, %d glyphs", FONT_ATLAS_W, FONT_ATLAS_H, FONT_GLYPH_COUNT);
++    return 0;
++}
++
++static const FontGlyph *find_glyph(unsigned cp) {
++    int lo = 0, hi = FONT_GLYPH_COUNT - 1;
++    while (lo <= hi) {
++        int mid = (lo + hi) / 2;
++        if (font_glyphs[mid].cp == cp) return &font_glyphs[mid];
++        if (font_glyphs[mid].cp < cp) lo = mid + 1; else hi = mid - 1;
++    }
++    return NULL;
++}
++
++static unsigned utf8_next(const char **s) {
++    const unsigned char *p = (const unsigned char *)*s;
++    unsigned c = *p++;
++    if (c >= 0xF0 && p[0] && p[1] && p[2]) { c = ((c & 7) << 18) | ((p[0] & 63) << 12) | ((p[1] & 63) << 6) | (p[2] & 63); p += 3; }
++    else if (c >= 0xE0 && p[0] && p[1]) { c = ((c & 15) << 12) | ((p[0] & 63) << 6) | (p[1] & 63); p += 2; }
++    else if (c >= 0xC0 && p[0]) { c = ((c & 31) << 6) | (p[0] & 63); p += 1; }
++    *s = (const char *)p;
++    return c;
++}
++
++static int is_break_cp(unsigned c) {
++    return c == 0xFF0C || c == 0x3002 || c == 0xFF01 || c == 0xFF1F || c == 0x3001 ||
++           c == 0xFF1B || c == 0xFF1A || c == ',' || c == '.' || c == '!' || c == '?' || c == ';';
++}
++
++static int glyph_adv_px(unsigned cp, int scale) {
++    const FontGlyph *g = find_glyph(cp);
++    return (g ? g->adv : FONT_ADV) * scale;
++}
++
++static void text_draw(const char *s, int w, int h) {
++    if (!txt_srv || !s || !*s) return;
++    int scale = h / 240;
++    if (scale < 1) scale = 1;
++    if (scale > 8) scale = 8;
++
++    unsigned cps[512];
++    int n = 0;
++    for (const char *p = s; *p && n < 512; ) cps[n++] = utf8_next(&p);
++
++    int maxw = w - 64 * scale;
++    if (maxw < 120 * scale) maxw = w - 16 * scale;
++    if (maxw < FONT_ADV * scale) maxw = FONT_ADV * scale;
++    int totalw = 0;
++    for (int k = 0; k < n; k++) totalw += glyph_adv_px(cps[k], scale);
++
++    int start[4], len[4], nlines = 0, i = 0;
++    if (totalw <= maxw) {
++        start[0] = 0; len[0] = n; nlines = 1;
++    } else if (totalw <= maxw * 2) {
++        int target = totalw / 2, sum = 0, best_p = -1, best_pd = 0x7fffffff, mid_i = 1;
++        for (int k = 0; k < n; k++) {
++            int adv = glyph_adv_px(cps[k], scale);
++            if (sum + adv <= maxw) mid_i = k + 1;
++            sum += adv;
++            if (k + 1 < n && is_break_cp(cps[k]) && sum <= maxw && totalw - sum <= maxw) {
++                int d = sum > target ? sum - target : target - sum;
++                if (d < best_pd) { best_pd = d; best_p = k + 1; }
++            }
++        }
++        int cut = best_p > 0 ? best_p : mid_i;
++        if (cut <= 0) cut = 1;
++        if (cut >= n) cut = n - 1;
++        start[0] = 0; len[0] = cut;
++        start[1] = cut; len[1] = n - cut;
++        nlines = 2;
++    } else {
++        while (i < n && nlines < 4) {
++            int st = i, sum = 0, brk = -1;
++            while (i < n) {
++                int adv = glyph_adv_px(cps[i], scale);
++                if (sum + adv > maxw && i > st) break;
++                sum += adv;
++                if (is_break_cp(cps[i]) && sum >= maxw / 3) brk = i + 1;
++                i++;
++            }
++            if (brk > st && i < n) i = brk;
++            start[nlines] = st; len[nlines] = i - st; nlines++;
++        }
++    }
++
++    static TxtVert verts[6 * 4096];
++    int vc = 0;
++    int lh = (FONT_CELL + 2) * scale;
++    uint32_t bg_col = ui_rgba(0, 0, 0, 120);
++    uint32_t fg_col = ui_rgba(255, 255, 255, 255);
++    uint32_t out_col = ui_rgba(0, 0, 0, 255);
++    for (int li = 0; li < nlines; li++) {
++        int lw = 0;
++        for (int k = 0; k < len[li]; k++) lw += glyph_adv_px(cps[start[li] + k], scale);
++        float x = (float)((w - lw) / 2);
++        float y = (float)(h - (nlines - li) * lh - 10 * scale);
++        if (vc + 6 <= 6 * 4096) {
++            float u0 = (float)FONT_SOLID_X / FONT_ATLAS_W, v0 = (float)FONT_SOLID_Y / FONT_ATLAS_H;
++            float u1 = (float)(FONT_SOLID_X + FONT_SOLID_W) / FONT_ATLAS_W;
++            float v1 = (float)(FONT_SOLID_Y + FONT_SOLID_H) / FONT_ATLAS_H;
++            float bx = x - 4 * scale, by = y - 1 * scale;
++            float bw = (float)lw + 8 * scale, bh = (float)FONT_CELL * scale + 2 * scale;
++            TxtVert q[6] = {
++                {bx, by, u0, v0, bg_col, 0}, {bx + bw, by, u1, v0, bg_col, 0}, {bx, by + bh, u0, v1, bg_col, 0},
++                {bx + bw, by, u1, v0, bg_col, 0}, {bx + bw, by + bh, u1, v1, bg_col, 0}, {bx, by + bh, u0, v1, bg_col, 0},
++            };
++            for (int qq = 0; qq < 6; qq++) verts[vc++] = q[qq];
++        }
++        for (int k = 0; k < len[li]; k++) {
++            if (vc + 6 > 6 * 4096) break;
++            const FontGlyph *g = find_glyph(cps[start[li] + k]);
++            if (!g) { x += FONT_ADV * scale; continue; }
++            float u0 = (float)g->x / FONT_ATLAS_W, v0 = (float)g->y / FONT_ATLAS_H;
++            float u1 = (float)(g->x + g->w) / FONT_ATLAS_W, v1 = (float)(g->y + g->h) / FONT_ATLAS_H;
++            float gw = (float)g->w * scale, gh = (float)g->h * scale;
++            TxtVert q[6] = {
++                {x, y, u0, v0, fg_col, out_col}, {x + gw, y, u1, v0, fg_col, out_col}, {x, y + gh, u0, v1, fg_col, out_col},
++                {x + gw, y, u1, v0, fg_col, out_col}, {x + gw, y + gh, u1, v1, fg_col, out_col}, {x, y + gh, u0, v1, fg_col, out_col},
++            };
++            for (int qq = 0; qq < 6; qq++) verts[vc++] = q[qq];
++            x += g->adv * scale;
++        }
++    }
++    if (!vc) return;
++
++    float scr[4] = {(float)w, (float)h, 0, 0};
++    ID3D11DeviceContext_UpdateSubresource(ctx, (ID3D11Resource *)txt_cb, 0, NULL, scr, 0, 0);
++    D3D11_MAPPED_SUBRESOURCE ms;
++    if (FAILED(ID3D11DeviceContext_Map(ctx, (ID3D11Resource *)txt_vb, 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
++    memcpy(ms.pData, verts, (size_t)vc * sizeof(TxtVert));
++    ID3D11DeviceContext_Unmap(ctx, (ID3D11Resource *)txt_vb, 0);
++
++    UINT stride = sizeof(TxtVert), off = 0;
++    ID3D11DeviceContext_IASetInputLayout(ctx, txt_il);
++    ID3D11DeviceContext_IASetVertexBuffers(ctx, 0, 1, &txt_vb, &stride, &off);
++    ID3D11DeviceContext_IASetPrimitiveTopology(ctx, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
++    ID3D11DeviceContext_VSSetShader(ctx, txt_vs, NULL, 0);
++    ID3D11DeviceContext_PSSetShader(ctx, txt_ps, NULL, 0);
++    ID3D11DeviceContext_VSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetShaderResources(ctx, 0, 1, &txt_srv);
++    ID3D11DeviceContext_PSSetSamplers(ctx, 0, 1, &samp_point);
++    ID3D11DeviceContext_OMSetBlendState(ctx, txt_blend, NULL, 0xFFFFFFFF);
++    ID3D11DeviceContext_Draw(ctx, vc, 0);
++    ID3D11DeviceContext_OMSetBlendState(ctx, NULL, NULL, 0xFFFFFFFF);
++}
++
++static TxtVert ui_verts[6 * 4096];
++static int ui_vc;
++
++static void ui_emit_rect(float x, float y, float rw, float rh, uint32_t rgba) {
++    if (ui_vc + 6 > 6 * 4096) return;
++    float u0 = (float)FONT_SOLID_X / FONT_ATLAS_W, v0 = (float)FONT_SOLID_Y / FONT_ATLAS_H;
++    float u1 = (float)(FONT_SOLID_X + FONT_SOLID_W) / FONT_ATLAS_W;
++    float v1 = (float)(FONT_SOLID_Y + FONT_SOLID_H) / FONT_ATLAS_H;
++    TxtVert q[6] = {
++        {x, y, u0, v0, rgba, 0}, {x + rw, y, u1, v0, rgba, 0}, {x, y + rh, u0, v1, rgba, 0},
++        {x + rw, y, u1, v0, rgba, 0}, {x + rw, y + rh, u1, v1, rgba, 0}, {x, y + rh, u0, v1, rgba, 0},
++    };
++    for (int i = 0; i < 6; i++) ui_verts[ui_vc++] = q[i];
++}
++
++static void ui_emit_text(float x, float y, float scale, uint32_t fg, uint32_t outc,
++                         const char *s, int align, float box_w) {
++    if (!s || !*s) return;
++    unsigned cps[160];
++    int n = 0;
++    for (const char *p = s; *p && n < 160; ) cps[n++] = utf8_next(&p);
++    float total = 0;
++    for (int k = 0; k < n; k++) {
++        const FontGlyph *g = find_glyph(cps[k]);
++        total += (g ? g->adv : FONT_ADV) * scale;
++    }
++    float cx = x;
++    if (align == 1 && box_w > 0) cx = x + (box_w - total) * 0.5f;
++    for (int k = 0; k < n; k++) {
++        if (ui_vc + 6 > 6 * 4096) break;
++        const FontGlyph *g = find_glyph(cps[k]);
++        if (!g) { cx += FONT_ADV * scale; continue; }
++        float u0 = (float)g->x / FONT_ATLAS_W, v0 = (float)g->y / FONT_ATLAS_H;
++        float u1 = (float)(g->x + g->w) / FONT_ATLAS_W, v1 = (float)(g->y + g->h) / FONT_ATLAS_H;
++        float gw = (float)g->w * scale, gh = (float)g->h * scale;
++        TxtVert q[6] = {
++            {cx, y, u0, v0, fg, outc}, {cx + gw, y, u1, v0, fg, outc}, {cx, y + gh, u0, v1, fg, outc},
++            {cx + gw, y, u1, v0, fg, outc}, {cx + gw, y + gh, u1, v1, fg, outc}, {cx, y + gh, u0, v1, fg, outc},
++        };
++        for (int i = 0; i < 6; i++) ui_verts[ui_vc++] = q[i];
++        cx += g->adv * scale;
++    }
++}
++
++static void ui_overlay_draw(float l, float t, float r, float b, int cw, int ch, const uint32_t *fb, int fw, int fh) {
++    if (!txt_srv) return;
++    float dx = (l + 1.0f) * 0.5f * cw;
++    float dy = (1.0f - t) * 0.5f * ch;
++    float dw = (r - l) * 0.5f * cw;
++    float dh = (t - b) * 0.5f * ch;
++    ui_vc = 0;
++    ui_zh_draw(dx, dy, dw, dh, cw, ch, fb, fw, fh, ui_emit_rect, ui_emit_text);
++    if (!ui_vc) return;
++    float scr[4] = {(float)cw, (float)ch, 0, 0};
++    ID3D11DeviceContext_UpdateSubresource(ctx, (ID3D11Resource *)txt_cb, 0, NULL, scr, 0, 0);
++    D3D11_MAPPED_SUBRESOURCE ms;
++    if (FAILED(ID3D11DeviceContext_Map(ctx, (ID3D11Resource *)txt_vb, 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
++    memcpy(ms.pData, ui_verts, (size_t)ui_vc * sizeof(TxtVert));
++    ID3D11DeviceContext_Unmap(ctx, (ID3D11Resource *)txt_vb, 0);
++    UINT stride = sizeof(TxtVert), off = 0;
++    ID3D11DeviceContext_IASetInputLayout(ctx, txt_il);
++    ID3D11DeviceContext_IASetVertexBuffers(ctx, 0, 1, &txt_vb, &stride, &off);
++    ID3D11DeviceContext_IASetPrimitiveTopology(ctx, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
++    ID3D11DeviceContext_VSSetShader(ctx, txt_vs, NULL, 0);
++    ID3D11DeviceContext_PSSetShader(ctx, txt_ps, NULL, 0);
++    ID3D11DeviceContext_VSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetShaderResources(ctx, 0, 1, &txt_srv);
++    ID3D11DeviceContext_PSSetSamplers(ctx, 0, 1, &samp_point);
++    ID3D11DeviceContext_OMSetBlendState(ctx, txt_blend, NULL, 0xFFFFFFFF);
++    ID3D11DeviceContext_Draw(ctx, ui_vc, 0);
++    ID3D11DeviceContext_OMSetBlendState(ctx, NULL, NULL, 0xFFFFFFFF);
++}
++
++
++/* debug: save the finished backbuffer (picture + subtitles) as a 32-bit BMP */
++static void save_backbuffer(void) {
++    ID3D11Texture2D *back = NULL;
++    if (FAILED(IDXGISwapChain_GetBuffer(swap, 0, &IID_ID3D11Texture2D, (void **)&back))) return;
++    D3D11_TEXTURE2D_DESC d;
++    ID3D11Texture2D_GetDesc(back, &d);
++    d.Usage = D3D11_USAGE_STAGING;
++    d.BindFlags = 0;
++    d.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
++    d.MiscFlags = 0;
++    ID3D11Texture2D *st = NULL;
++    if (SUCCEEDED(ID3D11Device_CreateTexture2D(dev, &d, NULL, &st))) {
++        ID3D11DeviceContext_CopyResource(ctx, (ID3D11Resource *)st, (ID3D11Resource *)back);
++        D3D11_MAPPED_SUBRESOURCE ms;
++        if (SUCCEEDED(ID3D11DeviceContext_Map(ctx, (ID3D11Resource *)st, 0, D3D11_MAP_READ, 0, &ms))) {
++            FILE *f = fopen(shot_path, "wb");
++            if (f) {
++                unsigned w = d.Width, h = d.Height, row = w * 4, size = row * h;
++                unsigned char hdr[54] = {'B', 'M'};
++                unsigned total = 54 + size;
++                memcpy(hdr + 2, &total, 4);
++                unsigned off = 54; memcpy(hdr + 10, &off, 4);
++                unsigned ih = 40; memcpy(hdr + 14, &ih, 4);
++                memcpy(hdr + 18, &w, 4);
++                int neg = -(int)h; memcpy(hdr + 22, &neg, 4);
++                unsigned short one = 1, bpp = 32;
++                memcpy(hdr + 26, &one, 2); memcpy(hdr + 28, &bpp, 2);
++                fwrite(hdr, 1, 54, f);
++                for (unsigned y = 0; y < h; y++)
++                    fwrite((const unsigned char *)ms.pData + (size_t)y * ms.RowPitch, 1, row, f);
++                fclose(f);
++                LOG("shot: %s (%ux%u)", shot_path, w, h);
++            }
++            ID3D11DeviceContext_Unmap(ctx, (ID3D11Resource *)st, 0);
++        }
++        ID3D11Texture2D_Release(st);
++    }
++    ID3D11Texture2D_Release(back);
++}
++
+ int render_present(const uint32_t *fb, int w, int h) {
+     if (!dev) return -1;
+     RECT cr;
+@@ -478,6 +852,9 @@ int render_present(const uint32_t *fb, int w, int h) {
+     } else {
+         draw(l, t, r, b, 0, 0, 1, 1, 0, 0, 1, (float)pw, (float)ph);
+     }
++    ui_overlay_draw(l, t, r, b, (int)cw, (int)ch, fb, w, h);
++    text_draw(txt_current, (int)cw, (int)ch);
++    if (shot_path) { save_backbuffer(); shot_path = NULL; }
+     IDXGISwapChain_Present(swap, 0, 0);
+     return 0;
+ }
+diff --git a/runtime/runtime.h b/runtime/runtime.h
+index 6b5fd74..425741d 100644
+--- a/runtime/runtime.h
++++ b/runtime/runtime.h
+@@ -83,7 +83,8 @@ int  cdfm_busy(void);
+ void audio_init(void);
+ int  audio_setstat(uint32_t code);          /* SS_SM / SS_SC / SS_SD on the audio path */
+ int  audio_getstat(uint32_t code);
+-void audio_feed_sector(const uint8_t *sector2352);   /* ADPCM sector to the audio processor */
++void audio_feed_sector(const uint8_t *sector2352);
++double audio_voice_time(void);   /* seconds into the cutscene voice track */   /* ADPCM sector to the audio processor */
+ void audio_field_tick(void);
+ void audio_shutdown(void);
+ 
+@@ -94,6 +95,14 @@ int  ucm_getstat(uint32_t code);
+ void video_field(void);             /* run display program for one field, render */
+ extern uint32_t *video_fb;          /* 32bpp host framebuffer */
+ extern int video_w, video_h;
++unsigned long long video_fields(void);   /* emulated fields since start */
++
++/* ---- subtitles (subtitle.c): "start_field end_field text" per line */
++extern int g_mute_music;               /* --no-music: silence the music stream */
++FILE *asset_open(const char *name);   /* exe dir first, then the data dir */
++int cdfm_play_state(char *name, size_t n, unsigned *sector, unsigned long long *started);
++void subtitle_load(const char *path);
++const char *subtitle_at(unsigned long long field);
+ 
+ /* ---- input */
+ typedef struct {
+diff --git a/runtime/state.c b/runtime/state.c
+index a860814..552e033 100644
+--- a/runtime/state.c
++++ b/runtime/state.c
+@@ -135,7 +135,7 @@ void runahead_top_level(void) {
+ 
+ /* ---------------------------------------------------------------- save states */
+ #define STATE_MAGIC   "LFOE-SS1"
+-#define STATE_VERSION 1
++#define STATE_VERSION 2
+ 
+ typedef struct {
+     char magic[8];
+diff --git a/runtime/video.c b/runtime/video.c
+index ea9e0b6..7dfe71a 100644
+--- a/runtime/video.c
++++ b/runtime/video.c
+@@ -601,6 +601,8 @@ void video_init(void) {
+     vs.p[0].icf = vs.p[1].icf = 63;
+ }
+ 
++unsigned long long video_fields(void) { return field_count; }
++
+ void video_field(void) {
+     /* 0 normal, 1 real field shown later by run-ahead, 2 run-ahead (hidden),
+        3 last run-ahead field (shown) */

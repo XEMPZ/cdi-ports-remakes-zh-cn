@@ -1,0 +1,15 @@
+*.exe
+*.dll
+*.bin
+*.cue
+*.chd
+*.iso
+*.dat
+*.webm
+*.wav
+*.npy
+*.bak*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+Zelda's Adventure	塞尔达的冒险
+Tolemac	托莱马克
+Shrine of Earth	大地神殿
+Shrine of Illusion	幻象神殿
+Shrine of Air	空气神殿
+Shrine of Water	水之神殿
+Shrine of Strength	力量神殿
+Shrine of Fire	火焰神殿
+Shrine of Destiny	命运神殿
+Vision Henge	幻视石阵
+Forest of Ogbam	奥格巴姆森林
+Meadow of Skotness	斯科特尼斯草地
+Great Wimbich	大温比奇镇
+Seacoast Plain	海岸平原
+Vendoss Swamp	文多斯沼泽
+Shurmak	沙玛克
+Gaspra	加斯普拉
+Glebb	格莱布
+Wand	法杖
+Ladder	梯子
+Magic Shield	魔法盾
+Candle	蜡烛
+Compass	罗盘
+Map	地图
+Harp	竖琴
+Red Boots	红靴
+Golden Boots	金靴
+Raft	木筏
+Empty Bottle	空瓶
+Water Bottle	水瓶
+Vial of Winds	风之瓶
+Coal	煤炭
+Diamond	钻石
+Flute	长笛
+Bone	骨头
+Knife	小刀
+Plank	木板
+Red Bow	红弓
+Repellent	驱虫剂
+Rug	地毯
+Ticket	入场券
+Black Orb	黑球
+Life Potion	生命药水
+Crystal Heart	水晶之心
+Rupee	卢比
+PLAY	开始游戏
+DELETE	删除
+SETTINGS	设置
+TUTORIAL	教程
+Exit	退出
+EMPTY	空
+TREASURES	宝物
+WEAPONS	武器
+Map	地图
+Save & Quit	保存并退出
+Quit Without Save	不保存并退出
+Return To Game	返回游戏

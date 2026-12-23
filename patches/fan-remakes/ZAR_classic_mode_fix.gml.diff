@@ -1,0 +1,36 @@
+# ZAR v0.1.4 Classic Mode (`RemasteredMode=0`) Crash Fix
+
+Upstream `ZeldasAdventure v0.1.4` crashes with a GameMaker `Code Error` immediately upon entering `Room_Overworld` when `RemasteredMode=0`:
+- `Entity_Parent_NPC_Solid.OriginX not set before reading it at gml_Script_IsPlayerOnSameTile_EnemyOrNPC`
+- `Entity_TempObject_EarthBossDoor_North.OriginX not set before reading it at gml_Script_IsPlayerOnSameTile_EnemyOrNPC`
+
+Root cause: `Entity_Parent_NPC_Create_0` initializes `OriginX = x; OriginY = y;`, while `Entity_Parent_NPC_Solid_Create_0` and several child objects omit it. Remastered Mode short-circuits around `IsPlayerOnSameTile_EnemyOrNPC()`.
+
+Applied cleanly via `UndertaleModMcp` (`write_code` + `save_data_file`):
+
+--- a/gml_Object_Entity_Parent_NPC_Solid_Create_0.gml
++++ b/gml_Object_Entity_Parent_NPC_Solid_Create_0.gml
+@@ -1,3 +1,5 @@
++OriginX = x;
++OriginY = y;
+ image_speed = 0;
+ image_index = 0;
+ Animating = true;
+
+--- a/gml_GlobalScript_Script_IsPlayerOnSameTile.gml
++++ b/gml_GlobalScript_Script_IsPlayerOnSameTile.gml
+@@ -38,6 +38,14 @@
+ 
+ function IsPlayerOnSameTile_EnemyOrNPC()
+ {
++    if (!variable_instance_exists(id, "OriginX"))
++    {
++        OriginX = x;
++    }
++    if (!variable_instance_exists(id, "OriginY"))
++    {
++        OriginY = y;
++    }
+     var PlayerTile = 
+     {
+         x: global.CurrentTile.x * 384,

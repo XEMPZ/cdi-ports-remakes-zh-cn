@@ -1,0 +1,848 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 763fc8c..167e6f1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -19,7 +19,7 @@ file(GLOB RT_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/runtime/*.c)
+ 
+ # The recompiled game code is the same for both editions: build it once.
+ add_library(gamecode STATIC ${GEN_SOURCES})
+-target_include_directories(gamecode PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen)
++target_include_directories(gamecode PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen ${CMAKE_SOURCE_DIR})
+ 
+ # Original edition, and the HD edition (adds the Cartoon HD / Cartoon HD+ upscalers)
+ add_executable(game ${RT_SOURCES})
+@@ -29,7 +29,7 @@ set_target_properties(game_hd PROPERTIES OUTPUT_NAME ${GAME_EXE}_hd)
+ target_compile_definitions(game_hd PRIVATE HD_BUILD)
+ 
+ foreach(t gamecode game game_hd)
+-  target_include_directories(${t} PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen)
++  target_include_directories(${t} PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen ${CMAKE_SOURCE_DIR})
+   if(MSVC)
+     # /MP: one compiler process per source file (a single cl.exe running out of
+     # memory on the large generated files crashes with 0xE06D7363)
+@@ -63,3 +63,7 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/test/alu_vectors.h)
+   add_executable(alu_test test/alu_test.c runtime/alu.c)
+   target_include_directories(alu_test PRIVATE ${CMAKE_SOURCE_DIR}/runtime ${CMAKE_SOURCE_DIR}/gen ${CMAKE_SOURCE_DIR}/test)
+ endif()
++
++if(MSVC)
++  set_source_files_properties(${CMAKE_SOURCE_DIR}/runtime/ui_zh.c ${CMAKE_SOURCE_DIR}/runtime/subtitle.c PROPERTIES COMPILE_OPTIONS "/utf-8")
++endif()
+diff --git a/README.md b/README.md
+index 774ba6f..2519177 100644
+--- a/README.md
++++ b/README.md
+@@ -31,6 +31,19 @@ Saves (the game's NVRAM file), quicksaves, settings and `recomp.log` go to
+ `saves/`. The two programs share the game's saves and the quicksaves, and keep
+ separate display settings (`settings.ini`, `settings_hd.ini`).
+ 
++### TV standard (`--tv`)
++
++`game.json` sets `"tv": "pal"`, so the build reports a 625-line player and
++paces the field clock at 50 Hz. `--tv` overrides that at run time:
++
++```
++zelda.exe --tv ntsc      # 525 lines, 60 fields/s
++zelda.exe --tv pal       # 625 lines, 50 fields/s (the default)
++```
++
++Use `--tv ntsc` for an NTSC disc: a PAL build on NTSC content runs about 20%
++slow and draws 280 lines where the game expects 240.
++
+ ### Making a release (portable zip and installer)
+ 
+ `package.ps1` builds everything and writes to `dist/`:
+diff --git a/runtime/cdfm.c b/runtime/cdfm.c
+index 7106f28..d53e95f 100644
+--- a/runtime/cdfm.c
++++ b/runtime/cdfm.c
+@@ -15,6 +15,15 @@ typedef struct {
+     uint32_t pos;          /* byte position (2048 per sector) */
+ } CdHandle;
+ 
++
++/* zelda_voice.rtf: eight interleaved audio channels.  Channel c's first
++   sector is at file sector vbase[c]; its sectors then come one every eight
++   sectors, so the sector number is the position along that channel's 18.9 kHz
++   stereo stream: (sector - vbase[c]) / 75 seconds. */
++int g_voice_ch;            /* channel being played, 0 = none */
++double g_voice_time;
++static const int vbase[9] = {0, 0, 4, 2, 6, 1, 3, 5, 7};
++
+ static CdHandle hs[16];
+ 
+ /* active play */
+@@ -27,7 +36,9 @@ static struct {
+     int pid;               /* process that started the play */
+ } play;
+ 
+-void cdfm_init(void) { memset(hs, 0, sizeof hs); memset(&play, 0, sizeof play); }
++static void voice_clear(void) { g_voice_ch = 0; g_voice_time = 0.0; }
++
++void cdfm_init(void) { memset(hs, 0, sizeof hs); memset(&play, 0, sizeof play); voice_clear(); }
+ 
+ int cdfm_open(const char *name, int mode) {
+     (void)mode;
+@@ -43,7 +54,7 @@ int cdfm_open(const char *name, int mode) {
+ }
+ 
+ void cdfm_close(int h) {
+-    if (play.active && play.h == h) play.active = 0;
++    if (play.active && play.h == h) { play.active = 0; voice_clear(); }
+     hs[h].used = 0;
+ }
+ 
+@@ -82,6 +93,7 @@ static void play_finish(int err) {
+     uint16_t sig = RW(pcb + 2);
+     if (err) WW(pcb + 2, (uint32_t)err);
+     play.active = 0;
++    voice_clear();
+     TRACE("play finished (err %d), sig %u", err, sig);
+     if (sig) sig_send_pid(play.pid, sig);
+ }
+@@ -152,6 +164,13 @@ void cdfm_sector_tick(void) {
+             if (cil && !(is_a && chan >= 16)) deliver_to_pcl(cil, chan, raw, size, submode, coding);
+             if (!play.active) return;
+         }
++        /* zelda_voice.rtf streams through audio CIL (achan == 0) into the
++           soundmap ring, so track voice position for all matching audio sectors
++           regardless of whether they go to AChan or a PCL. */
++        if (is_a && !strcmp(c->f->name, "zelda_voice.rtf") && chan >= 1 && chan <= 8) {
++            g_voice_ch = chan;
++            g_voice_time = (double)((int)play.sector - 1 - vbase[chan]) / 75.0;
++        }
+         int ev = submode & 0x11;      /* EOR or trigger */
+         if (submode & 1) {
+             uint32_t rec = RL(pcb + 4);
+@@ -185,6 +204,10 @@ int cdfm_setstat(int h, uint32_t code) {
+         play.pid = os9_cur_pid();
+         play.sector = hs[h].pos / 2048;
+         play.nsec = (hs[h].f->size + 2047) / 2048;
++        voice_clear();
++        if (!strcmp(hs[h].f->name, "zelda_voice.rtf"))
++            LOG("voice play: %s from sector %u chanmask %08x achan %04x at field %u",
++                hs[h].f->name, play.sector, RL(play.pcb + 8), RW(play.pcb + 12), video_field_count());
+         WW(play.pcb, 0);
+         TRACE("SS_Play %s pcb %06x from sector %u chan %08x achan %04x rec %u",
+               hs[h].f->name, play.pcb, play.sector, RL(play.pcb + 8), RW(play.pcb + 12), RL(play.pcb + 4));
+@@ -206,6 +229,7 @@ int cdfm_setstat(int h, uint32_t code) {
+         if (play.active) {
+             TRACE("SS_Abort");
+             play.active = 0;
++            voice_clear();
+         }
+         return 0;
+     case 0x30: /* SS_Seek (async) */
+@@ -242,4 +266,6 @@ void cdfm_state(StateBuf *s) {
+         if (s->loading) hs[i].f = fi >= 0 && fi < disc_num_files() ? disc_file(fi) : NULL;
+     }
+     ST_VAR(s, play);
++    ST_VAR(s, g_voice_ch);
++    ST_VAR(s, g_voice_time);
+ }
+diff --git a/runtime/host_win32.c b/runtime/host_win32.c
+index 4fbd927..9e2a7a4 100644
+--- a/runtime/host_win32.c
++++ b/runtime/host_win32.c
+@@ -208,6 +208,7 @@ void host_sleep_until(double t) {
+ 
+ int g_turbo;
+ int g_fuzz;
++int g_slow_ms;          /* --slow-ms N: debug artificial frame stall (ms) */
+ static unsigned long long frame_counter;
+ int g_dump_shows;       /* write every Nth picture shown (60 Hz with interpolation) (--dump-shows) */
+ int g_dump_frames;      /* write frames to BMP files (debug) */
+@@ -243,8 +244,20 @@ void host_field_done(const uint32_t *fb, int w, int h) {
+ }
+ 
+ /* show a picture in the window (no pacing: frame.c times the pictures) */
+-void host_show(const uint32_t *fb, int w, int h) {
++void host_show(const uint32_t *src, int w, int h) {
+     static unsigned long long shown;
++    if (g_slow_ms > 0 && !g_headless) Sleep((DWORD)g_slow_ms);
++    {
++        static const char *last_sub;
++        const char *sub = subtitle_at(video_field_count());
++        if (sub != last_sub) {
++            extern int g_voice_ch; extern double g_voice_time;
++            LOG("subtitle @%u (ch=%d vt=%.2f aq=%d): %s", video_field_count(), g_voice_ch, g_voice_time, host_audio_queued(), sub ? sub : "(none)");
++            last_sub = sub;
++        }
++        render_set_subtitle(g_headless ? NULL : sub);
++    }
++    const uint32_t *fb = src;
+     shown++;
+     if (g_dump_shows && shown % (unsigned)g_dump_shows == 0) dump_bmp(fb, w, h, shown, "show");
+     if (g_headless || !hwnd) return;
+@@ -398,6 +411,7 @@ void host_poll(void) {
+ /* ---------------------------------------------------------------- audio */
+ #define NBUF 12
+ #define BUF_FRAMES 1470
++#define AUDIO_MAX_QUEUED 3      /* ~100 ms max queued: prevents large subtitle lead on stutter */
+ static HWAVEOUT wo;
+ static WAVEHDR hdrs[NBUF];
+ static int16_t bufs[NBUF][BUF_FRAMES * 2];
+@@ -461,6 +475,7 @@ void host_audio_push(const int16_t *s, int frames) {
+     while (frames > 0) {
+         WAVEHDR *h = &hdrs[cur_buf];
+         if (!(h->dwFlags & WHDR_DONE)) return;   /* all buffers busy: drop */
++        if (cur_fill == 0 && host_audio_queued() >= AUDIO_MAX_QUEUED) return;   /* too much latency: drop */
+         int k = BUF_FRAMES - cur_fill;
+         if (k > frames) k = frames;
+         memcpy(bufs[cur_buf] + cur_fill * 2, s, (size_t)k * 4);
+diff --git a/runtime/main.c b/runtime/main.c
+index 1e8d00a..c990d04 100644
+--- a/runtime/main.c
++++ b/runtime/main.c
+@@ -7,6 +7,15 @@
+ #include "find_image.inc"
+ #include "game_config.h"
+ 
++FILE *asset_open(const char *name) {
++    char p[600];
++    snprintf(p, sizeof p, "%s/%s", exe_dir, name);
++    FILE *f = fopen(p, "rb");
++    if (f) return f;
++    snprintf(p, sizeof p, "%s/%s", g_data_dir, name);
++    return fopen(p, "rb");
++}
++
+ int log_level = 1;
+ static FILE *logfp;
+ extern int g_headless, g_dump_frames, g_max_frames;
+@@ -66,11 +75,18 @@ int main(int argc, char **argv) {
+     int no_update = 0;
+     for (int i = 1; i < argc; i++) {
+         if (!strcmp(argv[i], "--headless")) g_headless = 1;
++        else if (!strcmp(argv[i], "--tv") && i + 1 < argc) {
++            /* override the TV standard the emulated player reports: pal = 625 lines / 50 Hz */
++            const char *v = argv[++i];
++            g_pal = (v[0] == 'p' || v[0] == 'P');
++            screen_lines = g_pal ? 280 : 240;
++        }
+         else if (!strcmp(argv[i], "--no-update")) no_update = 1;
+         else if (!strcmp(argv[i], "--trace")) log_level = 2;
+         else if (!strcmp(argv[i], "--trace3")) log_level = 3;
+         else if (!strcmp(argv[i], "--dump") && i + 1 < argc) g_dump_frames = atoi(argv[++i]);
+         else if (!strcmp(argv[i], "--frames") && i + 1 < argc) g_max_frames = atoi(argv[++i]);
++        else if (!strcmp(argv[i], "--slow-ms") && i + 1 < argc) { extern int g_slow_ms; g_slow_ms = atoi(argv[++i]); }
+         else if (!strcmp(argv[i], "--capture") && i + 2 < argc) {
+             extern long g_capture_at; extern char g_capture_path[512];
+             g_capture_at = atol(argv[++i]);
+@@ -104,6 +120,7 @@ int main(int argc, char **argv) {
+         snprintf(lp, sizeof lp, "%s/recomp.log", g_data_dir);
+         logfp = fopen(lp, "w");
+     }
++    subtitle_load("subtitles.txt"); { extern void ui_zh_load(const char *); ui_zh_load("ui_strings.txt"); }
+     {   /* portable install: game.ini next to the program; look for a newer release */
+         void portable_init(const char *);
+         int portable_check_update(const char *);
+diff --git a/runtime/os9.c b/runtime/os9.c
+index d6d877a..68f23b5 100644
+--- a/runtime/os9.c
++++ b/runtime/os9.c
+@@ -841,14 +841,13 @@ static void write_csd(void) {
+     FILE *f = fopen(hp, "wb");
+     if (!f) return;
+     /* Device Status Descriptors of a typical base-case player */
+-#if GAME_PAL
+-#define CSD_LINES "625"
+-#else
+-#define CSD_LINES "525"
+-#endif
+-    static const char *dsd[] = {
+-        "0::RV=\"1.1\":", "1:/cd:SP#27:", "2:/ap:AD#27:", "3:/vid:PL#2:LI=\"" CSD_LINES "\":TV:",
+-        "4:/nvr:SZ#8:", "5:/ptr:CL=\"d\":", "6:CDDRIVE:SK#3:", "8:MONITOR:LI=\"" CSD_LINES "\":",
++    const char *lines = g_pal ? "625" : "525";
++    char vid[64], mon[64];
++    snprintf(vid, sizeof vid, "3:/vid:PL#2:LI=\"%s\":TV:", lines);
++    snprintf(mon, sizeof mon, "8:MONITOR:LI=\"%s\":", lines);
++    const char *dsd[] = {
++        "0::RV=\"1.1\":", "1:/cd:SP#27:", "2:/ap:AD#27:", vid,
++        "4:/nvr:SZ#8:", "5:/ptr:CL=\"d\":", "6:CDDRIVE:SK#3:", mon,
+     };
+     for (size_t i = 0; i < sizeof dsd / sizeof dsd[0]; i++) {
+         fputs(dsd[i], f);
+diff --git a/runtime/render.h b/runtime/render.h
+index 3d934e7..1846a37 100644
+--- a/runtime/render.h
++++ b/runtime/render.h
+@@ -23,3 +23,4 @@ int render_init(HWND hwnd);
+ #endif
+ int render_present(const uint32_t *fb, int w, int h);
+ int render_capture(const char *path);
++void render_set_subtitle(const char *text);   /* NULL clears */
+diff --git a/runtime/render_d3d11.c b/runtime/render_d3d11.c
+index 961fc2d..74e4492 100644
+--- a/runtime/render_d3d11.c
++++ b/runtime/render_d3d11.c
+@@ -27,6 +27,10 @@
+ #pragma comment(lib, "dxguid.lib")
+ #pragma comment(lib, "d3dcompiler.lib")
+ 
++/* Ask hybrid-GPU drivers (NVIDIA Optimus / AMD PowerXpress) for the discrete GPU. */
++__declspec(dllexport) unsigned long NvOptimusEnablement = 0x00000001;
++__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
++
+ static ID3D11Device *dev;
+ static ID3D11DeviceContext *ctx;
+ static IDXGISwapChain *swap;
+@@ -34,7 +38,7 @@ static ID3D11RenderTargetView *rtv;
+ static ID3D11Texture2D *tex;
+ static ID3D11ShaderResourceView *srv;
+ static ID3D11VertexShader *vs;
+-static ID3D11PixelShader *ps, *ps_prep;
++static ID3D11PixelShader *ps, *ps_prep, *ps_rgba;
+ /* Cartoon filters: the picture filtered at logical resolution (pre-pass) */
+ static ID3D11Texture2D *lo_tex;
+ static ID3D11ShaderResourceView *lo_srv;
+@@ -46,6 +50,8 @@ static ID3D11SamplerState *samp_lin, *samp_point;
+ static int tex_w, tex_h, tex_mips;
+ static UINT buf_w, buf_h;
+ static HWND rwnd;
++static int text_init(void);
++static void text_draw(const char *s, int w, int h);
+ 
+ typedef struct {
+     float rect[4];   /* destination rect in NDC: left, top, right, bottom */
+@@ -256,7 +262,8 @@ static const char *shader_src =
+ "  else if (f == 5) c = cartoon(i.uv, true);\n"
+ "  else c = tex.SampleLevel(sp, i.uv, 0).rgb;\n"
+ "  return float4(c, 1);\n"
+-"}\n";
++"}\n"
++"float4 psrgba(VO i) : SV_Target { return tex.SampleLevel(sl, i.uv, 0); }\n";
+ 
+ static const char *aspect_names[] = {"4:3 + blurred sides", "4:3", "stretch to fill", "zoom to fill width"};
+ static const char *filter_names[] = {"sharp", "smooth", "CRT", "nearest", "Cartoon HD", "Cartoon HD+"};
+@@ -312,28 +319,35 @@ int render_init(HWND hwnd) {
+         IDXGIDevice *xd = NULL; IDXGIAdapter *ad = NULL; IDXGIFactory *fa = NULL;
+         if (SUCCEEDED(ID3D11Device_QueryInterface(dev, &IID_IDXGIDevice, (void **)&xd)) &&
+             SUCCEEDED(IDXGIDevice_GetAdapter(xd, &ad)) &&
+-            SUCCEEDED(IDXGIAdapter_GetParent(ad, &IID_IDXGIFactory, (void **)&fa)))
++            SUCCEEDED(IDXGIAdapter_GetParent(ad, &IID_IDXGIFactory, (void **)&fa))) {
++            DXGI_ADAPTER_DESC desc;
++            if (SUCCEEDED(IDXGIAdapter_GetDesc(ad, &desc)))
++                LOG("GPU: %ls (%u MB VRAM)", desc.Description, (unsigned)(desc.DedicatedVideoMemory >> 20));
+             IDXGIFactory_MakeWindowAssociation(fa, hwnd, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
++        }
+         if (fa) IDXGIFactory_Release(fa);
+         if (ad) IDXGIAdapter_Release(ad);
+         if (xd) IDXGIDevice_Release(xd);
+     }
+     if (make_rtv()) return -1;
+ 
+-    ID3DBlob *vb = NULL, *pb = NULL, *pp = NULL, *err = NULL;
++    ID3DBlob *vb = NULL, *pb = NULL, *pp = NULL, *pr = NULL, *err = NULL;
+     size_t sl = strlen(shader_src);
+     if (FAILED(D3DCompile(shader_src, sl, "present", NULL, NULL, "vsmain", "vs_4_0", 0, 0, &vb, &err)) ||
+         FAILED(D3DCompile(shader_src, sl, "present", NULL, NULL, "psmain", "ps_4_0", 0, 0, &pb, &err)) ||
+-        FAILED(D3DCompile(shader_src, sl, "present", NULL, NULL, "psprep", "ps_4_0", 0, 0, &pp, &err))) {
++        FAILED(D3DCompile(shader_src, sl, "present", NULL, NULL, "psprep", "ps_4_0", 0, 0, &pp, &err)) ||
++        FAILED(D3DCompile(shader_src, sl, "present", NULL, NULL, "psrgba", "ps_4_0", 0, 0, &pr, &err))) {
+         LOG("shader compile failed: %s", err ? (const char *)ID3D10Blob_GetBufferPointer(err) : "?");
+         return -1;
+     }
+     ID3D11Device_CreateVertexShader(dev, ID3D10Blob_GetBufferPointer(vb), ID3D10Blob_GetBufferSize(vb), NULL, &vs);
+     ID3D11Device_CreatePixelShader(dev, ID3D10Blob_GetBufferPointer(pb), ID3D10Blob_GetBufferSize(pb), NULL, &ps);
+     ID3D11Device_CreatePixelShader(dev, ID3D10Blob_GetBufferPointer(pp), ID3D10Blob_GetBufferSize(pp), NULL, &ps_prep);
++    ID3D11Device_CreatePixelShader(dev, ID3D10Blob_GetBufferPointer(pr), ID3D10Blob_GetBufferSize(pr), NULL, &ps_rgba);
+     ID3D10Blob_Release(vb);
+     ID3D10Blob_Release(pb);
+     ID3D10Blob_Release(pp);
++    ID3D10Blob_Release(pr);
+ 
+     D3D11_BUFFER_DESC bd = {0};
+     bd.ByteWidth = sizeof(CB);
+@@ -348,6 +362,7 @@ int render_init(HWND hwnd) {
+     ID3D11Device_CreateSamplerState(dev, &s, &samp_lin);
+     s.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+     ID3D11Device_CreateSamplerState(dev, &s, &samp_point);
++    text_init();
+     LOG("renderer: Direct3D 11, %ux%u", buf_w, buf_h);
+     return 0;
+ }
+@@ -407,6 +422,349 @@ static void draw(float l, float t, float r, float b, float u0, float v0, float u
+     ID3D11DeviceContext_Draw(ctx, 4, 0);
+ }
+ 
++/* ---------------------------------------------------------------- subtitles */
++/* Text is drawn after the picture has been scaled, so glyphs land on whole
++   output pixels instead of being stretched 4-5x with the 240-line frame. */
++#include "font_atlas.h"
++#include "ui_zh.h"
++
++static ID3D11Texture2D *txt_tex, *za_menu_tex;
++static ID3D11ShaderResourceView *txt_srv, *za_menu_srv;
++static ID3D11VertexShader *txt_vs;
++static ID3D11PixelShader *txt_ps;
++static ID3D11InputLayout *txt_il;
++static ID3D11Buffer *txt_vb, *txt_cb;
++static ID3D11BlendState *txt_blend;
++static const char *txt_current;
++
++typedef struct { float x, y, u, v; uint32_t fg, outc; } TxtVert;
++
++static const char *txt_shader_src =
++"cbuffer S : register(b0) { float2 screen; };\n"
++"struct I { float2 p : POSITION; float2 uv : TEXCOORD0; float4 fg : COLOR0; float4 outc : COLOR1; };\n"
++"struct O { float4 pos : SV_Position; float2 uv : TEXCOORD0; float4 fg : COLOR0; float4 outc : COLOR1; };\n"
++"O vsmain(I i) {\n"
++"  O o; o.pos = float4(i.p.x * 2.0 / screen.x - 1.0, 1.0 - i.p.y * 2.0 / screen.y, 0, 1);\n"
++"  o.uv = i.uv; o.fg = i.fg; o.outc = i.outc; return o;\n"
++"}\n"
++"Texture2D txt : register(t0);\n"
++"SamplerState smp : register(s0);\n"
++"float4 psmain(O i) : SV_Target {\n"
++"  float4 t = txt.Sample(smp, i.uv);\n"
++"  float af = t.r * i.fg.a;\n"
++"  float ao = t.g * i.outc.a;\n"
++"  float a = af + ao;\n"
++"  float3 rgb = (af * i.fg.rgb + ao * i.outc.rgb) / max(a, 1e-4);\n"
++"  return float4(rgb, a);\n"
++"}\n";
++
++void render_set_subtitle(const char *text) { txt_current = text; }
++
++static int text_init(void) {
++    FILE *f = asset_open("font_atlas.rgba");
++    if (!f) { LOG("text: font_atlas.rgba not found, subtitles off"); return 0; }
++    static unsigned char pix[FONT_ATLAS_W * FONT_ATLAS_H * 4];
++    size_t n = fread(pix, 1, sizeof pix, f);
++    fclose(f);
++    if (n != sizeof pix) { LOG("text: atlas is %zu bytes, expected %zu", n, sizeof pix); return 0; }
++
++    D3D11_TEXTURE2D_DESC td = {0};
++    td.Width = FONT_ATLAS_W; td.Height = FONT_ATLAS_H; td.MipLevels = 1; td.ArraySize = 1;
++    td.Format = DXGI_FORMAT_R8G8B8A8_UNORM; td.SampleDesc.Count = 1;
++    td.Usage = D3D11_USAGE_IMMUTABLE; td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
++    D3D11_SUBRESOURCE_DATA sd = {0};
++    sd.pSysMem = pix; sd.SysMemPitch = FONT_ATLAS_W * 4;
++    if (FAILED(ID3D11Device_CreateTexture2D(dev, &td, &sd, &txt_tex))) return -1;
++    if (FAILED(ID3D11Device_CreateShaderResourceView(dev, (ID3D11Resource *)txt_tex, NULL, &txt_srv))) return -1;
++
++    ID3D10Blob *vb = NULL, *pb = NULL, *err = NULL;
++    if (FAILED(D3DCompile(txt_shader_src, strlen(txt_shader_src), "text", NULL, NULL,
++                          "vsmain", "vs_4_0", 0, 0, &vb, &err))) {
++        LOG("text: vs: %s", err ? (const char *)ID3D10Blob_GetBufferPointer(err) : "?");
++        return -1;
++    }
++    if (FAILED(D3DCompile(txt_shader_src, strlen(txt_shader_src), "text", NULL, NULL,
++                          "psmain", "ps_4_0", 0, 0, &pb, &err))) {
++        LOG("text: ps: %s", err ? (const char *)ID3D10Blob_GetBufferPointer(err) : "?");
++        return -1;
++    }
++    ID3D11Device_CreateVertexShader(dev, ID3D10Blob_GetBufferPointer(vb), ID3D10Blob_GetBufferSize(vb), NULL, &txt_vs);
++    ID3D11Device_CreatePixelShader(dev, ID3D10Blob_GetBufferPointer(pb), ID3D10Blob_GetBufferSize(pb), NULL, &txt_ps);
++    D3D11_INPUT_ELEMENT_DESC il[] = {
++        {"POSITION", 0, DXGI_FORMAT_R32G32_FLOAT,   0,  0, D3D11_INPUT_PER_VERTEX_DATA, 0},
++        {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,   0,  8, D3D11_INPUT_PER_VERTEX_DATA, 0},
++        {"COLOR",    0, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 16, D3D11_INPUT_PER_VERTEX_DATA, 0},
++        {"COLOR",    1, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 20, D3D11_INPUT_PER_VERTEX_DATA, 0},
++    };
++    ID3D11Device_CreateInputLayout(dev, il, 4, ID3D10Blob_GetBufferPointer(vb),
++                                   ID3D10Blob_GetBufferSize(vb), &txt_il);
++    ID3D10Blob_Release(vb);
++    ID3D10Blob_Release(pb);
++
++    D3D11_BUFFER_DESC bd = {0};
++    bd.ByteWidth = 6 * 4096 * sizeof(TxtVert);
++    bd.Usage = D3D11_USAGE_DYNAMIC;
++    bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
++    bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
++    ID3D11Device_CreateBuffer(dev, &bd, NULL, &txt_vb);
++    bd.ByteWidth = 16; bd.Usage = D3D11_USAGE_DEFAULT;
++    bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER; bd.CPUAccessFlags = 0;
++    ID3D11Device_CreateBuffer(dev, &bd, NULL, &txt_cb);
++
++    D3D11_BLEND_DESC bl = {0};
++    bl.RenderTarget[0].BlendEnable = TRUE;
++    bl.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
++    bl.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
++    bl.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
++    bl.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
++    bl.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
++    bl.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
++    bl.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
++    ID3D11Device_CreateBlendState(dev, &bl, &txt_blend);
++    {
++        FILE *mf = asset_open("za_menu_zh.rgba");
++        if (mf) {
++            const size_t mw = 640, mh = 480, msz = mw * mh * 4;
++            unsigned char *mp = (unsigned char *)malloc(msz);
++            if (mp && fread(mp, 1, msz, mf) == msz) {
++                D3D11_TEXTURE2D_DESC mtd = {0};
++                mtd.Width = (UINT)mw; mtd.Height = (UINT)mh; mtd.MipLevels = 1; mtd.ArraySize = 1;
++                mtd.Format = DXGI_FORMAT_R8G8B8A8_UNORM; mtd.SampleDesc.Count = 1;
++                mtd.Usage = D3D11_USAGE_IMMUTABLE; mtd.BindFlags = D3D11_BIND_SHADER_RESOURCE;
++                D3D11_SUBRESOURCE_DATA msd = {0};
++                msd.pSysMem = mp; msd.SysMemPitch = (UINT)(mw * 4);
++                if (SUCCEEDED(ID3D11Device_CreateTexture2D(dev, &mtd, &msd, &za_menu_tex)) &&
++                    SUCCEEDED(ID3D11Device_CreateShaderResourceView(dev, (ID3D11Resource *)za_menu_tex, NULL, &za_menu_srv)))
++                    LOG("ui_zh: loaded za_menu_zh.rgba (%ux%u)", (unsigned)mw, (unsigned)mh);
++            } else {
++                LOG("ui_zh: za_menu_zh.rgba size mismatch");
++            }
++            free(mp);
++            fclose(mf);
++        }
++    }
++    LOG("text: atlas %dx%d, %d glyphs", FONT_ATLAS_W, FONT_ATLAS_H, FONT_GLYPH_COUNT);
++    return 0;
++}
++
++static const FontGlyph *find_glyph(unsigned cp) {
++    int lo = 0, hi = FONT_GLYPH_COUNT - 1;
++    while (lo <= hi) {
++        int mid = (lo + hi) / 2;
++        if (font_glyphs[mid].cp == cp) return &font_glyphs[mid];
++        if (font_glyphs[mid].cp < cp) lo = mid + 1; else hi = mid - 1;
++    }
++    return NULL;
++}
++
++static unsigned utf8_next(const char **s) {
++    const unsigned char *p = (const unsigned char *)*s;
++    unsigned c = *p++;
++    if (c >= 0xF0 && p[0] && p[1] && p[2]) { c = ((c & 7) << 18) | ((p[0] & 63) << 12) | ((p[1] & 63) << 6) | (p[2] & 63); p += 3; }
++    else if (c >= 0xE0 && p[0] && p[1]) { c = ((c & 15) << 12) | ((p[0] & 63) << 6) | (p[1] & 63); p += 2; }
++    else if (c >= 0xC0 && p[0]) { c = ((c & 31) << 6) | (p[0] & 63); p += 1; }
++    *s = (const char *)p;
++    return c;
++}
++
++static int is_break_cp(unsigned c) {
++    return c == 0xFF0C || c == 0x3002 || c == 0xFF01 || c == 0xFF1F || c == 0x3001 ||
++           c == 0xFF1B || c == 0xFF1A || c == ',' || c == '.' || c == '!' || c == '?' || c == ';';
++}
++
++static int glyph_adv_px(unsigned cp, int scale) {
++    const FontGlyph *g = find_glyph(cp);
++    return (g ? g->adv : FONT_ADV) * scale;
++}
++
++static void text_draw(const char *s, int w, int h) {
++    if (!txt_srv || !s || !*s) return;
++    int scale = h / 240;
++    if (scale < 1) scale = 1;
++    if (scale > 8) scale = 8;
++
++    unsigned cps[512];
++    int n = 0;
++    for (const char *p = s; *p && n < 512; ) cps[n++] = utf8_next(&p);
++
++    int maxw = w - 64 * scale;
++    if (maxw < 120 * scale) maxw = w - 16 * scale;
++    if (maxw < FONT_ADV * scale) maxw = FONT_ADV * scale;
++    int totalw = 0;
++    for (int k = 0; k < n; k++) totalw += glyph_adv_px(cps[k], scale);
++
++    int start[4], len[4], nlines = 0, i = 0;
++    if (totalw <= maxw) {
++        start[0] = 0; len[0] = n; nlines = 1;
++    } else if (totalw <= maxw * 2) {
++        /* Balanced two-line wrap: prefer punctuation near the midpoint. */
++        int target = totalw / 2, sum = 0, best_p = -1, best_pd = 0x7fffffff, mid_i = 1;
++        for (int k = 0; k < n; k++) {
++            int adv = glyph_adv_px(cps[k], scale);
++            if (sum + adv <= maxw) mid_i = k + 1;
++            sum += adv;
++            if (k + 1 < n && is_break_cp(cps[k]) && sum <= maxw && totalw - sum <= maxw) {
++                int d = sum > target ? sum - target : target - sum;
++                if (d < best_pd) { best_pd = d; best_p = k + 1; }
++            }
++        }
++        int cut = best_p > 0 ? best_p : mid_i;
++        if (cut <= 0) cut = 1;
++        if (cut >= n) cut = n - 1;
++        start[0] = 0; len[0] = cut;
++        start[1] = cut; len[1] = n - cut;
++        nlines = 2;
++    } else {
++        while (i < n && nlines < 4) {
++            int st = i, sum = 0, brk = -1;
++            while (i < n) {
++                int adv = glyph_adv_px(cps[i], scale);
++                if (sum + adv > maxw && i > st) break;
++                sum += adv;
++                if (is_break_cp(cps[i]) && sum >= maxw / 3) brk = i + 1;
++                i++;
++            }
++            if (brk > st && i < n) i = brk;
++            start[nlines] = st; len[nlines] = i - st; nlines++;
++        }
++    }
++
++    static TxtVert verts[6 * 4096];
++    int vc = 0;
++    int lh = (FONT_CELL + 2) * scale;
++    uint32_t bg_col = ui_rgba(0, 0, 0, 120);
++    uint32_t fg_col = ui_rgba(255, 255, 255, 255);
++    uint32_t out_col = ui_rgba(0, 0, 0, 255);
++    for (int li = 0; li < nlines; li++) {
++        int lw = 0;
++        for (int k = 0; k < len[li]; k++) lw += glyph_adv_px(cps[start[li] + k], scale);
++        float x = (float)((w - lw) / 2);
++        float y = (float)(h - (nlines - li) * lh - 10 * scale);
++        if (vc + 6 <= 6 * 4096) {
++            float u0 = (float)FONT_SOLID_X / FONT_ATLAS_W, v0 = (float)FONT_SOLID_Y / FONT_ATLAS_H;
++            float u1 = (float)(FONT_SOLID_X + FONT_SOLID_W) / FONT_ATLAS_W;
++            float v1 = (float)(FONT_SOLID_Y + FONT_SOLID_H) / FONT_ATLAS_H;
++            float bx = x - 4 * scale, by = y - 1 * scale;
++            float bw = (float)lw + 8 * scale, bh = (float)FONT_CELL * scale + 2 * scale;
++            TxtVert q[6] = {
++                {bx, by, u0, v0, bg_col, 0}, {bx + bw, by, u1, v0, bg_col, 0}, {bx, by + bh, u0, v1, bg_col, 0},
++                {bx + bw, by, u1, v0, bg_col, 0}, {bx + bw, by + bh, u1, v1, bg_col, 0}, {bx, by + bh, u0, v1, bg_col, 0},
++            };
++            for (int qq = 0; qq < 6; qq++) verts[vc++] = q[qq];
++        }
++        for (int k = 0; k < len[li]; k++) {
++            if (vc + 6 > 6 * 4096) break;
++            const FontGlyph *g = find_glyph(cps[start[li] + k]);
++            if (!g) { x += FONT_ADV * scale; continue; }
++            float u0 = (float)g->x / FONT_ATLAS_W, v0 = (float)g->y / FONT_ATLAS_H;
++            float u1 = (float)(g->x + g->w) / FONT_ATLAS_W, v1 = (float)(g->y + g->h) / FONT_ATLAS_H;
++            float gw = (float)g->w * scale, gh = (float)g->h * scale;
++            TxtVert q[6] = {
++                {x, y, u0, v0, fg_col, out_col}, {x + gw, y, u1, v0, fg_col, out_col}, {x, y + gh, u0, v1, fg_col, out_col},
++                {x + gw, y, u1, v0, fg_col, out_col}, {x + gw, y + gh, u1, v1, fg_col, out_col}, {x, y + gh, u0, v1, fg_col, out_col},
++            };
++            for (int qq = 0; qq < 6; qq++) verts[vc++] = q[qq];
++            x += g->adv * scale;
++        }
++    }
++    if (!vc) return;
++
++    float scr[4] = {(float)w, (float)h, 0, 0};
++    ID3D11DeviceContext_UpdateSubresource(ctx, (ID3D11Resource *)txt_cb, 0, NULL, scr, 0, 0);
++    D3D11_MAPPED_SUBRESOURCE ms;
++    if (FAILED(ID3D11DeviceContext_Map(ctx, (ID3D11Resource *)txt_vb, 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
++    memcpy(ms.pData, verts, (size_t)vc * sizeof(TxtVert));
++    ID3D11DeviceContext_Unmap(ctx, (ID3D11Resource *)txt_vb, 0);
++
++    UINT stride = sizeof(TxtVert), off = 0;
++    ID3D11DeviceContext_IASetInputLayout(ctx, txt_il);
++    ID3D11DeviceContext_IASetVertexBuffers(ctx, 0, 1, &txt_vb, &stride, &off);
++    ID3D11DeviceContext_IASetPrimitiveTopology(ctx, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
++    ID3D11DeviceContext_VSSetShader(ctx, txt_vs, NULL, 0);
++    ID3D11DeviceContext_PSSetShader(ctx, txt_ps, NULL, 0);
++    ID3D11DeviceContext_VSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetShaderResources(ctx, 0, 1, &txt_srv);
++    ID3D11DeviceContext_PSSetSamplers(ctx, 0, 1, &samp_point);
++    ID3D11DeviceContext_OMSetBlendState(ctx, txt_blend, NULL, 0xFFFFFFFF);
++    ID3D11DeviceContext_Draw(ctx, vc, 0);
++    ID3D11DeviceContext_OMSetBlendState(ctx, NULL, NULL, 0xFFFFFFFF);
++}
++
++static TxtVert ui_verts[6 * 4096];
++static int ui_vc;
++
++static void ui_emit_rect(float x, float y, float rw, float rh, uint32_t rgba) {
++    if (ui_vc + 6 > 6 * 4096) return;
++    float u0 = (float)FONT_SOLID_X / FONT_ATLAS_W, v0 = (float)FONT_SOLID_Y / FONT_ATLAS_H;
++    float u1 = (float)(FONT_SOLID_X + FONT_SOLID_W) / FONT_ATLAS_W;
++    float v1 = (float)(FONT_SOLID_Y + FONT_SOLID_H) / FONT_ATLAS_H;
++    TxtVert q[6] = {
++        {x, y, u0, v0, rgba, 0}, {x + rw, y, u1, v0, rgba, 0}, {x, y + rh, u0, v1, rgba, 0},
++        {x + rw, y, u1, v0, rgba, 0}, {x + rw, y + rh, u1, v1, rgba, 0}, {x, y + rh, u0, v1, rgba, 0},
++    };
++    for (int i = 0; i < 6; i++) ui_verts[ui_vc++] = q[i];
++}
++
++static void ui_emit_text(float x, float y, float scale, uint32_t fg, uint32_t outc,
++                         const char *s, int align, float box_w) {
++    if (!s || !*s) return;
++    unsigned cps[160];
++    int n = 0;
++    for (const char *p = s; *p && n < 160; ) cps[n++] = utf8_next(&p);
++    float total = 0;
++    for (int k = 0; k < n; k++) {
++        const FontGlyph *g = find_glyph(cps[k]);
++        total += (g ? g->adv : FONT_ADV) * scale;
++    }
++    float cx = x;
++    if (align == 1 && box_w > 0) cx = x + (box_w - total) * 0.5f;
++    for (int k = 0; k < n; k++) {
++        if (ui_vc + 6 > 6 * 4096) break;
++        const FontGlyph *g = find_glyph(cps[k]);
++        if (!g) { cx += FONT_ADV * scale; continue; }
++        float u0 = (float)g->x / FONT_ATLAS_W, v0 = (float)g->y / FONT_ATLAS_H;
++        float u1 = (float)(g->x + g->w) / FONT_ATLAS_W, v1 = (float)(g->y + g->h) / FONT_ATLAS_H;
++        float gw = (float)g->w * scale, gh = (float)g->h * scale;
++        TxtVert q[6] = {
++            {cx, y, u0, v0, fg, outc}, {cx + gw, y, u1, v0, fg, outc}, {cx, y + gh, u0, v1, fg, outc},
++            {cx + gw, y, u1, v0, fg, outc}, {cx + gw, y + gh, u1, v1, fg, outc}, {cx, y + gh, u0, v1, fg, outc},
++        };
++        for (int i = 0; i < 6; i++) ui_verts[ui_vc++] = q[i];
++        cx += g->adv * scale;
++    }
++}
++
++static void ui_overlay_draw(float l, float t, float r, float b, int cw, int ch, const uint32_t *fb, int fw, int fh) {
++    if (!txt_srv) return;
++    float dx = (l + 1.0f) * 0.5f * cw;
++    float dy = (1.0f - t) * 0.5f * ch;
++    float dw = (r - l) * 0.5f * cw;
++    float dh = (t - b) * 0.5f * ch;
++    ui_vc = 0;
++    ui_zh_draw(dx, dy, dw, dh, cw, ch, fb, fw, fh, ui_emit_rect, ui_emit_text);
++    if (!ui_vc) return;
++    float scr[4] = {(float)cw, (float)ch, 0, 0};
++    ID3D11DeviceContext_UpdateSubresource(ctx, (ID3D11Resource *)txt_cb, 0, NULL, scr, 0, 0);
++    D3D11_MAPPED_SUBRESOURCE ms;
++    if (FAILED(ID3D11DeviceContext_Map(ctx, (ID3D11Resource *)txt_vb, 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
++    memcpy(ms.pData, ui_verts, (size_t)ui_vc * sizeof(TxtVert));
++    ID3D11DeviceContext_Unmap(ctx, (ID3D11Resource *)txt_vb, 0);
++    UINT stride = sizeof(TxtVert), off = 0;
++    ID3D11DeviceContext_IASetInputLayout(ctx, txt_il);
++    ID3D11DeviceContext_IASetVertexBuffers(ctx, 0, 1, &txt_vb, &stride, &off);
++    ID3D11DeviceContext_IASetPrimitiveTopology(ctx, D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
++    ID3D11DeviceContext_VSSetShader(ctx, txt_vs, NULL, 0);
++    ID3D11DeviceContext_PSSetShader(ctx, txt_ps, NULL, 0);
++    ID3D11DeviceContext_VSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetConstantBuffers(ctx, 0, 1, &txt_cb);
++    ID3D11DeviceContext_PSSetShaderResources(ctx, 0, 1, &txt_srv);
++    ID3D11DeviceContext_PSSetSamplers(ctx, 0, 1, &samp_point);
++    ID3D11DeviceContext_OMSetBlendState(ctx, txt_blend, NULL, 0xFFFFFFFF);
++    ID3D11DeviceContext_Draw(ctx, ui_vc, 0);
++    ID3D11DeviceContext_OMSetBlendState(ctx, NULL, NULL, 0xFFFFFFFF);
++}
++
+ int render_present(const uint32_t *fb, int w, int h) {
+     if (!dev) return -1;
+     RECT cr;
+@@ -479,6 +837,16 @@ int render_present(const uint32_t *fb, int w, int h) {
+         ID3D11ShaderResourceView *none[2] = {NULL, NULL};
+         ID3D11DeviceContext_PSSetShaderResources(ctx, 0, 2, none);
+     }
++    if (za_menu_srv && ps_rgba && !getenv("CDI_NO_UI_ZH") && ui_zh_is_za_menu(fb, w, h)) {
++        ID3D11ShaderResourceView *msrv[2] = {za_menu_srv, NULL};
++        ID3D11DeviceContext_PSSetShader(ctx, ps_rgba, NULL, 0);
++        ID3D11DeviceContext_PSSetShaderResources(ctx, 0, 2, msrv);
++        ID3D11DeviceContext_OMSetBlendState(ctx, txt_blend, NULL, 0xFFFFFFFF);
++        draw(l, t, r, b, 0, 0, 1, 1, 0, 0, 1, (float)pw, (float)ph);
++        ID3D11DeviceContext_OMSetBlendState(ctx, NULL, NULL, 0xFFFFFFFF);
++    }
++    ui_overlay_draw(l, t, r, b, (int)cw, (int)ch, fb, w, h);
++    text_draw(txt_current, (int)cw, (int)ch);
+     IDXGISwapChain_Present(swap, 0, 0);
+     return 0;
+ }
+diff --git a/runtime/runtime.h b/runtime/runtime.h
+index 0a4460e..de67c32 100644
+--- a/runtime/runtime.h
++++ b/runtime/runtime.h
+@@ -19,13 +19,11 @@ void cpu_run_until(volatile int *flag);
+ /* ---- timing / scheduler */
+ #define CPU_IPS        4000000      /* emulated instructions per second */
+ #include "game_config.h"            /* GAME_PAL (game.json "tv") */
+-#if GAME_PAL
+-#define FIELD_RATE     50           /* PAL: 625 lines, 50 fields per second */
+-#define SCREEN_LINES   280          /* visible lines per field (normal resolution) */
+-#else
+-#define FIELD_RATE     60           /* NTSC: 525 lines, 60 fields per second */
+-#define SCREEN_LINES   240
+-#endif
++extern int g_pal;                   /* 1 = PAL (625 lines, 50 Hz); default from GAME_PAL, --tv overrides */
++extern int screen_lines;            /* visible lines per field: 240 NTSC / 280 PAL */
++#define FIELD_RATE     (g_pal ? 50 : 60)
++#define SCREEN_LINES_MAX 280
++#define SCREEN_LINES   screen_lines
+ #define SECTOR_RATE    75           /* 1x CD */
+ void sched_init(void);
+ void sched_service(void);           /* called when m68k.cyc >= cyc_limit */
+@@ -104,6 +102,12 @@ void video_init(void);
+ int  ucm_setstat(uint32_t code);
+ int  ucm_getstat(uint32_t code);
+ void video_field(void);             /* run display program for one field, render */
++unsigned video_field_count(void);
++
++/* ---- subtitles (subtitle.c) */
++FILE *asset_open(const char *name);   /* exe dir first, then the data dir */
++void subtitle_load(const char *path);
++const char *subtitle_at(unsigned long long field);
+ extern uint32_t *video_fb;          /* 32bpp host framebuffer */
+ extern int video_w, video_h;
+ 
+diff --git a/runtime/sprites.c b/runtime/sprites.c
+index f690c6b..d434aa7 100644
+--- a/runtime/sprites.c
++++ b/runtime/sprites.c
+@@ -59,8 +59,8 @@ void sprites_field(void) {
+ #if GAME_HAS_SPRITES
+     /* each plane's picture buffer: the longest run of display lines fetched
+        from consecutive 384-byte lines */
+-    extern uint32_t plane_line[2][SCREEN_LINES];
+-    extern int plane_mode[2][SCREEN_LINES];
++    extern uint32_t plane_line[2][SCREEN_LINES_MAX];
++    extern int plane_mode[2][SCREEN_LINES_MAX];
+     uint32_t rlo[2] = {0, 0}, rhi[2] = {0, 0};
+     for (int p = 0; p < 2; p++) {
+         int best = 0, run = 0;
+diff --git a/runtime/state.c b/runtime/state.c
+index 88b2b2e..f92b95d 100644
+--- a/runtime/state.c
++++ b/runtime/state.c
+@@ -12,7 +12,7 @@
+ #include <string.h>
+ 
+ #define STATE_MAGIC   0x5A534E50u   /* "ZSNP" */
+-#define STATE_VERSION 4
++#define STATE_VERSION 5
+ 
+ void st_begin(StateBuf *s, int loading) {
+     s->loading = loading;
+diff --git a/runtime/video.c b/runtime/video.c
+index f2dca8c..349a030 100644
+--- a/runtime/video.c
++++ b/runtime/video.c
+@@ -12,7 +12,9 @@
+    CLUT4/RL3 double-resolution planes fit; normal resolution pixels are
+    written twice. */
+ #define SCREEN_W     768                /* SCREEN_LINES (240 NTSC / 280 PAL) is in runtime.h */
+-int video_w = SCREEN_W, video_h = SCREEN_LINES;
++int g_pal = GAME_PAL;                      /* --tv pal|ntsc overrides the default */
++int screen_lines = GAME_PAL ? 280 : 240;
++int video_w = SCREEN_W, video_h = 280;     /* video_h is set to screen_lines in video_init() */
+ uint32_t *video_fb;
+ 
+ /* ---------------------------------------------------------------- tables */
+@@ -254,7 +256,7 @@ int ucm_getstat(uint32_t code) {
+ 
+ /* ---------------------------------------------------------------- pointer */
+ InputState input;
+-static int ptr_x = 384, ptr_y = SCREEN_LINES;
++static int ptr_x = 384, ptr_y = 280;   /* reset to screen_lines in video_init() */
+ static int ptr_sig, ptr_sig_pid = 1;
+ 
+ int ptr_getstat(uint32_t code) {
+@@ -372,8 +374,8 @@ static uint32_t yuv_to_rgb(int y, int u, int v) {
+    [ov_lo, ov_hi) read a host buffer instead of the emulated RAM. */
+ static uint32_t *render_dst;
+ static int cur_y, recording = 1;
+-uint32_t plane_line[2][SCREEN_LINES];
+-int plane_mode[2][SCREEN_LINES];
++uint32_t plane_line[2][SCREEN_LINES_MAX];
++int plane_mode[2][SCREEN_LINES_MAX];
+ static const uint8_t *ov_buf;
+ static int ov_plane = -1;
+ static uint32_t ov_lo, ov_hi;
+@@ -620,6 +622,8 @@ static void draw_cursor_on(uint32_t *fb) {
+ }
+ 
+ void video_init(void) {
++    video_h = screen_lines;
++    ptr_y = screen_lines;
+     video_fb = (uint32_t *)calloc(SCREEN_W * SCREEN_LINES, 4);
+     memset(&vs, 0, sizeof vs);
+     vs.p[0].icf = vs.p[1].icf = 63;
+@@ -679,6 +683,8 @@ void sprites_field(void);
+ 
+ static uint8_t vs_field_start[sizeof vs];   /* display registers when the field began */
+ 
++unsigned video_field_count(void) { return field_count; }
++
+ void video_field(void) {
+     pointer_field();
+     memcpy(vs_field_start, &vs, sizeof vs);

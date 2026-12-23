@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>详细攻略：Zelda's Adventure（塞尔达的冒险）— CD-i</title>
+<style>
+:root{--nav-w:300px;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;color:#222;background:#fff;line-height:1.75;}
+#nav{position:fixed;top:0;left:0;width:var(--nav-w);height:100vh;overflow-y:auto;background:#1f2933;color:#cbd5e1;padding:18px 12px;border-right:1px solid #0b0f14;}
+#nav h2{font-size:14px;color:#fff;margin:0 0 12px;font-weight:700;letter-spacing:2px;border-bottom:1px solid #334155;padding-bottom:8px;}
+#nav ul{list-style:none;margin:0;padding:0;}
+#nav li{margin:1px 0;}
+#nav a{display:block;color:#cbd5e1;text-decoration:none;font-size:13px;padding:5px 8px;border-radius:4px;line-height:1.4;}
+#nav a:hover{background:#334155;color:#fff;}
+#nav a.active{background:#2563eb;color:#fff;}
+#nav ul ul a{font-size:12px;padding-left:22px;color:#94a3b8;}
+#nav ul ul ul a{padding-left:40px;color:#64748b;}
+#content{margin-left:var(--nav-w);padding:36px 52px 90px;max-width:1000px;}
+h1{font-size:27px;border-bottom:3px solid #2563eb;padding-bottom:12px;color:#1e3a8a;margin-top:0;}
+h2{font-size:22px;margin-top:42px;border-left:6px solid #2563eb;padding-left:14px;color:#1e40af;}
+h3{font-size:18px;margin-top:28px;color:#1d4ed8;}
+h4{font-size:15px;color:#3730a3;}
+p{margin:11px 0;}
+table.guide{border-collapse:collapse;margin:16px 0;width:100%;font-size:13.5px;}
+table.guide th,table.guide td{border:1px solid #cbd5e1;padding:7px 11px;text-align:left;vertical-align:top;}
+table.guide th{background:#e0e7ff;color:#1e3a8a;font-weight:700;}
+table.guide tr:nth-child(even) td{background:#f8fafc;}
+pre.code{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.55;white-space:pre;}
+code{background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:4px;font-family:"Consolas","Courier New",monospace;font-size:12.5px;}
+pre.code code{background:none;color:inherit;padding:0;}
+blockquote{border-left:4px solid #f59e0b;background:#fffbeb;margin:14px 0;padding:10px 18px;color:#78350f;border-radius:0 6px 6px 0;}
+ul{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+hr{border:none;border-top:1px solid #e5e7eb;margin:30px 0;}
+.totop{position:fixed;right:24px;bottom:24px;background:#2563eb;color:#fff;padding:10px 16px;border-radius:24px;text-decoration:none;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+</style>
+</head>
+<body>
+<nav id="nav">
+<h2>目录导航</h2>
+<ul><li><a href="#sec1">Zelda's Adventure（塞尔达的冒险）— CD-i 详细攻略</a><ul><li><a href="#sec2">第 1 章 基本操作</a><ul><li><a href="#sec3">1.1 石板主菜单与子菜单（ZAR v0.1.4 实机与源码双核对）</a></li><li><a href="#sec4">1.2 默认键位（ZAR <code>KeyBindings.json</code>）</a></li><li><a href="#sec5">1.3 大地图机制（源码实锤解答！）</a></li></ul></li><li><a href="#sec6">第 2 章 流程概述</a></li><li><a href="#sec7">第 3 章 关卡与关键支线触发详解</a><ul><li><a href="#sec8">3.1 开局：Vision Henge → Forest of Ogbam → Shrine of Earth（大地神殿）</a></li><li><a href="#sec9">3.2 常用大地图关键物品交换链（切勿省略触发步骤！）</a></li><li><a href="#sec10">3.3 其余神庙重点触发</a></li></ul></li><li><a href="#sec11">第 4 章 数据整理</a><ul><li><a href="#sec12">4.1 主要道具（据 ZeldaWiki，节选核心）</a></li></ul></li><li><a href="#sec13">第 5 章 秘籍技巧</a><ul><li><a href="#sec14">5.1 ZAR v0.1.4 内置开发者调试模式（源码实锤！）</a></li><li><a href="#sec15">5.2 上游经典模式崩溃修复说明</a></li></ul></li></ul></li></ul>
+</nav>
+<main id="content">
+<h1 id="sec1" class="h1">Zelda's Adventure（塞尔达的冒险）— CD-i 详细攻略</h1>
+<blockquote>机种：Philips CD-i（兼容 PC 静态重编译版 <code>zelda.exe</code> 与玩家自制重制版 <code>ZAR v0.1.4 (zh-CN)</code>）
+原文名：<code>Zelda's Adventure</code> | 发售年：1994（部分地区 1995） | 开发：Viridis Corporation | 发行：Philips Interactive Media
+玩法类型：俯视角探索动作冒险 | 译名标准：以同级《名词对照.txt》为准
+资料来源：ZeldaWiki、ZeldaFandom、StrategyWiki、本地 <code>ZAR v0.1.4 (zh-CN)</code> 双语字符串与 MCP 反编译源码核对（共 4 组）</blockquote>
+<hr>
+<h2 id="sec2" class="h2">第 1 章 基本操作</h2>
+<h3 id="sec3" class="h3">1.1 石板主菜单与子菜单（ZAR v0.1.4 实机与源码双核对）</h3>
+<table class="guide"><thead><tr><th>原文</th><th>中文</th><th>说明</th></tr></thead><tbody><tr><td><code>PLAY</code></td><td>开始游戏</td><td>进入选中的存档（离散索引 3）</td></tr><tr><td><code>DELETE</code></td><td>删除</td><td>删除存档（二次确认：<code>确定吗？</code>）</td></tr><tr><td><code>SETTINGS</code></td><td>设置</td><td>进入 <code>游戏 / 音量 / 控制 / 重置设置 / 保存设置 / 返回</code></td></tr><tr><td><code>TUTORIAL</code></td><td>教程</td><td>播放教程动画（带中文字幕）</td></tr><tr><td><code>Exit</code></td><td>退出</td><td>退出游戏（离散索引 7）</td></tr><tr><td><code>Save &amp; Quit</code> / <code>Quit Without Save</code> / <code>Return To Game</code></td><td>保存并退出 / 不保存并退出 / 返回游戏</td><td>游戏中按 <code>ESC</code> 呼出退出菜单</td></tr></tbody></table>
+<h3 id="sec4" class="h3">1.2 默认键位（ZAR <code>KeyBindings.json</code>）</h3>
+<ul><li>方向键移动（主菜单为严格离散移动 <code>0..7</code>，需逐次点击 <code>DOWN/UP/LEFT/RIGHT</code>，不可鼠标直点）</li><li><code>Z</code>（action1）/ <code>ENTER</code>（accept）：使用法杖/确认</li><li><code>X</code>（action2）：重制模式下单独使用宝物（经典模式为单物品槽）</li><li><code>C</code>：打开背包（<code>宝物</code> / <code>武器</code> / <code>地图</code> / <code>退出</code>）</li><li><code>V</code>：打开大地图（<code>托莱马克</code> / 神庙地图）</li><li><code>ESC</code>：跳过开场动画 / 游戏中呼出退出菜单</li></ul>
+<h3 id="sec5" class="h3">1.3 大地图机制（源码实锤解答！）</h3>
+<ul><li><strong>大地图初期几乎全空是正常的“探索迷雾”机制，绝非汉化 Bug！</strong></li><li>经 <code>UndertaleModMcp</code> 反编译 <code>Obj_WorldMapManager_Draw_64</code> 验证：<li>大地图（<code>TitleIndex = 0</code>，<code>托莱马克</code>）逐格检查 <code>WorldMap_HasVisitedTile(tile_id) == true</code> 才会绘制红色地图格；新开存档只站在出生格，因此只能看到 <strong>1 个小方块</strong>。</li><li>神庙地图（<code>TitleIndex = 1..7</code>，如 <code>大地神殿</code>）同样只有走过的格子或持有对应<strong>地下地图（UnderworldMapItem）</strong>时才会显现；持有<strong>罗盘（Compass）</strong>后还会标出关键宝物房。</li></li><li><strong>卢比即魔力</strong>：托莱马克只有蓝卢比（5）与黄卢比（10），法术消耗卢比施放；在商店买东西前需先在背包中选中卢比。</li></ul>
+<hr>
+<h2 id="sec6" class="h2">第 2 章 流程概述</h2>
+<p>加农窃取七枚星座印记（Celestial Signs）并囚禁林克，塞尔达在沙玛克与加斯普拉指引下探索七座地下神庙，最后在 <strong>Vision Henge（幻视石阵）</strong> 展开连战并击败加农：</p>
+<table class="guide"><thead><tr><th>序号</th><th>神庙（原文 / 中文）</th><th>小 Boss</th><th>Boss</th><th>核心前置道具 / 特点</th></tr></thead><tbody><tr><td>1</td><td><code>Shrine of Earth</code>（大地神殿）</td><td>Sardaks</td><td>Llort</td><td><code>Ladder</code>（梯子）过裂谷、<code>Candle</code> 照明；产 <code>Jade Ring</code> 与 <code>Red Boots</code></td></tr><tr><td>2</td><td><code>Shrine of Illusion</code>（幻象神殿）</td><td>Pols Voice</td><td>Pasquinade</td><td><code>Knife</code> 割开画布墙、<code>Black Orb</code> 开门机关</td></tr><tr><td>3</td><td><code>Shrine of Air</code>（空气神殿）</td><td>Vapora</td><td>Aviana</td><td><code>Rug</code>（地毯）防滑</td></tr><tr><td>4</td><td><code>Shrine of Water</code>（水之神殿）</td><td>Kelpi</td><td>Malmord</td><td><code>Empty Bottle</code> → <code>Water Bottle</code> → <code>Vial of Winds</code> + <code>Raft</code> + <code>Plank</code></td></tr><tr><td>5</td><td><code>Shrine of Strength</code>（力量神殿）</td><td>Knights</td><td>Agwanda</td><td><code>Ticket</code>（20 卢比×2）入场券 + <code>Red Bow</code>（50 卢比）引出红骑士</td></tr><tr><td>6</td><td><code>Shrine of Fire</code>（火焰神殿）</td><td>Maxus</td><td>Ursore / Warbane</td><td>取得最后印记时触发幻视石阵决战</td></tr><tr><td>7</td><td><code>Shrine of Destiny</code> / <code>Vision Henge</code>（命运神殿/幻视石阵）</td><td>—</td><td>Shrine Keepers 连战 + Ganon</td><td><code>Map</code> 由文多斯沼泽的林克向导给予；终战击败 Ganon</td></tr></tbody></table>
+<hr>
+<h2 id="sec7" class="h2">第 3 章 关卡与关键支线触发详解</h2>
+<h3 id="sec8" class="h3">3.1 开局：Vision Henge → Forest of Ogbam → Shrine of Earth（大地神殿）</h3>
+<p>1. 从起点 <strong>Vision Henge（幻视石阵）</strong> <strong>向东走</strong>拿到主武器 <strong><code>Wand</code>（法杖）</strong>。 2. 前往 <strong>Forest of Ogbam（奥格巴姆森林）</strong>：</p>
+<ul><li>在树旁拾取 <strong><code>Ladder</code>（梯子）</strong>；</li><li>可在森林商人处花 500 卢比购买 <strong><code>Magic Shield</code>（魔法盾）</strong>（站立面向攻击可挡绝大多数投射物）。</li></ul>
+<p>3. 进入森林南部红柳树旁的洞窟 → <strong><code>Shrine of Earth</code>（大地神殿）</strong>：</p>
+<ul><li>在第一大厅用 <strong><code>Ladder</code>（梯子）</strong> 跨过深渊裂谷；</li><li>岔路击败 Tektites 得 <strong>地图</strong>，向南击败 Keese 得 <strong>罗盘</strong>；</li><li>北厅黑暗洞窟使用 <strong><code>Candle</code>（蜡烛）</strong> 照明；</li><li>击败三只 <code>Sardaks</code>（建议使用 3 卢比/次的 Jade Ring）与 Boss <code>Llort</code> → 取得 <strong>Red Boots（红靴，可自动踏过河流浅滩）</strong> 与星座印记。</li></ul>
+<h3 id="sec9" class="h3">3.2 常用大地图关键物品交换链（切勿省略触发步骤！）</h3>
+<ul><li><strong>大温比奇镇（Great Wimbich）铁匠线</strong>：拿到 <strong><code>Coal</code>（煤炭）</strong> → 交给铁匠 → 换取 <strong><code>Diamond</code>（钻石）</strong> 并<strong>自动获得 999 卢比</strong>。</li><li><strong>伊冯娜（Yvonne）长笛线</strong>：从 Yvonne 获得 <strong><code>Flute</code>（长笛）</strong> → 对镇外蛇使用 → 掉落 Pyros 法术。</li><li><strong>口渴女子格莱布（Glebb）航海线</strong>：从西南部 Glebb 处拿 <strong><code>Empty Bottle</code>（空瓶）</strong> → 去河源池装水变为 <strong><code>Water Bottle</code>（水瓶）</strong> → 交还 Glebb → 获 <strong><code>Vial of Winds</code>（风之瓶）</strong> → 在 <code>Meadow of Skotness</code> 池边拿 <strong><code>Raft</code>（木筏）</strong> → 到海岸平原港口付 2 卢比配合风之瓶出海。</li><li><strong>文多斯沼泽（Vendoss Swamp）</strong>：拾取 <strong><code>Golden Boots</code>（金靴，自动生效）</strong> 才能进入 Sirram Bew 的圆顶屋；向沼泽商人买 <strong><code>Repellent</code>（驱虫剂，100 卢比）</strong> 驱赶 Swamp Zola。</li></ul>
+<h3 id="sec10" class="h3">3.3 其余神庙重点触发</h3>
+<ul><li><strong><code>Shrine of Illusion</code>（幻象神殿）</strong>：取得 <strong><code>Knife</code>（小刀）</strong> 割开墙壁画布；取得 <strong><code>Black Orb</code>（黑球）</strong> 放入凹槽解除通道封锁。</li><li><strong><code>Shrine of Water</code>（水之神殿）</strong>：乘 <strong><code>Raft</code>（木筏）</strong> 渡水；在神庙内找到 <strong><code>Plank</code>（木板）</strong> 修补断桥。</li><li><strong><code>Shrine of Strength</code>（力量神殿）</strong>：花 20 卢比×2 买 <strong><code>Ticket</code>（入场券，共两张）</strong> 通行；在神庙商人处花 50 卢比买回被盗的 <strong><code>Red Bow</code>（红弓）</strong> 方可引出红骑士。</li><li><strong><code>Shrine of Air</code>（空气神殿）</strong>：击败 Vapora 取得 <strong><code>Rug</code>（地毯）</strong> 减少冰面打滑。</li></ul>
+<hr>
+<h2 id="sec11" class="h2">第 4 章 数据整理</h2>
+<h3 id="sec12" class="h3">4.1 主要道具（据 ZeldaWiki，节选核心）</h3>
+<table class="guide"><thead><tr><th>原文</th><th>中文名</th><th>效果 / 获取</th></tr></thead><tbody><tr><td>Wand</td><td>法杖</td><td>起点东侧获取，配合法术使用</td></tr><tr><td>Ladder</td><td>梯子</td><td>奥格巴姆森林树旁，跨越大厅裂谷</td></tr><tr><td>Red Boots / Golden Boots</td><td>红靴 / 金靴</td><td>自动生效；红靴过河，金靴进圆顶屋</td></tr><tr><td>Magic Shield</td><td>魔法盾</td><td>500 卢比购买，站立面向可格挡投射物</td></tr><tr><td>Candle</td><td>蜡烛</td><td>消耗品，照亮黑暗房间</td></tr><tr><td>Harp</td><td>竖琴</td><td>旅店北侧洞穴，吹奏传回神庙入口</td></tr><tr><td>Compass / Map</td><td>罗盘 / 地图</td><td>标出当前位置与神庙房间（罗盘在神庙外用可传回对应神庙）</td></tr><tr><td>Life Potion</td><td>生命药水</td><td>200 卢比，同时只能带 1 瓶，全回血</td></tr><tr><td>Crystal Heart</td><td>水晶之心</td><td>全图共 4 枚，每枚增加 1 格生命上限</td></tr><tr><td>Coal → Diamond</td><td>煤炭 → 钻石</td><td>交大温比奇铁匠，获 999 卢比</td></tr><tr><td>Empty Bottle → Water Bottle → Vial of Winds</td><td>空瓶 → 水瓶 → 风之瓶</td><td>格莱布交换链，配合木筏航海</td></tr><tr><td>Knife / Plank / Black Orb / Rug / Ticket / Red Bow</td><td>小刀 / 木板 / 黑球 / 地毯 / 入场券 / 红弓</td><td>各神庙解谜与推进必需道具</td></tr></tbody></table>
+<hr>
+<h2 id="sec13" class="h2">第 5 章 秘籍技巧</h2>
+<h3 id="sec14" class="h3">5.1 ZAR v0.1.4 内置开发者调试模式（源码实锤！）</h3>
+<p>将存档栏位命名为 <strong><code>MVBARICKMAN</code></strong>（全大写）后进入游戏，即激活 <code>global.DebugMode = true</code>，可用以下小键盘快捷键加速测试：</p>
+<table class="guide"><thead><tr><th>小键盘按键</th><th>VK</th><th>功能（来自 <code>Obj_GameManager</code> / <code>Obj_WorldMapManager</code> 反编译代码）</th></tr></thead><tbody><tr><td><code>Numpad 0</code></td><td>96</td><td>补满生命（且 <code>DebugMode=true</code> 时免疫死亡）</td></tr><tr><td><code>Numpad 1 / 2</code></td><td>97 / 98</td><td>减少 / 增加当前生命</td></tr><tr><td><code>Numpad 3 / 4</code></td><td>99 / 100</td><td>减少 / 增加生命上限</td></tr><tr><td><code>Numpad 5</code></td><td>101</td><td>增加 250 卢比</td></tr><tr><td><code>Numpad 6</code></td><td>102</td><td>赋予特定道具（索引 38）</td></tr><tr><td><code>Numpad 7</code></td><td>103</td><td><strong>赋予全部宝物</strong></td></tr><tr><td><code>Numpad 8</code></td><td>104</td><td><strong>切换 2 倍移动速度</strong></td></tr><tr><td><code>Numpad 9</code></td><td>105</td><td>打开大地图时切换查看 <code>0..8</code> 号地图（大地图 + 7 神庙）</td></tr><tr><td><code>Numpad /</code></td><td>111</td><td><strong>一键点亮托莱马克全部 470 个地图探索格！</strong></td></tr></tbody></table>
+<h3 id="sec15" class="h3">5.2 上游经典模式崩溃修复说明</h3>
+<ul><li><code>ZeldasAdventure v0.1.4</code> 原版存在<strong>经典模式（<code>RemasteredMode=0</code>）固有 Bug</strong>：<code>Entity_Parent_NPC_Solid</code> 与 <code>Entity_TempObject_EarthBossDoor_North</code> 等对象漏设 <code>OriginX</code>/<code>OriginY</code>，进大地图必弹 <code>Code Error</code>。</li><li>本次 <code>ZeldasAdventure v0.1.4 (zh-CN)</code> 已通过 <code>UndertaleModMcp</code> 修复该 Bug（<code>IsPlayerOnSameTile_EnemyOrNPC</code> 兜底 + <code>Entity_Parent_NPC_Solid_Create_0</code> 初始化），经典模式与重制模式均已实测可正常进图游玩。</li></ul>
+</main>
+<a class="totop" href="#sec1">↑ 顶部</a>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('active');});
+        var a=map[e.target.id];
+        if(a)a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-8% 0px -82% 0px'});
+  document.querySelectorAll('h1[id],h2[id],h3[id],h4[id]').forEach(function(h){obs.observe(h);});
+})();
+</script>
+</body>
+</html>

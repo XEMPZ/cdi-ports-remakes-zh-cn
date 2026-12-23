@@ -1,0 +1,677 @@
+{
+  "target_version": "Zelda's Adventure Remastered v0.1.4",
+  "locale": "zh-CN",
+  "font": "Fusion Pixel 12px Proportional zh-Hans",
+  "source_terms": "GB Zelda's Adventure DX Chinese patch; CDI term cross-check",
+  "png_count": 14,
+  "assets": [
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfFindo/ForestOfFindo_02_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfFindo/ForestOfFindo_02_Below.png",
+      "psd": "ForestOfFindo_02.psd",
+      "text_layer_boxes": [
+        [
+          165,
+          37,
+          184,
+          46
+        ],
+        [
+          184,
+          42,
+          190,
+          49
+        ],
+        [
+          193,
+          39,
+          222,
+          53
+        ]
+      ],
+      "mask_pixels": 569,
+      "labels": [
+        {
+          "text": "芬多森林",
+          "box": [
+            160,
+            34,
+            227,
+            56
+          ],
+          "font_size": 12,
+          "render_size": [
+            48,
+            11
+          ],
+          "ink_rgba": [
+            163,
+            227,
+            164,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfOgham/ForestOfOgham_03_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfOgham/ForestOfOgham_03_Below.png",
+      "psd": "ForestOfOgham_03.psd",
+      "text_layer_boxes": [
+        [
+          181,
+          35,
+          264,
+          49
+        ]
+      ],
+      "mask_pixels": 831,
+      "labels": [
+        {
+          "text": "欧甘森林",
+          "box": [
+            171,
+            32,
+            273,
+            54
+          ],
+          "font_size": 12,
+          "render_size": [
+            48,
+            11
+          ],
+          "ink_rgba": [
+            160,
+            188,
+            133,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_10_Above.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_10_Above.png",
+      "psd": "ForestOfTorian_10.psd",
+      "text_layer_boxes": [
+        [
+          122,
+          87,
+          179,
+          111
+        ],
+        [
+          122,
+          87,
+          179,
+          111
+        ]
+      ],
+      "mask_pixels": 575,
+      "labels": [
+        {
+          "text": "乌巴托丘陵",
+          "box": [
+            117,
+            85,
+            184,
+            113
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            242,
+            131,
+            130,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_10_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_10_Below.png",
+      "psd": "ForestOfTorian_10.psd",
+      "text_layer_boxes": [
+        [
+          122,
+          87,
+          179,
+          111
+        ],
+        [
+          122,
+          87,
+          179,
+          111
+        ]
+      ],
+      "mask_pixels": 575,
+      "labels": [
+        {
+          "text": "乌巴托丘陵",
+          "box": [
+            117,
+            85,
+            184,
+            113
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            242,
+            131,
+            130,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_17_Above.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_17_Above.png",
+      "psd": "ForestOfTorian_17.psd",
+      "text_layer_boxes": [
+        [
+          213,
+          60,
+          233,
+          69
+        ],
+        [
+          234,
+          62,
+          242,
+          70
+        ],
+        [
+          244,
+          58,
+          279,
+          68
+        ]
+      ],
+      "mask_pixels": 582,
+      "labels": [
+        {
+          "text": "托里安森林",
+          "box": [
+            211,
+            54,
+            286,
+            73
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            186,
+            194,
+            144,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_17_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_17_Below.png",
+      "psd": "ForestOfTorian_17.psd",
+      "text_layer_boxes": [
+        [
+          213,
+          60,
+          233,
+          69
+        ],
+        [
+          234,
+          62,
+          242,
+          70
+        ],
+        [
+          244,
+          58,
+          279,
+          68
+        ]
+      ],
+      "mask_pixels": 582,
+      "labels": [
+        {
+          "text": "托里安森林",
+          "box": [
+            211,
+            54,
+            286,
+            73
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            186,
+            194,
+            144,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_18_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_18_Below.png",
+      "psd": "ForestOfTorian_18.psd",
+      "text_layer_boxes": [
+        [
+          308,
+          56,
+          338,
+          64
+        ],
+        [
+          304,
+          47,
+          339,
+          55
+        ],
+        [
+          75,
+          27,
+          111,
+          37
+        ],
+        [
+          64,
+          29,
+          72,
+          37
+        ],
+        [
+          46,
+          30,
+          63,
+          37
+        ]
+      ],
+      "mask_pixels": 1062,
+      "labels": [
+        {
+          "text": "坎瓦拉森林",
+          "box": [
+            43,
+            24,
+            115,
+            40
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            174,
+            182,
+            116,
+            232
+          ]
+        },
+        {
+          "text": "欢迎来到\n托里安",
+          "box": [
+            300,
+            45,
+            343,
+            66
+          ],
+          "font_size": 8,
+          "render_size": [
+            32.0,
+            17
+          ],
+          "ink_rgba": [
+            174,
+            182,
+            116,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_31_Above.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_31_Above.png",
+      "psd": "ForestOfTorian_31.psd",
+      "text_layer_boxes": [
+        [
+          147,
+          122,
+          187,
+          134
+        ],
+        [
+          131,
+          124,
+          140,
+          134
+        ],
+        [
+          120,
+          115,
+          145,
+          124
+        ],
+        [
+          146,
+          123,
+          186,
+          134
+        ],
+        [
+          130,
+          125,
+          140,
+          135
+        ],
+        [
+          119,
+          115,
+          144,
+          125
+        ]
+      ],
+      "mask_pixels": 811,
+      "labels": [
+        {
+          "text": "托里安森林",
+          "box": [
+            117,
+            112,
+            191,
+            139
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            164,
+            177,
+            120,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/ForestOfTorian/ForestOfTorian_31_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/ForestOfTorian/ForestOfTorian_31_Below.png",
+      "psd": "ForestOfTorian_31.psd",
+      "text_layer_boxes": [
+        [
+          147,
+          122,
+          187,
+          134
+        ],
+        [
+          131,
+          124,
+          140,
+          134
+        ],
+        [
+          120,
+          115,
+          145,
+          124
+        ],
+        [
+          146,
+          123,
+          186,
+          134
+        ],
+        [
+          130,
+          125,
+          140,
+          135
+        ],
+        [
+          119,
+          115,
+          144,
+          125
+        ]
+      ],
+      "mask_pixels": 811,
+      "labels": [
+        {
+          "text": "托里安森林",
+          "box": [
+            117,
+            112,
+            191,
+            139
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            164,
+            177,
+            120,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/MeadowOfSkotness/MeadowOfSkotness_10_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/MeadowOfSkotness/MeadowOfSkotness_10_Below.png",
+      "psd": "MeadowOfSkotness_10.psd",
+      "text_layer_boxes": [
+        [
+          27,
+          29,
+          76,
+          39
+        ],
+        [
+          21,
+          40,
+          35,
+          51
+        ],
+        [
+          35,
+          39,
+          90,
+          55
+        ]
+      ],
+      "mask_pixels": 1258,
+      "labels": [
+        {
+          "text": "斯科特尼斯\n草甸",
+          "box": [
+            17,
+            26,
+            97,
+            58
+          ],
+          "font_size": 12,
+          "render_size": [
+            60.0,
+            24
+          ],
+          "ink_rgba": [
+            163,
+            227,
+            164,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/PlainOfAndor/PlainOfAndor_15_Above.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/PlainOfAndor/PlainOfAndor_15_Above.png",
+      "psd": "PlainOfAndor_15.psd",
+      "text_layer_boxes": [
+        [
+          77,
+          82,
+          122,
+          108
+        ]
+      ],
+      "mask_pixels": 397,
+      "labels": [
+        {
+          "text": "莫布林客栈",
+          "box": [
+            68,
+            76,
+            134,
+            115
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            233,
+            221,
+            214,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/PlainOfAndor/PlainOfAndor_15_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/PlainOfAndor/PlainOfAndor_15_Below.png",
+      "psd": "PlainOfAndor_15.psd",
+      "text_layer_boxes": [
+        [
+          77,
+          82,
+          122,
+          108
+        ]
+      ],
+      "mask_pixels": 397,
+      "labels": [
+        {
+          "text": "莫布林客栈",
+          "box": [
+            68,
+            76,
+            134,
+            115
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            233,
+            221,
+            214,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/PlainOfDonora/PlainOfDonora_03_Above.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/PlainOfDonora/PlainOfDonora_03_Above.png",
+      "psd": "PlainOfDonora_03.psd",
+      "text_layer_boxes": [
+        [
+          205,
+          82,
+          297,
+          116
+        ]
+      ],
+      "mask_pixels": 1015,
+      "labels": [
+        {
+          "text": "阿尔邦森林",
+          "box": [
+            191,
+            76,
+            311,
+            121
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            110,
+            56,
+            18,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "path": "build/ZAR_CN/Localization/SpritesCN/Maps/PlainOfDonora/PlainOfDonora_03_Below.png",
+      "source": "build/ZAR_CN/Localization/SpritesEN/Maps/PlainOfDonora/PlainOfDonora_03_Below.png",
+      "psd": "PlainOfDonora_03.psd",
+      "text_layer_boxes": [
+        [
+          205,
+          82,
+          297,
+          116
+        ]
+      ],
+      "mask_pixels": 1015,
+      "labels": [
+        {
+          "text": "阿尔邦森林",
+          "box": [
+            191,
+            76,
+            311,
+            121
+          ],
+          "font_size": 12,
+          "render_size": [
+            60,
+            11
+          ],
+          "ink_rgba": [
+            110,
+            56,
+            18,
+            232
+          ]
+        }
+      ]
+    }
+  ]
+}

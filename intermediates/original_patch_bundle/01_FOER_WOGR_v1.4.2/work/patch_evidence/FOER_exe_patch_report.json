@@ -1,0 +1,2505 @@
+{
+  "game": "FOER",
+  "input": "/workspace/FOER_WOGR_CN/work/original_base/FOER/FOER.exe",
+  "output": "/workspace/FOER_WOGR_CN/work/final_modified_files/FOER/FOER.exe",
+  "input_bytes": 13470720,
+  "output_bytes": 13470720,
+  "pe_offset": 304,
+  "strings_selected": 276,
+  "occurrences_patched": 284,
+  "only_first_occurrence": false,
+  "operations": [
+    {
+      "source": "(звуки сгорающей плоти)",
+      "zh": "（烧焦的肉体声）",
+      "source_bytes": 42,
+      "translation_bytes": 24,
+      "offsets_written": [
+        10945464
+      ]
+    },
+    {
+      "source": "Нет! Ты не можешь убить меня!",
+      "zh": "不！你不能杀我！",
+      "source_bytes": 51,
+      "translation_bytes": 24,
+      "offsets_written": [
+        10945512
+      ]
+    },
+    {
+      "source": "Какой ужас!",
+      "zh": "我的天哪！",
+      "source_bytes": 20,
+      "translation_bytes": 15,
+      "offsets_written": [
+        10946008
+      ]
+    },
+    {
+      "source": "(взрывы и лязг металла)",
+      "zh": "（爆炸和金属碰撞声）",
+      "source_bytes": 41,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10946032
+      ]
+    },
+    {
+      "source": "Дайры так и лезли из кратера пока я не забаррикадировала вход!",
+      "zh": "那些戴拉从火山口一路冲来，直到我堵住了通风口。",
+      "source_bytes": 113,
+      "translation_bytes": 69,
+      "offsets_written": [
+        10947616
+      ]
+    },
+    {
+      "source": "Спрятала, значит, ключ в черепе, и ни одна Дайра не догадалась!",
+      "zh": "我用头骨敲了一下，没有一个戴拉看出来！",
+      "source_bytes": 112,
+      "translation_bytes": 57,
+      "offsets_written": [
+        10947792
+      ]
+    },
+    {
+      "source": "Что-то ищешь?",
+      "zh": "在找什么？",
+      "source_bytes": 23,
+      "translation_bytes": 15,
+      "offsets_written": [
+        10951080
+      ]
+    },
+    {
+      "source": "Керосин.",
+      "zh": "煤油。",
+      "source_bytes": 15,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10951104
+      ]
+    },
+    {
+      "source": "Все здесь, дружище,",
+      "zh": "都在这儿，朋友，",
+      "source_bytes": 34,
+      "translation_bytes": 24,
+      "offsets_written": [
+        10951120
+      ]
+    },
+    {
+      "source": "Керосин. Канаты. БОМБЫ?",
+      "zh": "煤油。绳子。炸弹？",
+      "source_bytes": 41,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10951160
+      ]
+    },
+    {
+      "source": "Керосин. Канаты.",
+      "zh": "煤油。绳子。",
+      "source_bytes": 29,
+      "translation_bytes": 18,
+      "offsets_written": [
+        10951216
+      ]
+    },
+    {
+      "source": "Пока у тебя есть рубины!",
+      "zh": "只要你有卢比！",
+      "source_bytes": 43,
+      "translation_bytes": 21,
+      "offsets_written": [
+        10951248
+      ]
+    },
+    {
+      "source": "Принеси мне кристалл из Серигона,",
+      "zh": "把萨拉贡的水晶带来，",
+      "source_bytes": 61,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10953296
+      ]
+    },
+    {
+      "source": "И я докажу тебе, что лед светит ярче огня...",
+      "zh": "我就证明冰之光比火更能穿透……",
+      "source_bytes": 76,
+      "translation_bytes": 45,
+      "offsets_written": [
+        10953360
+      ]
+    },
+    {
+      "source": "Все звезды - чистый лед, поэтому ночь так холодна!",
+      "zh": "星辰由冰铸成，所以夜晚才如此寒冷！",
+      "source_bytes": 89,
+      "translation_bytes": 51,
+      "offsets_written": [
+        10953440
+      ]
+    },
+    {
+      "source": "но черной магии боится.",
+      "zh": "但它害怕黑魔法。",
+      "source_bytes": 42,
+      "translation_bytes": 24,
+      "offsets_written": [
+        10956280
+      ]
+    },
+    {
+      "source": "Сей щит силен против меча,",
+      "zh": "这面盾能挡剑，",
+      "source_bytes": 47,
+      "translation_bytes": 21,
+      "offsets_written": [
+        10956328
+      ]
+    },
+    {
+      "source": "С этим кристаллом во врага,",
+      "zh": "有了这块水晶，对敌人，",
+      "source_bytes": 49,
+      "translation_bytes": 33,
+      "offsets_written": [
+        10956376
+      ]
+    },
+    {
+      "source": "Его проклятье отразится. (исчезает)",
+      "zh": "它的诅咒会反弹。（消失）",
+      "source_bytes": 64,
+      "translation_bytes": 36,
+      "offsets_written": [
+        10956432
+      ]
+    },
+    {
+      "source": "Это не конец! (вой)",
+      "zh": "这还没完！（嚎叫）",
+      "source_bytes": 32,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10957392
+      ]
+    },
+    {
+      "source": "Отчетливо видят волчьи очи того, кто с жизнью расстаться хочет! (грозный звук)",
+      "zh": "狼眼清楚地看见了想死的人！（威吓声）",
+      "source_bytes": 141,
+      "translation_bytes": 54,
+      "offsets_written": [
+        10958224
+      ]
+    },
+    {
+      "source": "Герой ты мой! (обильные поцелуи)",
+      "zh": "我的英雄！（热烈亲吻）",
+      "source_bytes": 57,
+      "translation_bytes": 33,
+      "offsets_written": [
+        10959744,
+        10992248
+      ]
+    },
+    {
+      "source": "Ух... Что, уже вставать?",
+      "zh": "呃……已经要起床了吗？",
+      "source_bytes": 40,
+      "translation_bytes": 33,
+      "offsets_written": [
+        10961448
+      ]
+    },
+    {
+      "source": "- Стоит поцелуя, правда? - Хм!",
+      "zh": "- 总该值一个吻吧？ - 哼！",
+      "source_bytes": 50,
+      "translation_bytes": 35,
+      "offsets_written": [
+        10961512
+      ]
+    },
+    {
+      "source": "Победа!",
+      "zh": "胜利！",
+      "source_bytes": 13,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10961568
+      ]
+    },
+    {
+      "source": "(свист ветра)",
+      "zh": "（风声）",
+      "source_bytes": 23,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10961584
+      ]
+    },
+    {
+      "source": "(свист витра)",
+      "zh": "（风声）",
+      "source_bytes": 23,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10961608
+      ]
+    },
+    {
+      "source": "Ганон снова в заточении. Следуй за мной!",
+      "zh": "加农再次被囚禁了。跟我来！",
+      "source_bytes": 72,
+      "translation_bytes": 39,
+      "offsets_written": [
+        10961632
+      ]
+    },
+    {
+      "source": "Еще бы!",
+      "zh": "那当然！",
+      "source_bytes": 12,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10961728
+      ]
+    },
+    {
+      "source": "Посмотри! На этой земле наконец-то воцарилась гармония!",
+      "zh": "看！这片土地终于恢复了和谐！",
+      "source_bytes": 101,
+      "translation_bytes": 42,
+      "offsets_written": [
+        10961744
+      ]
+    },
+    {
+      "source": "(народная музыка) Молодец, Линк!",
+      "zh": "（民乐）干得好，林克！",
+      "source_bytes": 57,
+      "translation_bytes": 33,
+      "offsets_written": [
+        10961848
+      ]
+    },
+    {
+      "source": "Ой, правда что ли...",
+      "zh": "哦，真的吗……",
+      "source_bytes": 33,
+      "translation_bytes": 21,
+      "offsets_written": [
+        10961912
+      ]
+    },
+    {
+      "source": "(звуки гонга)",
+      "zh": "（锣声）",
+      "source_bytes": 23,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10961952
+      ]
+    },
+    {
+      "source": "Я тебя спас, между прочим!",
+      "zh": "我可是救了你！",
+      "source_bytes": 46,
+      "translation_bytes": 21,
+      "offsets_written": [
+        10961976
+      ]
+    },
+    {
+      "source": "Отныне ты - Линк, спаситель Корридая!",
+      "zh": "从今以后，你就是林克，科里代的救世主！",
+      "source_bytes": 66,
+      "translation_bytes": 57,
+      "offsets_written": [
+        10962064
+      ]
+    },
+    {
+      "source": "Даже птицы запели! Ну разве не прекрасно?",
+      "zh": "连鸟儿都唱起歌来了！这不是很美吗？",
+      "source_bytes": 74,
+      "translation_bytes": 51,
+      "offsets_written": [
+        10962176
+      ]
+    },
+    {
+      "source": "Я - чтец Айпо.  ",
+      "zh": "我是解读者艾波。",
+      "source_bytes": 25,
+      "translation_bytes": 24,
+      "offsets_written": [
+        10963752
+      ]
+    },
+    {
+      "source": "Принеси мне Книгу Корридая, и я с радостью раскрою тебе ее секреты.",
+      "zh": "把科里代之书带给我，我很乐意为你揭开它的秘密。",
+      "source_bytes": 121,
+      "translation_bytes": 69,
+      "offsets_written": [
+        10963824
+      ]
+    },
+    {
+      "source": "Не на-а-до, лучше накорми его!",
+      "zh": "别跟他打，喂他！",
+      "source_bytes": 52,
+      "translation_bytes": 24,
+      "offsets_written": [
+        10964256
+      ]
+    },
+    {
+      "source": "Убить Глютко, конечно же!",
+      "zh": "当然要杀掉格拉特科！",
+      "source_bytes": 45,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10964312
+      ]
+    },
+    {
+      "source": "(невнятно бормочет) Эй, партнер, куда намылился?",
+      "zh": "要去哪儿啊，伙计？",
+      "source_bytes": 86,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10964400
+      ]
+    },
+    {
+      "source": "но после ГОДА в заморозке,",
+      "zh": "但在冻结了一年之后，",
+      "source_bytes": 47,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10964488
+      ]
+    },
+    {
+      "source": "(хищно ест) Чем-нибудь 'остреньким', знаешь?",
+      "zh": "喂点辣的。懂我意思吧？",
+      "source_bytes": 77,
+      "translation_bytes": 33,
+      "offsets_written": [
+        10964576
+      ]
+    },
+    {
+      "source": "ты сам приползешь ко мне на коленях. (смех)",
+      "zh": "你自己会跪着爬到我面前。（笑）",
+      "source_bytes": 76,
+      "translation_bytes": 45,
+      "offsets_written": [
+        10964688
+      ]
+    },
+    {
+      "source": "Я может и урод,",
+      "zh": "我也许长得丑，",
+      "source_bytes": 26,
+      "translation_bytes": 21,
+      "offsets_written": [
+        10964768
+      ]
+    },
+    {
+      "source": "Видишь рубин? Смотри же и слушай!",
+      "zh": "看见这枚卢比了吗？看着，再听好！",
+      "source_bytes": 59,
+      "translation_bytes": 48,
+      "offsets_written": [
+        10966928
+      ]
+    },
+    {
+      "source": "Среди слуг Ганона Люпей пользуется наибольшим почетом.",
+      "zh": "在加农的爪牙中，卢佩最受尊崇。",
+      "source_bytes": 101,
+      "translation_bytes": 45,
+      "offsets_written": [
+        10966992
+      ]
+    },
+    {
+      "source": "С его помощью я возьму твою душу...",
+      "zh": "靠它我就能夺走你的灵魂……",
+      "source_bytes": 61,
+      "translation_bytes": 39,
+      "offsets_written": [
+        10967096
+      ]
+    },
+    {
+      "source": "(завывание) (грозные звуки)",
+      "zh": "（嚎叫）（威吓声）",
+      "source_bytes": 48,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10967160
+      ]
+    },
+    {
+      "source": "Самый настоящий герой!",
+      "zh": "真正的英雄！",
+      "source_bytes": 41,
+      "translation_bytes": 18,
+      "offsets_written": [
+        10967552,
+        11012032
+      ]
+    },
+    {
+      "source": "Пей на здоровье, Линк!",
+      "zh": "喝吧，林克！",
+      "source_bytes": 39,
+      "translation_bytes": 18,
+      "offsets_written": [
+        10967608
+      ]
+    },
+    {
+      "source": "Прихвати с собой немного Живой Воды!",
+      "zh": "带些生命之水在身上！",
+      "source_bytes": 66,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10967648
+      ]
+    },
+    {
+      "source": "Ты молодец, Линк!",
+      "zh": "你干得很好，林克！",
+      "source_bytes": 30,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10967720,
+        11011904
+      ]
+    },
+    {
+      "source": "Караул! Ганон заморозил фонтан! Я пошевелиться не могу!",
+      "zh": "救命！加农把喷泉冻住了！我动不了了！",
+      "source_bytes": 100,
+      "translation_bytes": 54,
+      "offsets_written": [
+        10970736
+      ]
+    },
+    {
+      "source": "(кожа трескается и замерзает)",
+      "zh": "（皮肤开裂并冻结）",
+      "source_bytes": 53,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10970840
+      ]
+    },
+    {
+      "source": "только книга способна его заточить!",
+      "zh": "只有圣书才能封印他！",
+      "source_bytes": 65,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10974384
+      ]
+    },
+    {
+      "source": "Меч и магия - все бесполезно,",
+      "zh": "剑和魔法全都没用，",
+      "source_bytes": 51,
+      "translation_bytes": 27,
+      "offsets_written": [
+        10974464
+      ]
+    },
+    {
+      "source": "что он запросто взглядом может убить!",
+      "zh": "他只需一眼就能轻易杀人！",
+      "source_bytes": 68,
+      "translation_bytes": 36,
+      "offsets_written": [
+        10974528
+      ]
+    },
+    {
+      "source": "Слушай внимательно!",
+      "zh": "听着！",
+      "source_bytes": 36,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10974600
+      ]
+    },
+    {
+      "source": "Такова мощь Темного Принца,",
+      "zh": "这就是黑暗王子的力量，",
+      "source_bytes": 50,
+      "translation_bytes": 33,
+      "offsets_written": [
+        10974640
+      ]
+    },
+    {
+      "source": "Может я и стара, но порох в пороховницах у меня остался!",
+      "zh": "我也许老了，但我的火药还没用光！",
+      "source_bytes": 100,
+      "translation_bytes": 48,
+      "offsets_written": [
+        10974944,
+        11102688
+      ]
+    },
+    {
+      "source": "Горону",
+      "zh": "戈罗努",
+      "source_bytes": 12,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10977880
+      ]
+    },
+    {
+      "source": "Огненное Озеро",
+      "zh": "火焰湖",
+      "source_bytes": 27,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10977896
+      ]
+    },
+    {
+      "source": "Миллитрон",
+      "zh": "米利特隆",
+      "source_bytes": 18,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10977928
+      ]
+    },
+    {
+      "source": "Арлекинов Базар",
+      "zh": "哈勒昆集市",
+      "source_bytes": 29,
+      "translation_bytes": 15,
+      "offsets_written": [
+        10977952
+      ]
+    },
+    {
+      "source": "Утес Кораблекрушений",
+      "zh": "沉船悬崖",
+      "source_bytes": 39,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978072
+      ]
+    },
+    {
+      "source": "Нортинка",
+      "zh": "诺丁卡",
+      "source_bytes": 16,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10978112
+      ]
+    },
+    {
+      "source": "Отшельничье Плато",
+      "zh": "隐士高原",
+      "source_bytes": 33,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978200
+      ]
+    },
+    {
+      "source": "Крепость Центрум",
+      "zh": "中央要塞",
+      "source_bytes": 31,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978240
+      ]
+    },
+    {
+      "source": "Глютко",
+      "zh": "格拉特科",
+      "source_bytes": 12,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978272
+      ]
+    },
+    {
+      "source": "Кратерная Бухта",
+      "zh": "火山口湾",
+      "source_bytes": 29,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978288
+      ]
+    },
+    {
+      "source": "Водопад Рыб-Мечей",
+      "zh": "剑鱼瀑布",
+      "source_bytes": 32,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978344
+      ]
+    },
+    {
+      "source": "Маяк Токию",
+      "zh": "托基尤灯塔",
+      "source_bytes": 19,
+      "translation_bytes": 15,
+      "offsets_written": [
+        10978424
+      ]
+    },
+    {
+      "source": "Пещеры Серигон",
+      "zh": "萨拉贡洞穴",
+      "source_bytes": 27,
+      "translation_bytes": 15,
+      "offsets_written": [
+        10978448
+      ]
+    },
+    {
+      "source": "Логово Ганона",
+      "zh": "加农巢穴",
+      "source_bytes": 25,
+      "translation_bytes": 12,
+      "offsets_written": [
+        10978480
+      ]
+    },
+    {
+      "source": "Фляга",
+      "zh": "水壶",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10986664
+      ]
+    },
+    {
+      "source": "(Пустая)",
+      "zh": "（空）",
+      "source_bytes": 14,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10986680
+      ]
+    },
+    {
+      "source": "Корридая",
+      "zh": "科里代",
+      "source_bytes": 16,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10986696
+      ]
+    },
+    {
+      "source": "Фонарь",
+      "zh": "灯笼",
+      "source_bytes": 12,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10987608
+      ]
+    },
+    {
+      "source": "Рукавица",
+      "zh": "手套",
+      "source_bytes": 16,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10987640
+      ]
+    },
+    {
+      "source": "Книга",
+      "zh": "书",
+      "source_bytes": 10,
+      "translation_bytes": 3,
+      "offsets_written": [
+        10987992
+      ]
+    },
+    {
+      "source": "Провидения",
+      "zh": "预言",
+      "source_bytes": 20,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10988600
+      ]
+    },
+    {
+      "source": "Силы",
+      "zh": "力量",
+      "source_bytes": 8,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989200
+      ]
+    },
+    {
+      "source": "Канаты",
+      "zh": "绳子",
+      "source_bytes": 12,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989312
+      ]
+    },
+    {
+      "source": "Сферы",
+      "zh": "球体",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989432
+      ]
+    },
+    {
+      "source": "Бомбы",
+      "zh": "炸弹",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989520
+      ]
+    },
+    {
+      "source": "Огненные",
+      "zh": "火焰",
+      "source_bytes": 16,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989536
+      ]
+    },
+    {
+      "source": "Колокол",
+      "zh": "铃铛",
+      "source_bytes": 14,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989712,
+        11109640
+      ]
+    },
+    {
+      "source": "Снежки",
+      "zh": "雪球",
+      "source_bytes": 12,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989728
+      ]
+    },
+    {
+      "source": "Шлем",
+      "zh": "头盔",
+      "source_bytes": 8,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989744
+      ]
+    },
+    {
+      "source": "(Полная)",
+      "zh": "（满）",
+      "source_bytes": 14,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10989824
+      ]
+    },
+    {
+      "source": "Волшебный",
+      "zh": "魔法",
+      "source_bytes": 18,
+      "translation_bytes": 6,
+      "offsets_written": [
+        10989840
+      ]
+    },
+    {
+      "source": "Крылатый",
+      "zh": "带翼的",
+      "source_bytes": 16,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10989864
+      ]
+    },
+    {
+      "source": "Теперь ты сможешь увидеть и Санкруми, что охраняют дворец Ганона!",
+      "zh": "现在你可以看见守卫加农宫殿的桑克鲁米了！",
+      "source_bytes": 119,
+      "translation_bytes": 60,
+      "offsets_written": [
+        10989968
+      ]
+    },
+    {
+      "source": "Ну, ступай с богом!",
+      "zh": "去吧，愿神与你同在！",
+      "source_bytes": 33,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10990088
+      ]
+    },
+    {
+      "source": "Наконец, ты достаточно прозрел чтобы найти мой дом!",
+      "zh": "终于，你有足够的洞察力找到我的家了！",
+      "source_bytes": 93,
+      "translation_bytes": 54,
+      "offsets_written": [
+        10990128
+      ]
+    },
+    {
+      "source": "Давай опробуем! (взрыв)",
+      "zh": "我们试试吧！（爆炸）",
+      "source_bytes": 41,
+      "translation_bytes": 30,
+      "offsets_written": [
+        10990912
+      ]
+    },
+    {
+      "source": "Спасибо. Уж не Огненный Алмаз ли я вижу в твоей руке?",
+      "zh": "谢谢。我手里看到的莫非是火焰钻石？",
+      "source_bytes": 94,
+      "translation_bytes": 51,
+      "offsets_written": [
+        10990960
+      ]
+    },
+    {
+      "source": "Он самый!",
+      "zh": "正是！",
+      "source_bytes": 16,
+      "translation_bytes": 9,
+      "offsets_written": [
+        10991064
+      ]
+    },
+    {
+      "source": "Позволь кое-что с ним сделать. (удары о меч)",
+      "zh": "让我用它做点什么。（剑击声）",
+      "source_bytes": 77,
+      "translation_bytes": 42,
+      "offsets_written": [
+        10991088
+      ]
+    },
+    {
+      "source": "Ну пожалуйста! Пожалей девичье сердце!",
+      "zh": "求你了！可怜可怜少女的心吧！",
+      "source_bytes": 70,
+      "translation_bytes": 42,
+      "offsets_written": [
+        10992176
+      ]
+    },
+    {
+      "source": "Слушай, можешь перепрыгнуть через во-о-он то ущелье и спасти папочку?",
+      "zh": "听着，你能跳过那道峡谷救救爸爸吗？",
+      "source_bytes": 125,
+      "translation_bytes": 51,
+      "offsets_written": [
+        10992384
+      ]
+    },
+    {
+      "source": "Тьма с каждым днем все крепчает...",
+      "zh": "黑暗一天比一天强大……",
+      "source_bytes": 60,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11009008
+      ]
+    },
+    {
+      "source": "Вот, держи этот фонарь зажженным, и он осветит тебе путь.",
+      "zh": "来，把这盏灯保持点亮，它会为你照路。",
+      "source_bytes": 102,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11009072
+      ]
+    },
+    {
+      "source": "Спасибо!",
+      "zh": "谢谢！",
+      "source_bytes": 15,
+      "translation_bytes": 9,
+      "offsets_written": [
+        11009176,
+        11084496
+      ]
+    },
+    {
+      "source": "(биньг-бонг) Сейчас я виден!",
+      "zh": "（叮咚）现在我看得见了！",
+      "source_bytes": 49,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11009728
+      ]
+    },
+    {
+      "source": "(биньг-бонг) А теперь уже нет! (звон пружин)",
+      "zh": "（叮咚）现在又看不见了！（弹簧声）",
+      "source_bytes": 76,
+      "translation_bytes": 51,
+      "offsets_written": [
+        11009824
+      ]
+    },
+    {
+      "source": "Нас все меньше, Линк.",
+      "zh": "我们越来越少了，林克。",
+      "source_bytes": 37,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11011144
+      ]
+    },
+    {
+      "source": "Где-то возле Глютко остался Друлик, да...",
+      "zh": "德鲁利克还在格拉特科附近，对吧……",
+      "source_bytes": 72,
+      "translation_bytes": 51,
+      "offsets_written": [
+        11011184
+      ]
+    },
+    {
+      "source": "Вот Сердце Жизни! Мы знаем, что ты сразишь Ганона!",
+      "zh": "这就是生命之心！我们知道你能打败加农！",
+      "source_bytes": 89,
+      "translation_bytes": 57,
+      "offsets_written": [
+        11011936
+      ]
+    },
+    {
+      "source": "УУУУ-НЯМ! (истекает слюной) Я изголодался как черт!",
+      "zh": "（流口水）我饿得要命！",
+      "source_bytes": 91,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11014352
+      ]
+    },
+    {
+      "source": "Нееет! (омерзительно жует)",
+      "zh": "不——！（恶心地咀嚼）",
+      "source_bytes": 47,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11014448
+      ]
+    },
+    {
+      "source": "Мммм! А на вкус как Дайра! Хм, кого бы съесть следующим?",
+      "zh": "嗯！尝起来像戴拉！哼，下一个吃谁呢？",
+      "source_bytes": 98,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11014496
+      ]
+    },
+    {
+      "source": "Сквозь глаз Глютко лежит проход к алтарю!",
+      "zh": "穿过格拉特科的眼睛就是通往祭坛的路！",
+      "source_bytes": 75,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11014640
+      ]
+    },
+    {
+      "source": "Ну же, Линк, спаси кузнецову дочь Клору, бога ради!",
+      "zh": "快，林克，看在神的份上救救铁匠的女儿克洛拉！",
+      "source_bytes": 90,
+      "translation_bytes": 66,
+      "offsets_written": [
+        11018176
+      ]
+    },
+    {
+      "source": "Ты уже поговорил с добродушной каргой Зоргой? Говорят, она может сварить кое-что полезное из Ягод Захвата. Если память меня не подводит, они произрастают в жерле вулкана...",
+      "zh": "你已经和善良的老巫婆佐尔加谈过了吗？听说她能用抓钩浆果煮出有用的东西。若我没记错，它们长在火山口……",
+      "source_bytes": 311,
+      "translation_bytes": 150,
+      "offsets_written": [
+        11018848
+      ]
+    },
+    {
+      "source": "Ты изучил эту местность вдоль и поперек, Линк.",
+      "zh": "你已经把这片地方彻底探查过了，林克。",
+      "source_bytes": 83,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11019216
+      ]
+    },
+    {
+      "source": "Вспомни что сказал Айпо: только священная Книга Корридая может заточить Ганона. Без нее у тебя нет шансов на победу.",
+      "zh": "想想艾波说的话：只有神圣的科里代之书能封印加农。没有它你毫无胜算。",
+      "source_bytes": 211,
+      "translation_bytes": 99,
+      "offsets_written": [
+        11022560
+      ]
+    },
+    {
+      "source": "В логове мерзкого Горону всегда темно и сыро. Запасись керосином и Огненными Сферами и покарай его праведным пламенем.",
+      "zh": "可恶的戈罗努巢穴里总是又黑又湿。带上煤油和火焰球，用正义之火惩罚它。",
+      "source_bytes": 217,
+      "translation_bytes": 102,
+      "offsets_written": [
+        11023568
+      ]
+    },
+    {
+      "source": "Невидимые соперники встанут у тебя на пути, и лишь прозрев ты сможешь пробраться через их орды. Встретимся у меня дома, если ты, конечно, готов.",
+      "zh": "看不见的敌人会挡住你的路，只有获得洞察力才能穿过它们的群体。如果你准备好了，就到我家见。",
+      "source_bytes": 259,
+      "translation_bytes": 132,
+      "offsets_written": [
+        11024624
+      ]
+    },
+    {
+      "source": "Рыбак Ануту из крайней к западу хижины очень любит загадывать путникам загадки. Кстати, тебе не кажется, что кухарка из восточной хижины что-то скрывает?",
+      "zh": "最西边小屋的渔夫阿努图喜欢给旅行者出谜语。顺便说一句，你不觉得东边小屋的厨娘在隐瞒什么吗？",
+      "source_bytes": 279,
+      "translation_bytes": 135,
+      "offsets_written": [
+        11025024
+      ]
+    },
+    {
+      "source": "Запасись боеприпасами прежде чем штурмовать логово Миллитрона. Он сторожит весьма примечательную крылатую шапку...",
+      "zh": "攻打米利特隆的巢穴前先备好弹药。他守着一顶很特别的带翼帽子……",
+      "source_bytes": 212,
+      "translation_bytes": 93,
+      "offsets_written": [
+        11025424
+      ]
+    },
+    {
+      "source": "Арлекин держит у себя поехавшего астронома Орданоэля. Доберись до 'Сердца' этого балагана и поруби его в свиной фарш!",
+      "zh": "哈勒昆把发疯的天文学家奥尔达诺埃尔关在自己那里。到达这场闹剧的“心脏”，把它剁成猪肉馅！",
+      "source_bytes": 213,
+      "translation_bytes": 132,
+      "offsets_written": [
+        11026480
+      ]
+    },
+    {
+      "source": "Хамша с радостью утолит твою жажду, если ты ее разогреешь. Кстати, встреться с Айпо на вершине горы - у него всегда найдется парочка умных мыслей. Не забудь запастись Огненными Сферами!",
+      "zh": "哈姆莎会很乐意解你的渴，只要你把她加热。顺便在山顶见见艾波——他总有几句聪明话。别忘了带足火焰球！",
+      "source_bytes": 335,
+      "translation_bytes": 147,
+      "offsets_written": [
+        11032816
+      ]
+    },
+    {
+      "source": "Ты наконец-то достаточно силен, чтобы одолеть Ганона. Удачи и знай: судьба всего Корридая в твоих руках!",
+      "zh": "你终于强大到足以击败加农了。祝你好运，记住：整个科里代的命运掌握在你手里！",
+      "source_bytes": 188,
+      "translation_bytes": 111,
+      "offsets_written": [
+        11034096
+      ]
+    },
+    {
+      "source": "Идиллический Водопад Спирфиш пронзит твое сердце насквозь если не будешь осторожен. Держи при себе бомбы чтобы прорваться сквозь пещеры. Слыхал я, что на самой его вершине порхают прекрасные феи...",
+      "zh": "不小心的话，诗意的剑鱼瀑布会刺穿你的心。带上炸弹穿过洞穴。我听说瀑布顶端有美丽的仙女……",
+      "source_bytes": 360,
+      "translation_bytes": 132,
+      "offsets_written": [
+        11035344
+      ]
+    },
+    {
+      "source": "Видать, Глютко бежал в храм на вершине холма, где хранится священная Книга Корридая. Устрой же ему финальную трапезу на алтаре!",
+      "zh": "看来格拉特科逃到了山顶的神殿，神圣的科里代之书就在那里。就在祭坛上给它办最后一顿饭吧！",
+      "source_bytes": 231,
+      "translation_bytes": 129,
+      "offsets_written": [
+        11036112
+      ]
+    },
+    {
+      "source": "Где-то средь ледяных гротов покоится сокровище ночи - Ледяной Кристалл. Есть у меня на примете один астроном, который бы все за него отдал.",
+      "zh": "冰窟深处藏着夜之宝藏——冰之水晶。我知道一个愿意为它付出一切的天文学家。",
+      "source_bytes": 251,
+      "translation_bytes": 108,
+      "offsets_written": [
+        11036480
+      ]
+    },
+    {
+      "source": "Линк, ты ведь собирал снежки в Нортинке? Если нет - запасись ими сполна!  Внутри кратера жарче, чем в пустыне Герудо...",
+      "zh": "林克，你在诺丁卡收集过雪球吧？没有的话就多准备些！火山口里面比格鲁多沙漠还热……",
+      "source_bytes": 210,
+      "translation_bytes": 120,
+      "offsets_written": [
+        11037872
+      ]
+    },
+    {
+      "source": "Ура! Пюре из Линка на первое!",
+      "zh": "好耶！第一道菜是林克泥！",
+      "source_bytes": 51,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11038408
+      ]
+    },
+    {
+      "source": "Наполни фонарь прежде чем взбираться на башню. Говорят, что страж Сокровища Смерти - тот еще обманщик, так что запасись огненными сферами и остерегайся подозрительных личностей!",
+      "zh": "爬塔前把灯笼装满。据说死亡之宝的守卫很会骗人，所以多带火焰球，并提防可疑的人！",
+      "source_bytes": 325,
+      "translation_bytes": 117,
+      "offsets_written": [
+        11038688
+      ]
+    },
+    {
+      "source": "У жадного продавца Моршу есть все, что нужно искателю приключений...за круглую сумму. В здешний Лик без фонаря и бомб лучше вообще не соваться.",
+      "zh": "贪婪的商人莫尔舒什么冒险者需要的都有……当然要付一大笔钱。没有灯和炸弹，别在这里的邪恶之脸附近乱闯。",
+      "source_bytes": 258,
+      "translation_bytes": 150,
+      "offsets_written": [
+        11039040
+      ]
+    },
+    {
+      "source": "Ты нашел Огненный Алмаз, но не забывай про Ягоды Захвата, что тоже растут где-то здесь.",
+      "zh": "你找到了火焰钻石，但别忘了抓钩浆果，它们也长在这附近。",
+      "source_bytes": 156,
+      "translation_bytes": 81,
+      "offsets_written": [
+        11040640
+      ]
+    },
+    {
+      "source": "Запыхавшийся смотритель маяка Хоргум имеет при себе осветляющий подарок, прекрасно сочетающийся с зеленой туникой.",
+      "zh": "气喘吁吁的灯塔看守霍尔古姆带着一件照明礼物，和绿色束腰外衣很相配。",
+      "source_bytes": 213,
+      "translation_bytes": 99,
+      "offsets_written": [
+        11043456
+      ]
+    },
+    {
+      "source": "Тебе понадобятся вагон и маленькая тележка бомб или что-нибудь еще более мощное, чтобы попасть в покои снежной королевы Суприны. Скажу тебе сразу - нрав у нее довольно прохладный.",
+      "zh": "要进入冰雪女王苏普莉娜的房间，你需要一卡车炸弹，或者更强的东西。我先告诉你——她的脾气相当冷。",
+      "source_bytes": 326,
+      "translation_bytes": 141,
+      "offsets_written": [
+        11043904
+      ]
+    },
+    {
+      "source": "Линк! Рад, что ты забрался столь далеко. Раз уж на то пошло, почему бы тебе не заглянуть в мою скромную обитель?",
+      "zh": "林克！很高兴你走了这么远。既然如此，为什么不来我简陋的住处看看？",
+      "source_bytes": 199,
+      "translation_bytes": 96,
+      "offsets_written": [
+        11045472
+      ]
+    },
+    {
+      "source": "Хммм, как ты нашел это место, дорогуша? Интересно, очень интересно.",
+      "zh": "嗯，你是怎么找到这里的，亲爱的？有意思，非常有意思。",
+      "source_bytes": 120,
+      "translation_bytes": 78,
+      "offsets_written": [
+        11047424
+      ]
+    },
+    {
+      "source": "Люпей боится собственного отражения. Советую тебе принести Сокровище Смерти из Крепости Центрум волшебнице Суприне - уж она точно все знает об отражениях.",
+      "zh": "卢佩害怕自己的倒影。我建议你把中央要塞的死亡之宝带给女巫苏普莉娜——她肯定最懂倒影。",
+      "source_bytes": 284,
+      "translation_bytes": 126,
+      "offsets_written": [
+        11047552
+      ]
+    },
+    {
+      "source": "Аппетит у Глютко поистине звериный - просто посмотри как он заглатывает корридайцев живьем! Он проглотит все, что ему бросишь - воспользуйся этим.",
+      "zh": "格拉特科的食欲简直像野兽——看看它怎么把科里代人活吞！你扔什么它都吞，利用这一点。",
+      "source_bytes": 266,
+      "translation_bytes": 123,
+      "offsets_written": [
+        11048112
+      ]
+    },
+    {
+      "source": "Кузнец Кувлан совершил весьма своенравное путешествие по семи морям, и теперь его с дочуркой Клорой держат в плену прислужники Ганона. Ущелье, отделяющее Кувлана, правда, настолько широкое, что без крыльев его не пересечь.",
+      "zh": "铁匠库夫兰曾任性地闯荡七海，如今他和女儿克洛拉被加农的爪牙囚禁。隔开库夫兰的峡谷太宽了，没有翅膀无法渡过。",
+      "source_bytes": 406,
+      "translation_bytes": 159,
+      "offsets_written": [
+        11048560
+      ]
+    },
+    {
+      "source": "Давай, Линк! Суприна хочет, чтобы ты принес ей сокровище из Крепости Центрум. Возьмись за дело!",
+      "zh": "加油，林克！苏普莉娜要你把中央要塞的宝藏带给她。动手吧！",
+      "source_bytes": 171,
+      "translation_bytes": 84,
+      "offsets_written": [
+        11049312
+      ]
+    },
+    {
+      "source": "'Скорбящая' вдова Алора готова щедро вознаградить тебя, если ты вернешь ей украденное живущим на водопаде Глииоком ожерелье.",
+      "zh": "“悲伤的”寡妇阿洛拉愿意重金酬谢你，只要你把被住在格利奥克瀑布的怪物偷走的项链还给她。",
+      "source_bytes": 228,
+      "translation_bytes": 129,
+      "offsets_written": [
+        11050384
+      ]
+    },
+    {
+      "source": "Матерый Глииок живет в этой пещере, охраняя сокровища. Советую взять побольше керосина прежде чем заниматься спелеологией.",
+      "zh": "老练的格利奥克住在这洞穴里守护宝藏。探洞前最好多带些煤油。",
+      "source_bytes": 226,
+      "translation_bytes": 87,
+      "offsets_written": [
+        11051040
+      ]
+    },
+    {
+      "source": "Теперь, когда ты можешь пересекать большие расстояния на крыльях Крылатого Шлема, вызволи из цепей бедного Кувлана! Уверен, он как-нибудь тебя вознаградит.",
+      "zh": "现在你能用带翼头盔飞越长距离了，去解救被锁链捆住的可怜库夫兰！我相信他会报答你。",
+      "source_bytes": 284,
+      "translation_bytes": 120,
+      "offsets_written": [
+        11052592
+      ]
+    },
+    {
+      "source": "Надеюсь, твой мешок по швам трещит от снежков из Нортинки - без них жар вулкана ты не выдержишь. И ведь, что странно, в этом аду умудряются расти ягоды...",
+      "zh": "希望你的袋子已经塞满诺丁卡的雪球——没有它们你撑不过火山的高温。奇怪的是，这地狱里居然也能长浆果……",
+      "source_bytes": 273,
+      "translation_bytes": 150,
+      "offsets_written": [
+        11053360
+      ]
+    },
+    {
+      "source": "Если ты принесешь Орданоэлю морозный сувенир, он наверняка осветлит тебе жизнь в ответ.",
+      "zh": "如果你给奥尔达诺埃尔带件冰冷的礼物，他一定会用光明回报你。",
+      "source_bytes": 160,
+      "translation_bytes": 87,
+      "offsets_written": [
+        11055136
+      ]
+    },
+    {
+      "source": "Сталкиваясь лицом к лицу с Люпеем, держись от него подальше - он сам себя уничтожит.",
+      "zh": "面对卢佩时离他远点——他会自行毁灭。",
+      "source_bytes": 151,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11056880
+      ]
+    },
+    {
+      "source": "Ась? Линк? Иди сюда, 'спаситель мой'!",
+      "zh": "啊？林克？到我这儿来，我的“救世主”！",
+      "source_bytes": 63,
+      "translation_bytes": 57,
+      "offsets_written": [
+        11075888
+      ]
+    },
+    {
+      "source": "Эй, Зельда, хватит спать!",
+      "zh": "嘿，塞尔达，别睡了！",
+      "source_bytes": 44,
+      "translation_bytes": 30,
+      "offsets_written": [
+        11075952
+      ]
+    },
+    {
+      "source": "(звуки темной магии)",
+      "zh": "（黑魔法声）",
+      "source_bytes": 36,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11076000
+      ]
+    },
+    {
+      "source": "Так-с, сделаем простейший вакуум, вставим кристалл и - вуаля!",
+      "zh": "现在做个简单的真空，放入水晶——看看会发生什么！",
+      "source_bytes": 109,
+      "translation_bytes": 72,
+      "offsets_written": [
+        11082288
+      ]
+    },
+    {
+      "source": "(сглатывает) Н-нет конечно!",
+      "zh": "当然不怕！",
+      "source_bytes": 48,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11082688,
+        11096344
+      ]
+    },
+    {
+      "source": "Мальчик, ты боишься драконов?",
+      "zh": "孩子，你怕龙吗？",
+      "source_bytes": 53,
+      "translation_bytes": 24,
+      "offsets_written": [
+        11082744,
+        11096288
+      ]
+    },
+    {
+      "source": "Заберешь мое ожерелье у Глииока, ладно? Ну пожалуйста!",
+      "zh": "把我的项链从格利奥克那里拿回来，好吗？求你了！",
+      "source_bytes": 98,
+      "translation_bytes": 69,
+      "offsets_written": [
+        11082800
+      ]
+    },
+    {
+      "source": "Это же Гохма!",
+      "zh": "那是戈玛！",
+      "source_bytes": 23,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11084512
+      ]
+    },
+    {
+      "source": "А ты смышлен! На, держи!",
+      "zh": "你真聪明！来，拿着！",
+      "source_bytes": 41,
+      "translation_bytes": 30,
+      "offsets_written": [
+        11084536
+      ]
+    },
+    {
+      "source": "Самый большой краб на моей памяти! Хе-хе!",
+      "zh": "我记忆里最大的螃蟹！嘿嘿！",
+      "source_bytes": 73,
+      "translation_bytes": 39,
+      "offsets_written": [
+        11084640
+      ]
+    },
+    {
+      "source": "Умри за меня! (тяжелая поступь)",
+      "zh": "替我去死吧！（沉重脚步）",
+      "source_bytes": 55,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11095152
+      ]
+    },
+    {
+      "source": "Смотри как Миллитрон тренирует своих воинов!",
+      "zh": "看米利特隆如何训练他的战士！",
+      "source_bytes": 82,
+      "translation_bytes": 42,
+      "offsets_written": [
+        11095248
+      ]
+    },
+    {
+      "source": "Жалкий корридаец...тебя надо закалить огнем! (звуки обжига)",
+      "zh": "可怜的科里代人……必须用火把你淬炼！（灼烧声）",
+      "source_bytes": 106,
+      "translation_bytes": 69,
+      "offsets_written": [
+        11095408
+      ]
+    },
+    {
+      "source": "(свист) Давай же отыграемся по-полной! (звуки гамма-излучения)",
+      "zh": "（口哨）这次让我们玩个痛快！（伽马射线声）",
+      "source_bytes": 111,
+      "translation_bytes": 63,
+      "offsets_written": [
+        11095568
+      ]
+    },
+    {
+      "source": "(биньг-биньг-яху) Шанс победы у тебя - один к миллиону!",
+      "zh": "（叮叮欢呼）你的胜算是百万分之一！",
+      "source_bytes": 96,
+      "translation_bytes": 51,
+      "offsets_written": [
+        11095680
+      ]
+    },
+    {
+      "source": "(звук изчезновения) (пуф) (бамс)",
+      "zh": "（消失声）（噗）（砰）",
+      "source_bytes": 55,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11099400
+      ]
+    },
+    {
+      "source": "НЕТ! Только не обратно в книгу! Как же жжет!",
+      "zh": "不！别回到书里去！好烫！",
+      "source_bytes": 77,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11102448
+      ]
+    },
+    {
+      "source": "Принеси мне Ягод Захвата и я покажу тебе такое...",
+      "zh": "把抓钩浆果带给我，我就给你看个厉害的……",
+      "source_bytes": 87,
+      "translation_bytes": 60,
+      "offsets_written": [
+        11102576
+      ]
+    },
+    {
+      "source": "Ожерелье",
+      "zh": "项链",
+      "source_bytes": 16,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11106208
+      ]
+    },
+    {
+      "source": "Субтитры: Вкл",
+      "zh": "字幕：开",
+      "source_bytes": 24,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11106232
+      ]
+    },
+    {
+      "source": "Начать Игру",
+      "zh": "开始游戏",
+      "source_bytes": 21,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11106264
+      ]
+    },
+    {
+      "source": "Персонаж:  Линк",
+      "zh": "角色：林克",
+      "source_bytes": 27,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11106304
+      ]
+    },
+    {
+      "source": "Кристалл Прозрения",
+      "zh": "洞察水晶",
+      "source_bytes": 35,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11106400
+      ]
+    },
+    {
+      "source": "Продолжить",
+      "zh": "继续",
+      "source_bytes": 20,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11106440
+      ]
+    },
+    {
+      "source": "Выйти",
+      "zh": "退出",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11106648
+      ]
+    },
+    {
+      "source": "Режим Героя",
+      "zh": "英雄模式",
+      "source_bytes": 21,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11106936
+      ]
+    },
+    {
+      "source": "Недостаточно рупий!",
+      "zh": "卢比不足！",
+      "source_bytes": 36,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11107216
+      ]
+    },
+    {
+      "source": "Файл Второй",
+      "zh": "第二个文件",
+      "source_bytes": 21,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11107304
+      ]
+    },
+    {
+      "source": "A. Cпасти: Выкл",
+      "zh": "自动保存：关",
+      "source_bytes": 24,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11107352
+      ]
+    },
+    {
+      "source": "Назад",
+      "zh": "返回",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11107416
+      ]
+    },
+    {
+      "source": "Полный Экран: Нет",
+      "zh": "全屏：否",
+      "source_bytes": 31,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11107592
+      ]
+    },
+    {
+      "source": "Кристалл",
+      "zh": "水晶",
+      "source_bytes": 16,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11107920
+      ]
+    },
+    {
+      "source": "Недостаточно рубинов!",
+      "zh": "红宝石不足！",
+      "source_bytes": 40,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11107968
+      ]
+    },
+    {
+      "source": "Ремастера: выкл",
+      "zh": "重制版：关",
+      "source_bytes": 28,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11108040
+      ]
+    },
+    {
+      "source": "Файл Первый",
+      "zh": "第一个文件",
+      "source_bytes": 21,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11108096
+      ]
+    },
+    {
+      "source": "Беск. Вещи: Вкл",
+      "zh": "无限物品：开",
+      "source_bytes": 26,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11108168
+      ]
+    },
+    {
+      "source": "A. Cпасти: Вкл",
+      "zh": "自动保存：开",
+      "source_bytes": 22,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11108200
+      ]
+    },
+    {
+      "source": "Режим Бога: Вкл",
+      "zh": "上帝模式：开",
+      "source_bytes": 27,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11108424
+      ]
+    },
+    {
+      "source": "Персонаж:  Харкиниан",
+      "zh": "角色：哈基尼安",
+      "source_bytes": 37,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11108472
+      ]
+    },
+    {
+      "source": "Меню Игры",
+      "zh": "游戏菜单",
+      "source_bytes": 17,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11108512
+      ]
+    },
+    {
+      "source": "Режим Бога: Выкл",
+      "zh": "上帝模式：关",
+      "source_bytes": 29,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11108640
+      ]
+    },
+    {
+      "source": "Файл Второй -РГ",
+      "zh": "文件2-英雄模式",
+      "source_bytes": 27,
+      "translation_bytes": 20,
+      "offsets_written": [
+        11108672
+      ]
+    },
+    {
+      "source": "Персонаж:  Зельда",
+      "zh": "角色：塞尔达",
+      "source_bytes": 31,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11108912
+      ]
+    },
+    {
+      "source": "Сохранить Игру",
+      "zh": "保存游戏",
+      "source_bytes": 27,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11109048
+      ]
+    },
+    {
+      "source": "Полный Экран: да",
+      "zh": "全屏：是",
+      "source_bytes": 29,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11109512
+      ]
+    },
+    {
+      "source": "Ремастера:  вкл",
+      "zh": "重制版：开",
+      "source_bytes": 27,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11109680
+      ]
+    },
+    {
+      "source": "Аспект: Широк",
+      "zh": "画面比例：宽屏",
+      "source_bytes": 24,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11109936
+      ]
+    },
+    {
+      "source": "Продолжить?",
+      "zh": "继续？",
+      "source_bytes": 21,
+      "translation_bytes": 9,
+      "offsets_written": [
+        11110296
+      ]
+    },
+    {
+      "source": "Беск. Вещи: Выкл",
+      "zh": "无限物品：关",
+      "source_bytes": 28,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11110320
+      ]
+    },
+    {
+      "source": "Ледяной Кристалл",
+      "zh": "冰之水晶",
+      "source_bytes": 31,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11110392
+      ]
+    },
+    {
+      "source": "Загрузить",
+      "zh": "加载",
+      "source_bytes": 18,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11110480
+      ]
+    },
+    {
+      "source": "Книга Корридая",
+      "zh": "科里代之书",
+      "source_bytes": 27,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11110528
+      ]
+    },
+    {
+      "source": "Файл Первый -РГ",
+      "zh": "文件1-英雄模式",
+      "source_bytes": 27,
+      "translation_bytes": 20,
+      "offsets_written": [
+        11110752
+      ]
+    },
+    {
+      "source": "Заперто!",
+      "zh": "已锁定！",
+      "source_bytes": 15,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11110808
+      ]
+    },
+    {
+      "source": "Отражения",
+      "zh": "倒影",
+      "source_bytes": 18,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11110920
+      ]
+    },
+    {
+      "source": "Аспект: 4:3",
+      "zh": "比例4:3",
+      "source_bytes": 17,
+      "translation_bytes": 9,
+      "offsets_written": [
+        11110976
+      ]
+    },
+    {
+      "source": "Файл Третий -РГ",
+      "zh": "文件3-英雄模式",
+      "source_bytes": 27,
+      "translation_bytes": 20,
+      "offsets_written": [
+        11111416
+      ]
+    },
+    {
+      "source": "Файл Третий",
+      "zh": "第三个文件",
+      "source_bytes": 21,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11111504
+      ]
+    },
+    {
+      "source": "Аспект: Оригинал",
+      "zh": "画面比例：原始",
+      "source_bytes": 30,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11111544
+      ]
+    },
+    {
+      "source": "Ягоды Захвата",
+      "zh": "抓钩浆果",
+      "source_bytes": 25,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11111608
+      ]
+    },
+    {
+      "source": "Крылатый Шлем",
+      "zh": "带翼头盔",
+      "source_bytes": 25,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11111696
+      ]
+    },
+    {
+      "source": "Опции",
+      "zh": "选项",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11111728
+      ]
+    },
+    {
+      "source": "Субтитры: Выкл",
+      "zh": "字幕：关",
+      "source_bytes": 26,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11111816
+      ]
+    },
+    {
+      "source": "Огненный Алмаз",
+      "zh": "火焰钻石",
+      "source_bytes": 27,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11111952
+      ]
+    },
+    {
+      "source": "Бонусы",
+      "zh": "奖励",
+      "source_bytes": 12,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11112296
+      ]
+    },
+    {
+      "source": "Новая Игра",
+      "zh": "新游戏",
+      "source_bytes": 19,
+      "translation_bytes": 9,
+      "offsets_written": [
+        11112328
+      ]
+    },
+    {
+      "source": "...в яблочко...",
+      "zh": "正中靶心",
+      "source_bytes": 23,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11113680
+      ]
+    },
+    {
+      "source": "Господи!",
+      "zh": "我的天！",
+      "source_bytes": 15,
+      "translation_bytes": 12,
+      "offsets_written": [
+        11113704
+      ]
+    },
+    {
+      "source": "(шипение) (вопли)",
+      "zh": "（嘶嘶声）（哀嚎）",
+      "source_bytes": 29,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11113720
+      ]
+    },
+    {
+      "source": "Теперь тебе не жить!",
+      "zh": "你活不成了！",
+      "source_bytes": 36,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11114064
+      ]
+    },
+    {
+      "source": "Линк, сражайся до могилы,",
+      "zh": "林克，战斗到死，",
+      "source_bytes": 45,
+      "translation_bytes": 24,
+      "offsets_written": [
+        11117576
+      ]
+    },
+    {
+      "source": "Ой, спасибо!",
+      "zh": "哦，谢谢！",
+      "source_bytes": 21,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11117624
+      ]
+    },
+    {
+      "source": "чтоб в перчатку те впитались;",
+      "zh": "让它们浸进手套；",
+      "source_bytes": 53,
+      "translation_bytes": 24,
+      "offsets_written": [
+        11117648
+      ]
+    },
+    {
+      "source": "коль в руке Перчатка Силы!",
+      "zh": "因为手里的是力量手套！",
+      "source_bytes": 47,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11117704
+      ]
+    },
+    {
+      "source": "Ягоды в котле взболтаем,",
+      "zh": "把浆果在锅里搅匀，",
+      "source_bytes": 44,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11117752
+      ]
+    },
+    {
+      "source": "(народная музыка) Боже, ну и скука.",
+      "zh": "（民乐）天啊，这里真无聊。",
+      "source_bytes": 61,
+      "translation_bytes": 39,
+      "offsets_written": [
+        11122792
+      ]
+    },
+    {
+      "source": "Лишь бы Ганон чего не натворил!",
+      "zh": "只希望加农别搞出什么事！",
+      "source_bytes": 56,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11122856
+      ]
+    },
+    {
+      "source": "Хорошо, сейчас соберусь...",
+      "zh": "好，我现在就准备……",
+      "source_bytes": 46,
+      "translation_bytes": 30,
+      "offsets_written": [
+        11122920
+      ]
+    },
+    {
+      "source": "Хм... Чем можем помочь?",
+      "zh": "嗯……我们能帮什么忙？",
+      "source_bytes": 39,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11122968
+      ]
+    },
+    {
+      "source": "Это Лики Зла. Тебе предстоит покорить каждый!",
+      "zh": "这就是邪恶之脸。你必须逐一征服！",
+      "source_bytes": 82,
+      "translation_bytes": 48,
+      "offsets_written": [
+        11123008
+      ]
+    },
+    {
+      "source": "В таком случае лучше поспешить!",
+      "zh": "那我最好赶紧出发！",
+      "source_bytes": 57,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11123096
+      ]
+    },
+    {
+      "source": "Сквдаллах! Мы отбываем!",
+      "zh": "斯夸达拉！我们出发！",
+      "source_bytes": 42,
+      "translation_bytes": 30,
+      "offsets_written": [
+        11123160
+      ]
+    },
+    {
+      "source": "Да иди ты с такими шутками.",
+      "zh": "你少开这种玩笑。",
+      "source_bytes": 48,
+      "translation_bytes": 24,
+      "offsets_written": [
+        11123208
+      ]
+    },
+    {
+      "source": "У нас нет времени...Достаточно и меча.",
+      "zh": "没时间了……有剑就够了。",
+      "source_bytes": 67,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11123264
+      ]
+    },
+    {
+      "source": "Тогда держи карту! Куда отправишься первым?",
+      "zh": "那就拿着地图！你先去哪儿？",
+      "source_bytes": 79,
+      "translation_bytes": 39,
+      "offsets_written": [
+        11123344
+      ]
+    },
+    {
+      "source": "(звуки ковра-самолета)",
+      "zh": "（飞毯声）",
+      "source_bytes": 40,
+      "translation_bytes": 15,
+      "offsets_written": [
+        11123424
+      ]
+    },
+    {
+      "source": "Вау... Это еще что за страшилища?",
+      "zh": "哇……那些怪物是什么？",
+      "source_bytes": 57,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11123472
+      ]
+    },
+    {
+      "source": "Ну, как насчет поцелуйчика на дорожку?",
+      "zh": "路上来个吻怎么样？",
+      "source_bytes": 69,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11123536
+      ]
+    },
+    {
+      "source": "Ваше Высочество, Ганон и его слуги захватили весь остров Корридай!",
+      "zh": "陛下，加农和他的爪牙占领了整个科里代岛！",
+      "source_bytes": 121,
+      "translation_bytes": 60,
+      "offsets_written": [
+        11123648
+      ]
+    },
+    {
+      "source": "Мальчик мой, к такому миру должен стремиться каждый воин!",
+      "zh": "孩子，这种和平是每个战士都应追求的！",
+      "source_bytes": 104,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11123776
+      ]
+    },
+    {
+      "source": "'Только Линк может победить Ганона' - так гласит древнее пророчество!.'",
+      "zh": "“只有林克能打败加农”——古老预言如此说道！",
+      "source_bytes": 127,
+      "translation_bytes": 66,
+      "offsets_written": [
+        11123888
+      ]
+    },
+    {
+      "source": "Как избавишься от Ганона - обязательно сходим на рыбалку!",
+      "zh": "等你解决加农，我们就能回去钓鱼了！",
+      "source_bytes": 104,
+      "translation_bytes": 51,
+      "offsets_written": [
+        11130384
+      ]
+    },
+    {
+      "source": "Продолжай в том же духе, у тебя хорошо получается.",
+      "zh": "继续前进，你做得很好。",
+      "source_bytes": 90,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11130496
+      ]
+    },
+    {
+      "source": "(хлоп) ОЙ! (Взрыв)",
+      "zh": "（啪）哦！（爆炸）",
+      "source_bytes": 29,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11130664
+      ]
+    },
+    {
+      "source": "Посмотри что случилось!",
+      "zh": "看看发生了什么！",
+      "source_bytes": 43,
+      "translation_bytes": 24,
+      "offsets_written": [
+        11135664
+      ]
+    },
+    {
+      "source": "когда мир во власти Никса,",
+      "zh": "当世界被尼克斯支配时，",
+      "source_bytes": 47,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11135712
+      ]
+    },
+    {
+      "source": "В час кошмарный темной ночи,",
+      "zh": "在黑夜的噩梦时刻，",
+      "source_bytes": 51,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11135760
+      ]
+    },
+    {
+      "source": "колдовством Принцессу Зельду,",
+      "zh": "我将用魔法夺走塞尔达公主，",
+      "source_bytes": 55,
+      "translation_bytes": 39,
+      "offsets_written": [
+        11135816
+      ]
+    },
+    {
+      "source": "унесу в свою темницу!",
+      "zh": "把她带进我的牢房！",
+      "source_bytes": 38,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11135872
+      ]
+    },
+    {
+      "source": "Поздравляю, ты стал героем! Теперь ты можешь поиграть за Зельду и Харкиниана, доступных в Меню Бонусов! Интересно, что произойдет если король спасет сам себя?...                                           Нажмите кнопку прыжка чтобы прололжить.",
+      "zh": "恭喜，你成为了英雄！现在可以在奖励菜单中扮演塞尔达和哈基尼安了！不知道国王救出自己会怎样？……按跳跃键继续。",
+      "source_bytes": 406,
+      "translation_bytes": 162,
+      "offsets_written": [
+        11139920
+      ]
+    },
+    {
+      "source": "Вау! Да о такой крутизне могут только мечтать простые смертные! Теперь вам доступны Режим Бога и Бесконечные Предметы. Больше наград нет. Спасибо что прошел игру до конца, мальчик мой!                                  Нажмите кнопку прыжка чтобы прололжить.",
+      "zh": "哇！凡人只能梦想这样的强大！现在解锁上帝模式和无限物品。没有更多奖励了。谢谢你通关到最后，孩子！按跳跃键继续。",
+      "source_bytes": 441,
+      "translation_bytes": 165,
+      "offsets_written": [
+        11142240
+      ]
+    },
+    {
+      "source": "Открыт Режим Героя! Этот сложный режим, доступный при выборе 'Новой игры', удваивает силу врагов и убирает возможность использовать флягу. Может вам стоит пройти игру заново в Режиме Героя - кто знает, может что-то произойдет?                                  Нажмите кнопку прыжка чтобы прололжить.",
+      "zh": "英雄模式已解锁！这个可在“新游戏”中选择的困难模式会让敌人力量翻倍，并禁用水壶。也许你该用英雄模式重玩一次——谁知道会发生什么？按跳跃键继续。",
+      "source_bytes": 516,
+      "translation_bytes": 213,
+      "offsets_written": [
+        11144096
+      ]
+    },
+    {
+      "source": "Почувствуй пламя войны! (пылающий огонь)",
+      "zh": "感受战争的烈焰！（火焰燃烧）",
+      "source_bytes": 73,
+      "translation_bytes": 42,
+      "offsets_written": [
+        11145696
+      ]
+    },
+    {
+      "source": "Ты же мой хорошенький...! (целует Линка)",
+      "zh": "你真是我的小可爱……！（亲吻林克）",
+      "source_bytes": 69,
+      "translation_bytes": 51,
+      "offsets_written": [
+        11147728
+      ]
+    },
+    {
+      "source": "(хлоп) Вот, держи. Маловато, конечно, но воду держать будет.",
+      "zh": "（啪）来，拿着。虽然不多，但能装水。",
+      "source_bytes": 105,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11147872
+      ]
+    },
+    {
+      "source": "Мне его подарил муж. Он уже давно не человек... Ой, точно!",
+      "zh": "这是我丈夫送我的。他早就不是人了……哦，对了！",
+      "source_bytes": 100,
+      "translation_bytes": 69,
+      "offsets_written": [
+        11147984
+      ]
+    },
+    {
+      "source": "ГОСПОДИ!! (вновь замерзает)",
+      "zh": "我的天哪！！（再次冻结）",
+      "source_bytes": 48,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11157136
+      ]
+    },
+    {
+      "source": "Вот, держи Живой Воды.",
+      "zh": "来，喝点生命之水。",
+      "source_bytes": 39,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11157192
+      ]
+    },
+    {
+      "source": "Пей на здоровье!",
+      "zh": "喝吧，保重！",
+      "source_bytes": 29,
+      "translation_bytes": 18,
+      "offsets_written": [
+        11157232
+      ]
+    },
+    {
+      "source": "(пьет)",
+      "zh": "饮水",
+      "source_bytes": 10,
+      "translation_bytes": 6,
+      "offsets_written": [
+        11157264
+      ]
+    },
+    {
+      "source": "(хрюкает) Знаешь что я делаю с теми, у кого не осталось рубинов?",
+      "zh": "（哼哼）知道我怎么对付那些没有红宝石的人吗？",
+      "source_bytes": 113,
+      "translation_bytes": 66,
+      "offsets_written": [
+        11160048
+      ]
+    },
+    {
+      "source": "(звуки гамма-излучения)",
+      "zh": "（伽马射线声）",
+      "source_bytes": 42,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11160168
+      ]
+    },
+    {
+      "source": "Видал как Арлекин разводит корридайцев?",
+      "zh": "看哈勒昆怎么戏弄科里代人？",
+      "source_bytes": 73,
+      "translation_bytes": 39,
+      "offsets_written": [
+        11160256
+      ]
+    },
+    {
+      "source": "(синтезаторный гул) ПРОИГРАЛ! (тяжелые всхлипы)",
+      "zh": "（合成器嗡鸣）输了！（沉重抽泣）",
+      "source_bytes": 85,
+      "translation_bytes": 48,
+      "offsets_written": [
+        11160336
+      ]
+    },
+    {
+      "source": "С ГЛАЗ ДОЛОЙ! (хрюкает)",
+      "zh": "滚开！（哼哼）",
+      "source_bytes": 40,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11160424
+      ]
+    },
+    {
+      "source": "(хрюкает) Заставляю работать на себя! (хрюкает)",
+      "zh": "让他为我干活！",
+      "source_bytes": 84,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11160656
+      ]
+    },
+    {
+      "source": "Возвращайся когда будешь, ММММММ, богаче!",
+      "zh": "等你变得，嗯嗯嗯嗯，更有钱了再回来！",
+      "source_bytes": 75,
+      "translation_bytes": 54,
+      "offsets_written": [
+        11166032
+      ]
+    },
+    {
+      "source": "Прости, Линк, кредит я не даю.",
+      "zh": "抱歉，林克，我不赊账。",
+      "source_bytes": 52,
+      "translation_bytes": 33,
+      "offsets_written": [
+        11166112
+      ]
+    },
+    {
+      "source": "Высвободи меня из цепей! Эти Арпагосы мне скоро все мозги заклюют.",
+      "zh": "把我从锁链里解放出来！这些阿帕戈快把我的脑子啄疯了。",
+      "source_bytes": 120,
+      "translation_bytes": 78,
+      "offsets_written": [
+        11179712
+      ]
+    },
+    {
+      "source": "Линк, прошу тебя.",
+      "zh": "林克，求你了。",
+      "source_bytes": 30,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11179840
+      ]
+    },
+    {
+      "source": "покори ты Крепость Центрум,",
+      "zh": "征服中央要塞，",
+      "source_bytes": 50,
+      "translation_bytes": 21,
+      "offsets_written": [
+        11181384
+      ]
+    },
+    {
+      "source": "Добудь его мне. Свободен! (исчезает)",
+      "zh": "把它拿给我。自由了！（消失）",
+      "source_bytes": 64,
+      "translation_bytes": 42,
+      "offsets_written": [
+        11181440
+      ]
+    },
+    {
+      "source": "Прежде чем сражаться с Ганоном,",
+      "zh": "在与加农战斗之前，",
+      "source_bytes": 57,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11181512
+      ]
+    },
+    {
+      "source": "там хранится Сокровище Смерти.",
+      "zh": "那里藏着死亡之宝。",
+      "source_bytes": 56,
+      "translation_bytes": 27,
+      "offsets_written": [
+        11181576
+      ]
+    },
+    {
+      "source": "Смотри и бойся... Горону!",
+      "zh": "看着并害怕吧……戈罗努！",
+      "source_bytes": 43,
+      "translation_bytes": 36,
+      "offsets_written": [
+        11188888
+      ]
+    },
+    {
+      "source": "Живцы сами глотки себе не перережут! (смех)",
+      "zh": "活人不会自己割断喉咙！（笑）",
+      "source_bytes": 77,
+      "translation_bytes": 42,
+      "offsets_written": [
+        11188944
+      ]
+    },
+    {
+      "source": "Вставайте, лентяи! (грохот костей)",
+      "zh": "都起来，懒骨头！（骨头隆隆声）",
+      "source_bytes": 61,
+      "translation_bytes": 45,
+      "offsets_written": [
+        11189024
+      ]
+    },
+    {
+      "source": "Не хочешь - умри!",
+      "zh": "不想？那就去死！",
+      "source_bytes": 29,
+      "translation_bytes": 24,
+      "offsets_written": [
+        11192352
+      ]
+    },
+    {
+      "source": "Примкни ко мне, и я сделаю твой дворец ВЕЛИЧАЙШИМ из всех!",
+      "zh": "加入我吧，我会让你的宫殿成为所有宫殿中最伟大的！",
+      "source_bytes": 104,
+      "translation_bytes": 72,
+      "offsets_written": [
+        11192384
+      ]
+    }
+  ]
+}

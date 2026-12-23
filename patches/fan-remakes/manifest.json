@@ -1,0 +1,166 @@
+{
+  "patches": [
+    {
+      "game": "FOER v1.4.2",
+      "file": "FOER.exe",
+      "patch": "FOER_v1.4.2_zh-CN_exe.xdelta",
+      "base_size": 13470720,
+      "base_sha256": "e5fb340865a99d0ca8326fc1d3af9275478072bcfc6713521528fec965a1cf50",
+      "target_size": 13470720,
+      "target_sha256": "6f41f75dff2dd17c94f3ec5a01d16035bf842e4a5f3e88ff3c494cfd2a7815ad",
+      "patch_size": 11151,
+      "patch_sha256": "b76ee24717641df2839beddc5c67e16c64b58042bf8cc6e52b09dc343ca12981"
+    },
+    {
+      "game": "FOER v1.4.2",
+      "file": "data.win",
+      "patch": "FOER_v1.4.2_zh-CN_data_win.xdelta",
+      "base_size": 20301868,
+      "base_sha256": "a3bd7f00ad1fa1c26869a8b82036e50bbda8154c8248080fcddd29155e81ea42",
+      "target_size": 20450908,
+      "target_sha256": "7efe42e91c44cc8a41ccfd52df9a58dae8b61683383441fdad4875b0957e71ae",
+      "patch_size": 222176,
+      "patch_sha256": "249c1603c895a4959bc5c6735ec51a47a82432ba1d78069a180b292ec5fcb046"
+    },
+    {
+      "game": "WOGR v1.4.2",
+      "file": "WOGR.exe",
+      "patch": "WOGR_v1.4.2_zh-CN_exe.xdelta",
+      "base_size": 13646336,
+      "base_sha256": "cb1bc820374338710922e8cf6ca784a31a0ed3dedfc7b3b5cf7827e943601bae",
+      "target_size": 13646336,
+      "target_sha256": "79dc2d5352412da7d4181d74b880983e75213f8cb0377bd020003f647f2ea74b",
+      "patch_size": 10830,
+      "patch_sha256": "5a088086448c1707c3e7f3f6f7e4f422387c373c1d7f0882c57b2ec864ecb5ce"
+    },
+    {
+      "game": "WOGR v1.4.2",
+      "file": "data.win",
+      "patch": "WOGR_v1.4.2_zh-CN_data_win.xdelta",
+      "base_size": 18948116,
+      "base_sha256": "0733567f2065985d48dcc40b3dca71ac5e6f7bcc695b38878c4d547c7a18c9ed",
+      "target_size": 19092580,
+      "target_sha256": "06605cbb04e449a259f3151c9d12c91f7ac1638972023679d8b8afefc023d2bb",
+      "patch_size": 229357,
+      "patch_sha256": "94ff2f703d8215ba628eb823181cabb06019eae179194242cefac34284cf5f76"
+    },
+    {
+      "game": "ZeldasAdventure v0.1.4",
+      "file": "data.win",
+      "patch": "ZAR_v0.1.4_zh-CN_data_win.xdelta",
+      "base_size": 98234988,
+      "base_sha256": "7a924cf9bec27abc421fcd0076c3baa0fd8abbed70f54f35c1b3d24e1140d3ea",
+      "target_size": 100495340,
+      "target_sha256": "c3545bc15a2b92a63959a95db8ec4f937332b1df10fbbe8f741dad2faeb1ca23",
+      "patch_size": 2021306,
+      "patch_sha256": "8a4f5cdcbdaa2d70bd57d6668e1f0618a89290a87409ac3858cb5e55c3517727"
+    }
+  ],
+  "zar_localization_files": [
+    {
+      "relpath": "AvailableLanguages.json",
+      "size": 3133,
+      "sha256": "70b974d7f970bdd9dda0877ec7ff0d22857903c4db36e9eb20ad26e233622bf5"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfFindo/ForestOfFindo_02_Below.png",
+      "size": 276597,
+      "sha256": "4b6378bf26cfc57f60b04c440d3c77d4adc2cf9ac12b36097b39822aaf3321f0"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfOgham/ForestOfOgham_03_Below.png",
+      "size": 271551,
+      "sha256": "30a5ba852c5a52a3fb298293c173e8d4b18b3fb99950ed9ad9713e3b377b8ca4"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_10_Above.png",
+      "size": 99431,
+      "sha256": "c361eceaf7278f2b0ccf3952b2a15ae5ec76491942082a272b579f309427d91f"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_10_Below.png",
+      "size": 270837,
+      "sha256": "c8511a040a95ade1e2c8f19d12c9bf75bd5fcd402ae465a7165946f49124782d"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_17_Above.png",
+      "size": 254634,
+      "sha256": "01a1aee15a4815525e82fc40e2b228bc6f5a6365f4f9c9a48415740a4530b8c4"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_17_Below.png",
+      "size": 270001,
+      "sha256": "192517897cfeabfd6e670d67d31e144143f5c3d3badf4085176cfe63f93bc980"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_18_Below.png",
+      "size": 271953,
+      "sha256": "eafd992cc4c4df1993941f5e49cb4599b1133dbe8c71b280987428f7045bf054"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_31_Above.png",
+      "size": 89584,
+      "sha256": "82e3c1ca64a568517405db43c0555a86f5dfaf09e8ae27645c9f8ed5e23a8c3c"
+    },
+    {
+      "relpath": "SpritesCN/Maps/ForestOfTorian/ForestOfTorian_31_Below.png",
+      "size": 270041,
+      "sha256": "99dc124d28433cd81e181b667310de925d611ba04f0ecdbfb42c3a8fb359f714"
+    },
+    {
+      "relpath": "SpritesCN/Maps/MeadowOfSkotness/MeadowOfSkotness_10_Below.png",
+      "size": 266774,
+      "sha256": "24890626e47777b614e56c0d6f7a82a805aef84f0af2c837ffeeebbb4347e5a5"
+    },
+    {
+      "relpath": "SpritesCN/Maps/PlainOfAndor/PlainOfAndor_15_Above.png",
+      "size": 4502,
+      "sha256": "9f69dd591c3e50c0c09dcaf376e75aaccfa5f0886dee26fcc3988704dcb6da0f"
+    },
+    {
+      "relpath": "SpritesCN/Maps/PlainOfAndor/PlainOfAndor_15_Below.png",
+      "size": 261267,
+      "sha256": "8ab91678aac6b53f8543136d0888eee11ef80b43d4e8f3fd78d29b76c7f9c967"
+    },
+    {
+      "relpath": "SpritesCN/Maps/PlainOfDonora/PlainOfDonora_03_Above.png",
+      "size": 22543,
+      "sha256": "077c61d61dbcd09be14b39280108106648fc4c2f07f37240eb76685a67c68fd7"
+    },
+    {
+      "relpath": "SpritesCN/Maps/PlainOfDonora/PlainOfDonora_03_Below.png",
+      "size": 242745,
+      "sha256": "c7d2c495da4cdbfa554555ea2899860384c6a45777051d6bcbdef6f6c4de5e6d"
+    },
+    {
+      "relpath": "SpritesCN/Sprites/Sprite_Inventory_Spells.png",
+      "size": 22191,
+      "sha256": "d9c626dde7cb5a6cc9e27bc61196a33e3bd291b152ab9d077caf6cbfccb0d826"
+    },
+    {
+      "relpath": "SpritesCN/Sprites/Sprite_Inventory_Treasure.png",
+      "size": 50067,
+      "sha256": "24f5f80e8ba22ab9c6ddec3c06605aa74aa17d27d0bb41378967d5be5fc730fe"
+    },
+    {
+      "relpath": "SpritesCN/Sprites/Sprite_Pickup_NoiseSpell.png",
+      "size": 1360,
+      "sha256": "993b76c1f8a2a208a62936ebd4c87ba7e148132d39d60305bc9dab12040dcadf"
+    },
+    {
+      "relpath": "SpritesCN/Sprites/Sprite_Pickup_SpellOfCalm.png",
+      "size": 1241,
+      "sha256": "f2b973f2547a8f7ec1c62487acc19055b64f270050b445a61a4860c6b34ced47"
+    },
+    {
+      "relpath": "SpritesCN/Sprites/Sprite_Pickup_Ticket.png",
+      "size": 1283,
+      "sha256": "fbe1e64fca9098a884bb32e0bf83c41b6b36a889ca75728ebfd71ddbcfb06fa8"
+    },
+    {
+      "relpath": "StringsCN.json",
+      "size": 38241,
+      "sha256": "92ab7e3c7c5151e788f1fcb555f9d6a6aaf327c10d947393ea4fe2067b77c512"
+    }
+  ]
+}

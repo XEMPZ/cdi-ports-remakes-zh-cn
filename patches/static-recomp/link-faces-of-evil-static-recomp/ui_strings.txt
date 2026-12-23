@@ -1,0 +1,35 @@
+# Link: The Faces of Evil — UI 字符串中英映射表 (UTF-8, Tab 分隔: 英文\t中文)
+The Faces Of Evil	邪恶之面
+Game Menu	游戏菜单
+Start Game	开始游戏
+Load Game	读取进度
+Save Game	保存进度
+New Game	新游戏
+End Game	结束游戏
+Continue Game	继续游戏
+Help	帮助
+Yes	是
+No	否
+Cancel	取消
+Save Before End?	结束前是否保存？
+Start New Game?	开始新游戏？
+Not Enough Memory to	存储空间不足，无法
+Game One	存档一
+Game Two	存档二
+Game Three	存档三
+Please Clean	请清洁
+Your Disc	你的光盘
+Continue?	是否继续？
+Locked	已锁定
+Rubies	卢比
+Bombs	炸弹
+Ropes	绳子
+Oil	灯油
+Lantern	灯笼
+Lamp	油灯
+Sword	宝剑
+Shield	盾牌
+Bread	面包
+Water of Life	生命之水
+Heart	心
+Hearts	生命值

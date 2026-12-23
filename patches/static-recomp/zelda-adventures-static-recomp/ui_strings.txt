@@ -1,0 +1,9 @@
+# Zelda's Adventure — UI 字符串中英映射表 (UTF-8, Tab 分隔: 英文\t中文)
+ZELDA	塞尔达
+EMPTY	空存档
+PLAY	开始
+CREATE	新建
+DELETE	删除
+HOW TO PLAY	操作说明
+Exit	退出
+Zelda Saves	塞尔达存档

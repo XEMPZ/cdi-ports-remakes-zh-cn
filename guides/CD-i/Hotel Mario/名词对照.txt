@@ -1,0 +1,46 @@
+Hotel Mario	马里奥宾馆
+Klub Koopa Resort	酷霸王度假村
+Mario	马里奥
+Luigi	路易吉
+Princess Toadstool	碧琪公主（原名 Toadstool 公主）
+Bowser	酷霸王
+Koopalings	库巴七人众
+Morton's Wood Door Hysteria Hotel	莫顿木门狂躁酒店
+Roy's HardBrick Hotel	罗伊硬砖酒店
+Larry's Chillton Hotel	拉里寒顿酒店
+Lemmy's High-ate Regency Hotel	莱米高空丽晶酒店
+Ludwig's Thump Castle Hotel	路德维格重锤城堡酒店
+Wendy's Blitz Snarlton Hotel	温蒂闪耀咆哮酒店
+Bowser's Seizures Palace Hotel	酷霸王皇宫酒店
+Morton's Tree House o' Pain	莫顿痛苦树屋
+Roy's Rowdy Rooftop	罗伊喧闹屋顶
+Larry's Scary Lair	拉里阴森巢穴
+Lemmy's Sky-Hideout	莱米天空藏身处
+Ludwig's Frantic Lab	路德维格疯狂实验室
+Wendy's Sweet Suite	温蒂甜蜜套房
+Bowser's Barbecue Room	酷霸王烧烤室
+Coin	金币
+Super Mushroom	超级蘑菇
+Fire Flower	火之花
+Toad	奇诺比奥（1-UP）
+Star Man	无敌星
+Bellhop Goomba	门童栗宝宝
+Buzzy Beetle	钢盔虫
+Boo Buddy	害羞幽灵
+Big Boo	大害羞幽灵
+Banzai Bill	大炮弹刺客
+Evil coin	邪恶金币
+Cloud	遮挡云
+1 PLAYER	单人游戏
+2 PLAYER	双人游戏
+HI SCORES	最高分
+DEMO	演示
+PLAYER 1	玩家 1
+NEW	新游戏
+RESTORE	读取存档
+STAGE COMPLETED	关卡完成
+TIME UP	时间到
+ALL DOORS OPEN	所有房门已开启
+CONTINUE?	是否继续？
+SAVE HI SCORE	保存最高分
+SAVED GAMES	已存进度

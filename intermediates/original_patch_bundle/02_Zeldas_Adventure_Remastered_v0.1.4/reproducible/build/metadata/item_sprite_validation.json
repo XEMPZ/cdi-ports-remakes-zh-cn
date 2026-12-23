@@ -1,0 +1,157 @@
+{
+  "project": "Zelda's Adventure Remastered v0.1.4",
+  "source_policy": "PSD and English release inputs read-only; output only in build/ZAR_CN",
+  "labels": [
+    {
+      "text": "静",
+      "meaning": "平静咒",
+      "box": [
+        107,
+        9,
+        120,
+        22
+      ],
+      "font_px": 10,
+      "rgb": [
+        102,
+        16,
+        16
+      ]
+    },
+    {
+      "text": "声",
+      "meaning": "声响咒语",
+      "box": [
+        427,
+        8,
+        437,
+        22
+      ],
+      "font_px": 10,
+      "rgb": [
+        145,
+        23,
+        16
+      ]
+    },
+    {
+      "text": "入场券",
+      "meaning": "Admit Ticket",
+      "box": [
+        35,
+        11,
+        61,
+        19
+      ],
+      "font_px": 7,
+      "rgb": [
+        138,
+        71,
+        47
+      ]
+    }
+  ],
+  "pickup_matches": [
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Pickup_SpellOfCalm.png",
+      "atlas": "Sprite_Inventory_Spells.png",
+      "cell_index": 3,
+      "english_pickup_matches_english_atlas_tile_pixel_exact": true
+    },
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Pickup_NoiseSpell.png",
+      "atlas": "Sprite_Inventory_Spells.png",
+      "cell_index": 13,
+      "english_pickup_matches_english_atlas_tile_pixel_exact": true
+    },
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Pickup_Ticket.png",
+      "atlas": "Sprite_Inventory_Treasure.png",
+      "cell_index": 1,
+      "english_pickup_matches_english_atlas_tile_pixel_exact": true
+    }
+  ],
+  "assets": [
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Inventory_Spells.png",
+      "size": [
+        768,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        1,
+        0,
+        768,
+        32
+      ],
+      "bytes": 22191,
+      "sha256": "d9c626dde7cb5a6cc9e27bc61196a33e3bd291b152ab9d077caf6cbfccb0d826"
+    },
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Inventory_Treasure.png",
+      "size": [
+        1632,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        1,
+        0,
+        1630,
+        32
+      ],
+      "bytes": 50067,
+      "sha256": "24f5f80e8ba22ab9c6ddec3c06605aa74aa17d27d0bb41378967d5be5fc730fe"
+    },
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Pickup_SpellOfCalm.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        2,
+        7,
+        31,
+        26
+      ],
+      "bytes": 1241,
+      "sha256": "f2b973f2547a8f7ec1c62487acc19055b64f270050b445a61a4860c6b34ced47"
+    },
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Pickup_NoiseSpell.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        1,
+        6,
+        32,
+        26
+      ],
+      "bytes": 1360,
+      "sha256": "993b76c1f8a2a208a62936ebd4c87ba7e148132d39d60305bc9dab12040dcadf"
+    },
+    {
+      "file": "build/ZAR_CN/Localization/SpritesCN/Sprites/Sprite_Pickup_Ticket.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "alpha_bbox": [
+        1,
+        8,
+        32,
+        24
+      ],
+      "bytes": 1283,
+      "sha256": "fbe1e64fca9098a884bb32e0bf83c41b6b36a889ca75728ebfd71ddbcfb06fa8"
+    }
+  ],
+  "all_outputs_nonempty_with_alpha_and_expected_dimensions": true
+}

@@ -1,0 +1,2530 @@
+{
+  "game": "WOGR",
+  "exe_name": "WOGR.exe",
+  "source_exe": "/workspace/FOER_WOGR_CN/build/WOGR_v1.4.2_CN/WOGR.exe",
+  "source_bytes": 13646336,
+  "records": [
+    {
+      "text": "Б В Е П З О С Э",
+      "utf8_bytes": 23,
+      "characters": 15,
+      "cyrillic_characters": 8,
+      "offsets": [
+        10821704
+      ]
+    },
+    {
+      "text": "Б В Е Ш З О С Э",
+      "utf8_bytes": 23,
+      "characters": 15,
+      "cyrillic_characters": 8,
+      "offsets": [
+        10821728
+      ]
+    },
+    {
+      "text": "х п н ш е з о с",
+      "utf8_bytes": 23,
+      "characters": 15,
+      "cyrillic_characters": 8,
+      "offsets": [
+        10821752
+      ]
+    },
+    {
+      "text": "И Пыльцу Фей!",
+      "utf8_bytes": 23,
+      "characters": 13,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11064784
+      ]
+    },
+    {
+      "text": "И все благодаря тебе!",
+      "utf8_bytes": 38,
+      "characters": 21,
+      "cyrillic_characters": 17,
+      "offsets": [
+        11064808
+      ]
+    },
+    {
+      "text": "Держи Сердце Жизни!",
+      "utf8_bytes": 35,
+      "characters": 19,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11064848
+      ]
+    },
+    {
+      "text": "Мы свободны!",
+      "utf8_bytes": 22,
+      "characters": 12,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11064888
+      ]
+    },
+    {
+      "text": "Держи живой воды на дорожку!",
+      "utf8_bytes": 51,
+      "characters": 28,
+      "cyrillic_characters": 23,
+      "offsets": [
+        11064912,
+        11119608
+      ]
+    },
+    {
+      "text": "[электронные звуки возвращения обратно]",
+      "utf8_bytes": 73,
+      "characters": 39,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11067040
+      ]
+    },
+    {
+      "text": "[электронные звуки передвижения за кадром]",
+      "utf8_bytes": 78,
+      "characters": 42,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11067120
+      ]
+    },
+    {
+      "text": "Прелесть, не правда ли? Принеси мне Пыльцу Фей и я сделаю из нее плащ-невидимку!",
+      "utf8_bytes": 143,
+      "characters": 80,
+      "cyrillic_characters": 63,
+      "offsets": [
+        11067200,
+        11272320
+      ]
+    },
+    {
+      "text": "[открывает и закрывает шкаф]",
+      "utf8_bytes": 51,
+      "characters": 28,
+      "cyrillic_characters": 23,
+      "offsets": [
+        11067344
+      ]
+    },
+    {
+      "text": "Привет, дорогуша! Ой, минутку...",
+      "utf8_bytes": 55,
+      "characters": 32,
+      "cyrillic_characters": 23,
+      "offsets": [
+        11067400
+      ]
+    },
+    {
+      "text": "Нет ли у вас при себе перьев Арпагоса?",
+      "utf8_bytes": 68,
+      "characters": 38,
+      "cyrillic_characters": 30,
+      "offsets": [
+        11067856,
+        11224720
+      ]
+    },
+    {
+      "text": "Приветствую вас, принцесса Зельда!",
+      "utf8_bytes": 63,
+      "characters": 34,
+      "cyrillic_characters": 29,
+      "offsets": [
+        11067968,
+        11224928
+      ]
+    },
+    {
+      "text": "ПОДЧИНИТЕ ЖЕ ЕЕ ПЕРВОЙ!",
+      "utf8_bytes": 42,
+      "characters": 23,
+      "cyrillic_characters": 19,
+      "offsets": [
+        11069448
+      ]
+    },
+    {
+      "text": "...ЧТОБЫ ПОДЧИНИТЬ СЕБЕ ЖИВЫХ!",
+      "utf8_bytes": 53,
+      "characters": 30,
+      "cyrillic_characters": 23,
+      "offsets": [
+        11069496
+      ]
+    },
+    {
+      "text": "МЕРТВЕЦЫ ДОЛЖНЫ ВОССТАТЬ...[Устрашающая органная музыка]",
+      "utf8_bytes": 103,
+      "characters": 56,
+      "cyrillic_characters": 47,
+      "offsets": [
+        11069552
+      ]
+    },
+    {
+      "text": "Эти поганые Моблины сожрали весь урожай!",
+      "utf8_bytes": 74,
+      "characters": 40,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11079296
+      ]
+    },
+    {
+      "text": "Я бы за яйцо Арпагоса сейчас что угодно отдала!",
+      "utf8_bytes": 85,
+      "characters": 47,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11079376
+      ]
+    },
+    {
+      "text": "[звуки опускающейся тьмы]",
+      "utf8_bytes": 46,
+      "characters": 25,
+      "cyrillic_characters": 21,
+      "offsets": [
+        11088304
+      ]
+    },
+    {
+      "text": "Опустим же мрак!",
+      "utf8_bytes": 29,
+      "characters": 16,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11088352
+      ]
+    },
+    {
+      "text": "Теперь все хорошее во власти зла!",
+      "utf8_bytes": 60,
+      "characters": 33,
+      "cyrillic_characters": 27,
+      "offsets": [
+        11088384
+      ]
+    },
+    {
+      "text": "Мы заморозили жизни фонтан!",
+      "utf8_bytes": 50,
+      "characters": 27,
+      "cyrillic_characters": 23,
+      "offsets": [
+        11088448
+      ]
+    },
+    {
+      "text": "Наше зло... РАЗРУШЕНО!",
+      "utf8_bytes": 38,
+      "characters": 22,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11088840
+      ]
+    },
+    {
+      "text": "НЕЕЕЕЕТ! АААААААА! [Трех Ведьм сдувает прочь]",
+      "utf8_bytes": 81,
+      "characters": 45,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11088880
+      ]
+    },
+    {
+      "text": "[зеркало разбивается вдребезги]",
+      "utf8_bytes": 58,
+      "characters": 31,
+      "cyrillic_characters": 27,
+      "offsets": [
+        11093736
+      ]
+    },
+    {
+      "text": "[шумный, веселый, радостный смех]",
+      "utf8_bytes": 59,
+      "characters": 33,
+      "cyrillic_characters": 26,
+      "offsets": [
+        11093800
+      ]
+    },
+    {
+      "text": "Тогда и поговорим о пощаде! Уберите его с глаз моих долой!",
+      "utf8_bytes": 104,
+      "characters": 58,
+      "cyrillic_characters": 46,
+      "offsets": [
+        11093872
+      ]
+    },
+    {
+      "text": "Вот как только ты отмоешь все полы в Хайруле,",
+      "utf8_bytes": 81,
+      "characters": 45,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11093984
+      ]
+    },
+    {
+      "text": "Ой, да без него даже лучше!",
+      "utf8_bytes": 47,
+      "characters": 27,
+      "cyrillic_characters": 20,
+      "offsets": [
+        11094072
+      ]
+    },
+    {
+      "text": "Я обязан тебе жизнью!",
+      "utf8_bytes": 38,
+      "characters": 21,
+      "cyrillic_characters": 17,
+      "offsets": [
+        11094120
+      ]
+    },
+    {
+      "text": "Пожалуйста... Ваше Величество...смилуйтесь!",
+      "utf8_bytes": 77,
+      "characters": 43,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11094160
+      ]
+    },
+    {
+      "text": "[тяжелая поступь]",
+      "utf8_bytes": 31,
+      "characters": 17,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11094240
+      ]
+    },
+    {
+      "text": "Интересно, что же случилось с Линком?",
+      "utf8_bytes": 67,
+      "characters": 37,
+      "cyrillic_characters": 30,
+      "offsets": [
+        11094272
+      ]
+    },
+    {
+      "text": "Что произошло?",
+      "utf8_bytes": 26,
+      "characters": 14,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11094344
+      ]
+    },
+    {
+      "text": "Хватит любоваться собой!",
+      "utf8_bytes": 45,
+      "characters": 24,
+      "cyrillic_characters": 21,
+      "offsets": [
+        11094376
+      ]
+    },
+    {
+      "text": "Да, синьор!",
+      "utf8_bytes": 19,
+      "characters": 11,
+      "cyrillic_characters": 8,
+      "offsets": [
+        11094424
+      ]
+    },
+    {
+      "text": "А вот и предатель, Ваше Высочество!",
+      "utf8_bytes": 63,
+      "characters": 35,
+      "cyrillic_characters": 28,
+      "offsets": [
+        11094448
+      ]
+    },
+    {
+      "text": "Ничего важного, Линк. Мы как раз собирались закатить пир!",
+      "utf8_bytes": 103,
+      "characters": 57,
+      "cyrillic_characters": 46,
+      "offsets": [
+        11094512
+      ]
+    },
+    {
+      "text": "Круто!",
+      "utf8_bytes": 11,
+      "characters": 6,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11094616
+      ]
+    },
+    {
+      "text": "Отец!",
+      "utf8_bytes": 9,
+      "characters": 5,
+      "cyrillic_characters": 4,
+      "offsets": [
+        11094632
+      ]
+    },
+    {
+      "text": "Спасибо! Не знаю, что бы я без тебя делал! ",
+      "utf8_bytes": 74,
+      "characters": 43,
+      "cyrillic_characters": 31,
+      "offsets": [
+        11097120
+      ]
+    },
+    {
+      "text": "Все, с этого дня на рыбалку ни ногой! Встретимся в Сакадо!",
+      "utf8_bytes": 103,
+      "characters": 58,
+      "cyrillic_characters": 45,
+      "offsets": [
+        11097200
+      ]
+    },
+    {
+      "text": "Что-нибудь видно?",
+      "utf8_bytes": 31,
+      "characters": 17,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11102720
+      ]
+    },
+    {
+      "text": "Да... О, боже! Твоего отца пленили!",
+      "utf8_bytes": 59,
+      "characters": 35,
+      "cyrillic_characters": 24,
+      "offsets": [
+        11102752
+      ]
+    },
+    {
+      "text": "А что с Линком?",
+      "utf8_bytes": 26,
+      "characters": 15,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11102816
+      ]
+    },
+    {
+      "text": "Он был страшно ранен! Ох, даже говорить не хочется!",
+      "utf8_bytes": 91,
+      "characters": 51,
+      "cyrillic_characters": 40,
+      "offsets": [
+        11102848
+      ]
+    },
+    {
+      "text": "Мне удалось сберечь этот Волшебный Фонарь. Надеюсь он вам пригодится!",
+      "utf8_bytes": 127,
+      "characters": 69,
+      "cyrillic_characters": 58,
+      "offsets": [
+        11103232
+      ]
+    },
+    {
+      "text": "Ай! [падает на пол]",
+      "utf8_bytes": 32,
+      "characters": 19,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11103360
+      ]
+    },
+    {
+      "text": "Спасибо, принцесса.",
+      "utf8_bytes": 35,
+      "characters": 19,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11103416
+      ]
+    },
+    {
+      "text": "Сакадо, оживленный портовый городок...секунду, а где все? Монстры так и лезут изо всех щелей! Хуже лишь то, что гнилой Гибдо обосновался в местной церквушке! Он покрыт тьмой, однако быть может именно 'Покрывало' поможет сорвать с него покровы!",
+      "utf8_bytes": 437,
+      "characters": 243,
+      "cyrillic_characters": 194,
+      "offsets": [
+        11106336
+      ]
+    },
+    {
+      "text": "Боже мой, что случилось с Дворцом Додомай?! Колдун Гектан держит в темнице лорда Киро! Магия против него бесполезна - попробуй ударить мечом...",
+      "utf8_bytes": 257,
+      "characters": 143,
+      "cyrillic_characters": 114,
+      "offsets": [
+        11107216
+      ]
+    },
+    {
+      "text": "[взрвы и крики чаек]",
+      "utf8_bytes": 35,
+      "characters": 20,
+      "cyrillic_characters": 15,
+      "offsets": [
+        11107592
+      ]
+    },
+    {
+      "text": "Попался!",
+      "utf8_bytes": 15,
+      "characters": 8,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11108088
+      ]
+    },
+    {
+      "text": "Рыбак Йокан выбрал поистине ужасное место для забрасывания невода. Принеси что-нибудь, что может снести камень и освободи его, дорогуша.",
+      "utf8_bytes": 249,
+      "characters": 136,
+      "cyrillic_characters": 113,
+      "offsets": [
+        11108144
+      ]
+    },
+    {
+      "text": "Не забудь проверить гнездо Арпагосов!",
+      "utf8_bytes": 69,
+      "characters": 37,
+      "cyrillic_characters": 32,
+      "offsets": [
+        11108640
+      ]
+    },
+    {
+      "text": "Ах, какое несчастье постигло гостевой дворец? Он весь кишит невидимыми монстрами! Главные ворота закрыты, но может у Онкледа найдется ключ?",
+      "utf8_bytes": 254,
+      "characters": 139,
+      "cyrillic_characters": 115,
+      "offsets": [
+        11108976
+      ]
+    },
+    {
+      "text": "Потрясающая битва, дорогуша! А теперь - вызволи лорда Киро из его сырой камеры!",
+      "utf8_bytes": 142,
+      "characters": 79,
+      "cyrillic_characters": 63,
+      "offsets": [
+        11111312
+      ]
+    },
+    {
+      "text": "Говорят, нищий рыбак Йокан застрял где-то в Ахитару. Давай расследуем это дело!",
+      "utf8_bytes": 143,
+      "characters": 79,
+      "cyrillic_characters": 64,
+      "offsets": [
+        11111984
+      ]
+    },
+    {
+      "text": "Ты наконец готова встретиться с Ганоном и спасти своего отца, дитя мое. Знала бы ты, как я тобой горжусь. Трифорс Мудрости предрекает тебе 'Большую удачу на дне колодца'...Удачи!",
+      "utf8_bytes": 319,
+      "characters": 178,
+      "cyrillic_characters": 141,
+      "offsets": [
+        11112960
+      ]
+    },
+    {
+      "text": "На краю болота живет Гримбо, сумасшедший алхимик. Как только ты получишь Споры Ханью - принеси их ему, вдруг он сможет превратить их во что дельное.",
+      "utf8_bytes": 267,
+      "characters": 148,
+      "cyrillic_characters": 119,
+      "offsets": [
+        11113888
+      ]
+    },
+    {
+      "text": "Этим мерзким ведьмам самое место в аду! Очисти это место от них и освободи замороженных фей.",
+      "utf8_bytes": 167,
+      "characters": 92,
+      "cyrillic_characters": 75,
+      "offsets": [
+        11114352
+      ]
+    },
+    {
+      "text": "Это незаконно, знаете ли!",
+      "utf8_bytes": 45,
+      "characters": 25,
+      "cyrillic_characters": 20,
+      "offsets": [
+        11117192
+      ]
+    },
+    {
+      "text": "Зельда, какой бы ловкой и сильной ты ни была, без сокровища этой земли - Жезла Гамелона, Ганона тебе не победить. Вырви его из хищных лап Омфака преждем чем сражаться с Принцем Тьмы!",
+      "utf8_bytes": 327,
+      "characters": 182,
+      "cyrillic_characters": 145,
+      "offsets": [
+        11119280
+      ]
+    },
+    {
+      "text": "Лесная фея Мира с радостью помогает заплутавшим путникам. Ей, кажется, особенно нужно перо Арпагоса. Быть может, стоит обыскать одно из их гнезд?",
+      "utf8_bytes": 263,
+      "characters": 145,
+      "cyrillic_characters": 118,
+      "offsets": [
+        11120320
+      ]
+    },
+    {
+      "text": "Надо же, этот очаровательный рыбак Йокан занялся кузнечным делом! Кто знает, может он сможет улучшить твой меч при наличии нужного кристалла.",
+      "utf8_bytes": 258,
+      "characters": 141,
+      "cyrillic_characters": 117,
+      "offsets": [
+        11120912
+      ]
+    },
+    {
+      "text": "Башню в задней части города заполонили Арпагосы! Может, у них в гнезде найдется пара яиц. Если урвешь - считай себя удачливой, ибо омлеты из них получаются отменные!",
+      "utf8_bytes": 298,
+      "characters": 165,
+      "cyrillic_characters": 133,
+      "offsets": [
+        11121408
+      ]
+    },
+    {
+      "text": "Я краем глаза видела как Мира вскарабкивается вверх по стволам. Пойди, проверь чем она там занимается.",
+      "utf8_bytes": 186,
+      "characters": 102,
+      "cyrillic_characters": 84,
+      "offsets": [
+        11122064
+      ]
+    },
+    {
+      "text": "Вы поглядите как Ганон здесь обосновался! О, боже, я чувствую присутствие твоего отца! Жаль, что без Света Фей мы ни за что в жизни его не отыщем. Быть может, лесная фея Мира сможет помочь тебе пронзить тьму?",
+      "utf8_bytes": 372,
+      "characters": 208,
+      "cyrillic_characters": 164,
+      "offsets": [
+        11123920
+      ]
+    },
+    {
+      "text": "Если какие-нибудь особо щедрые феи дадут тебе немного своей пыльцы - отнеси ее Лике, она сделает тебе плащ-невидимку.",
+      "utf8_bytes": 212,
+      "characters": 117,
+      "cyrillic_characters": 95,
+      "offsets": [
+        11128128
+      ]
+    },
+    {
+      "text": "Ты уже сделала здесь все, что могла, дорогуша.",
+      "utf8_bytes": 82,
+      "characters": 46,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11129904
+      ]
+    },
+    {
+      "text": "Какое леденящее душу место! На смотровом посту виднеется гнездо Арпагосов. Кажется, именно туда они утащили ключ от каюты капитана. Хм, мне кажется, или в гнезде что-то поблескивает?...",
+      "utf8_bytes": 333,
+      "characters": 185,
+      "cyrillic_characters": 148,
+      "offsets": [
+        11131872
+      ]
+    },
+    {
+      "text": "Чревоугодный зверь Омфак слопает тебя в один присест если ты не будешь осторожней! Именно ему Ганон доверил сторожить самое опасное сокровище Гамелона - волшебный жезл, силы которого боится сам Принц Тьмы. Дождись пока он 'Облизнет губы' и дай ему отведать вкус железа!",
+      "utf8_bytes": 490,
+      "characters": 269,
+      "cyrillic_characters": 221,
+      "offsets": [
+        11132720
+      ]
+    },
+    {
+      "text": "Ходят слухи, будто капитан этого судна был просто 'Неотразим'. Проверь-ка его каюту. Ах, и не забудь проверить гнездо Арпагосов!",
+      "utf8_bytes": 230,
+      "characters": 128,
+      "cyrillic_characters": 102,
+      "offsets": [
+        11134368
+      ]
+    },
+    {
+      "text": "Глииоки любят тьму пещерных сводов, однако еще больше им нравится блеск самоцветов. Быть может, тот, что поселился здесь, имеет при себе парочку?",
+      "utf8_bytes": 263,
+      "characters": 145,
+      "cyrillic_characters": 118,
+      "offsets": [
+        11136016
+      ]
+    },
+    {
+      "text": "Эта сумасшедшая Лика - единственная, кто может жить бок о бок с кровожадными чудовищами! Ну, если не брать в расчет этого жадного торгаша Ушрома. Если не боишься - поговори с ней, у нее всякого добра видимо-невидимо.",
+      "utf8_bytes": 388,
+      "characters": 216,
+      "cyrillic_characters": 172,
+      "offsets": [
+        11136336
+      ]
+    },
+    {
+      "text": "Ходят слухи, будто капитан этого судна был просто 'Неотразим'. Проверь-ка его каюту.",
+      "utf8_bytes": 151,
+      "characters": 84,
+      "cyrillic_characters": 67,
+      "offsets": [
+        11138304
+      ]
+    },
+    {
+      "text": "В самой глубине леса произрастают загадочные грибы Ханью. Кажется, у Гримбо найдется для них применение, так что попробуй их отыскать.",
+      "utf8_bytes": 245,
+      "characters": 134,
+      "cyrillic_characters": 111,
+      "offsets": [
+        11139056
+      ]
+    },
+    {
+      "text": "юбонга довольно храбра - все никак не хочет отвлекаться от вязания у себя дома. К сожалению, ключ от ее дома украло страшное рогатое чудовище. Если встретишь ее - спроси, нет ли у нее чего-нибудь против плотно закутанных негодяев.",
+      "utf8_bytes": 415,
+      "characters": 230,
+      "cyrillic_characters": 185,
+      "offsets": [
+        11139520
+      ]
+    },
+    {
+      "text": "Боже мой! Поверить не могу, что герцог Онклед предал Хайрул! Послушайся Киро и отправляйся в комнату с портретом Онкледа - пронзив его ты получишь ключ от его хором...",
+      "utf8_bytes": 300,
+      "characters": 167,
+      "cyrillic_characters": 133,
+      "offsets": [
+        11142464
+      ]
+    },
+    {
+      "text": "Не забудь взять оставленный Онкледом ключ от Рисонга!",
+      "utf8_bytes": 98,
+      "characters": 53,
+      "cyrillic_characters": 45,
+      "offsets": [
+        11142768
+      ]
+    },
+    {
+      "text": "Виззроуб боится только самого себя. Найди способ отразить его атаки. Мало того, он держит у себя стерво- ой, то есть прекрасную Леди Альму. Может она согласится помочь если ты ее спасешь?",
+      "utf8_bytes": 337,
+      "characters": 187,
+      "cyrillic_characters": 150,
+      "offsets": [
+        11144064
+      ]
+    },
+    {
+      "text": "Дай бедному дитя Макото хоть что-нибудь поесть! Она ведь любит яйца, верно? Прекрасно, значит тебе надо украсть парочку из гнезда Арпагосов в Сакадо.",
+      "utf8_bytes": 270,
+      "characters": 149,
+      "cyrillic_characters": 121,
+      "offsets": [
+        11144448
+      ]
+    },
+    {
+      "text": "Избавь город от противного Вира, поселившегося в амбаре. Без фонаря ты, правда, долго не продержишься...может, стоит поискать в одном из заброшенных домов?",
+      "utf8_bytes": 280,
+      "characters": 155,
+      "cyrillic_characters": 125,
+      "offsets": [
+        11146112
+      ]
+    },
+    {
+      "text": "Все жители Сакадо заточены здесь! Освободи несчастных пекаря Харбаано и мэра Кравендиша и хорошенько наподдай Железному Кулаку!",
+      "utf8_bytes": 236,
+      "characters": 127,
+      "cyrillic_characters": 109,
+      "offsets": [
+        11148096
+      ]
+    },
+    {
+      "text": "Но сразить его можно только Жезлом! Удачи!",
+      "utf8_bytes": 76,
+      "characters": 42,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11149360
+      ]
+    },
+    {
+      "text": "Свет этого фонаря пронзит тьму вокруг Ганона!",
+      "utf8_bytes": 83,
+      "characters": 45,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11149440
+      ]
+    },
+    {
+      "text": "О, боже! Всех горожан упрекли в Башню Тикоги!",
+      "utf8_bytes": 80,
+      "characters": 45,
+      "cyrillic_characters": 35,
+      "offsets": [
+        11149648
+      ]
+    },
+    {
+      "text": "Я торты в печи оставил! [улепетывает за экран]",
+      "utf8_bytes": 82,
+      "characters": 46,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11149776
+      ]
+    },
+    {
+      "text": "Нет тебе пощады! [раскаты грома]",
+      "utf8_bytes": 57,
+      "characters": 32,
+      "cyrillic_characters": 25,
+      "offsets": [
+        11153608
+      ]
+    },
+    {
+      "text": "Как ты СМЕЕШЬ приносить СВЕТ в МОЕ жилье?!",
+      "utf8_bytes": 75,
+      "characters": 42,
+      "cyrillic_characters": 33,
+      "offsets": [
+        11153712
+      ]
+    },
+    {
+      "text": "ЯААААААААА... УУУУУМЕР?...",
+      "utf8_bytes": 44,
+      "characters": 26,
+      "cyrillic_characters": 18,
+      "offsets": [
+        11170136
+      ]
+    },
+    {
+      "text": "[обжигающий удар мечом]",
+      "utf8_bytes": 42,
+      "characters": 23,
+      "cyrillic_characters": 19,
+      "offsets": [
+        11170184
+      ]
+    },
+    {
+      "text": "Спасибо!",
+      "utf8_bytes": 15,
+      "characters": 8,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11178088
+      ]
+    },
+    {
+      "text": "Герцог Онклед предал короля!",
+      "utf8_bytes": 52,
+      "characters": 28,
+      "cyrillic_characters": 24,
+      "offsets": [
+        11178104
+      ]
+    },
+    {
+      "text": "Пронзи голову портрета чтобы попасть к нему в палату!",
+      "utf8_bytes": 97,
+      "characters": 53,
+      "cyrillic_characters": 44,
+      "offsets": [
+        11178160
+      ]
+    },
+    {
+      "text": "Да ладно!",
+      "utf8_bytes": 16,
+      "characters": 9,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11178264
+      ]
+    },
+    {
+      "text": "Рукавица Силы! Спасибо!",
+      "utf8_bytes": 42,
+      "characters": 23,
+      "cyrillic_characters": 19,
+      "offsets": [
+        11206616
+      ]
+    },
+    {
+      "text": "Хи-хи, не парься! Во!",
+      "utf8_bytes": 35,
+      "characters": 21,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11206664
+      ]
+    },
+    {
+      "text": "[тление углей и электрический треск]",
+      "utf8_bytes": 66,
+      "characters": 36,
+      "cyrillic_characters": 30,
+      "offsets": [
+        11206704
+      ]
+    },
+    {
+      "text": "Явилась не запылилась! Дай сюда перчатку!",
+      "utf8_bytes": 75,
+      "characters": 41,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11206816
+      ]
+    },
+    {
+      "text": "[звуки электрической магии]",
+      "utf8_bytes": 50,
+      "characters": 27,
+      "cyrillic_characters": 23,
+      "offsets": [
+        11217784
+      ]
+    },
+    {
+      "text": "ХА! [бросает заклинание] А ЧТО ТЫ СКАЖЕШЬ НА ЭТО?",
+      "utf8_bytes": 86,
+      "characters": 49,
+      "cyrillic_characters": 37,
+      "offsets": [
+        11217840
+      ]
+    },
+    {
+      "text": "Не такой уж ты и страшный!",
+      "utf8_bytes": 46,
+      "characters": 26,
+      "cyrillic_characters": 20,
+      "offsets": [
+        11217928
+      ]
+    },
+    {
+      "text": "О, нет! Виззроуб захватил Леди Альму!",
+      "utf8_bytes": 66,
+      "characters": 37,
+      "cyrillic_characters": 29,
+      "offsets": [
+        11218016
+      ]
+    },
+    {
+      "text": "Трифорс Мудрости говорит что король вернется в целости и сохранности!",
+      "utf8_bytes": 128,
+      "characters": 69,
+      "cyrillic_characters": 59,
+      "offsets": [
+        11219504
+      ]
+    },
+    {
+      "text": "Клянусь, с ним все в порядке...",
+      "utf8_bytes": 53,
+      "characters": 31,
+      "cyrillic_characters": 22,
+      "offsets": [
+        11219640
+      ]
+    },
+    {
+      "text": "Ну НАКОНЕЦ-ТО! Я так голоден, что сожрал бы ОКТОРОКА!",
+      "utf8_bytes": 94,
+      "characters": 53,
+      "cyrillic_characters": 41,
+      "offsets": [
+        11219696
+      ]
+    },
+    {
+      "text": "Да! Ганон королю и в подметки не годится!",
+      "utf8_bytes": 73,
+      "characters": 41,
+      "cyrillic_characters": 32,
+      "offsets": [
+        11219792
+      ]
+    },
+    {
+      "text": "Но, отец, что если тебя постигнет несчастье?",
+      "utf8_bytes": 79,
+      "characters": 44,
+      "cyrillic_characters": 35,
+      "offsets": [
+        11219872
+      ]
+    },
+    {
+      "text": "[вздох] Уже как месяц прошел, а все еще ни слова...",
+      "utf8_bytes": 87,
+      "characters": 51,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11219952
+      ]
+    },
+    {
+      "text": "Не волнуйся, Зельда...",
+      "utf8_bytes": 38,
+      "characters": 22,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11220040
+      ]
+    },
+    {
+      "text": "Линк, отправляйся в Гамелон и найди моего отца.",
+      "utf8_bytes": 85,
+      "characters": 47,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11220080
+      ]
+    },
+    {
+      "text": "Кстати, а что на обед?",
+      "utf8_bytes": 38,
+      "characters": 22,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11220168
+      ]
+    },
+    {
+      "text": "УРА! Уже руки чешутся - так хочется повзрывать Додонго!",
+      "utf8_bytes": 99,
+      "characters": 55,
+      "cyrillic_characters": 44,
+      "offsets": [
+        11220208
+      ]
+    },
+    {
+      "text": "Если месяц не будет известий - отправляйте Линка.",
+      "utf8_bytes": 89,
+      "characters": 49,
+      "cyrillic_characters": 40,
+      "offsets": [
+        11220320
+      ]
+    },
+    {
+      "text": "[устало] Ладно, милая...Я возьму Трифорс Мудрости...",
+      "utf8_bytes": 90,
+      "characters": 52,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11220416
+      ]
+    },
+    {
+      "text": "Я отправляюсь ему на выручку в Гамелон.",
+      "utf8_bytes": 71,
+      "characters": 39,
+      "cyrillic_characters": 32,
+      "offsets": [
+        11220512
+      ]
+    },
+    {
+      "text": "Проснись, Импа... Мы отплываем в Гамелон.",
+      "utf8_bytes": 72,
+      "characters": 41,
+      "cyrillic_characters": 31,
+      "offsets": [
+        11220624
+      ]
+    },
+    {
+      "text": "Зельда, Герцог Онклед под атакой злых сил Ганона!",
+      "utf8_bytes": 89,
+      "characters": 49,
+      "cyrillic_characters": 40,
+      "offsets": [
+        11220704
+      ]
+    },
+    {
+      "text": "На такой случай я возьму с собой Трифорс Мужества!",
+      "utf8_bytes": 91,
+      "characters": 50,
+      "cyrillic_characters": 41,
+      "offsets": [
+        11220800
+      ]
+    },
+    {
+      "text": "Хватит с вас. Мой корабль отправляется завтра утром...",
+      "utf8_bytes": 97,
+      "characters": 54,
+      "cyrillic_characters": 43,
+      "offsets": [
+        11220896
+      ]
+    },
+    {
+      "text": "Импа?!",
+      "utf8_bytes": 10,
+      "characters": 6,
+      "cyrillic_characters": 4,
+      "offsets": [
+        11221000
+      ]
+    },
+    {
+      "text": "[смеется]",
+      "utf8_bytes": 16,
+      "characters": 9,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11224792
+      ]
+    },
+    {
+      "text": "Вот, держите. А теперь, мне надо бежать!",
+      "utf8_bytes": 70,
+      "characters": 40,
+      "cyrillic_characters": 30,
+      "offsets": [
+        11224816
+      ]
+    },
+    {
+      "text": "Прекрасно! Тогда позвольте мне сделать из вашего покрывала волшебный плащ!",
+      "utf8_bytes": 137,
+      "characters": 74,
+      "cyrillic_characters": 63,
+      "offsets": [
+        11224992
+      ]
+    },
+    {
+      "text": "Все что УВИЖУ...Все СОЖРУ.",
+      "utf8_bytes": 45,
+      "characters": 26,
+      "cyrillic_characters": 19,
+      "offsets": [
+        11229192
+      ]
+    },
+    {
+      "text": "ММММММ...",
+      "utf8_bytes": 15,
+      "characters": 9,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11229240
+      ]
+    },
+    {
+      "text": "[Звуки испепеления и громкое чавканье]",
+      "utf8_bytes": 70,
+      "characters": 38,
+      "cyrillic_characters": 32,
+      "offsets": [
+        11229296
+      ]
+    },
+    {
+      "text": "Вот ужас, Омфак стережет алтарь!",
+      "utf8_bytes": 58,
+      "characters": 32,
+      "cyrillic_characters": 26,
+      "offsets": [
+        11229368
+      ]
+    },
+    {
+      "text": "Аспект: Широк",
+      "utf8_bytes": 24,
+      "characters": 13,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11231336
+      ]
+    },
+    {
+      "text": "Загрузить",
+      "utf8_bytes": 18,
+      "characters": 9,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11231488
+      ]
+    },
+    {
+      "text": "Отражающий Щит",
+      "utf8_bytes": 27,
+      "characters": 14,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11232024
+      ]
+    },
+    {
+      "text": "Персонаж:  Харкиниан",
+      "utf8_bytes": 37,
+      "characters": 20,
+      "cyrillic_characters": 17,
+      "offsets": [
+        11232216
+      ]
+    },
+    {
+      "text": "Файл Второй -РГ",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11232504
+      ]
+    },
+    {
+      "text": "Персонаж:  Линк",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11232552
+      ]
+    },
+    {
+      "text": "Назад",
+      "utf8_bytes": 10,
+      "characters": 5,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11232672
+      ]
+    },
+    {
+      "text": "Новая Игра",
+      "utf8_bytes": 19,
+      "characters": 10,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11232696
+      ]
+    },
+    {
+      "text": "Силовой Меч",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11233088
+      ]
+    },
+    {
+      "text": "A. Cпасти: Выкл",
+      "utf8_bytes": 24,
+      "characters": 15,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11233360
+      ]
+    },
+    {
+      "text": "A. Cпасти: Вкл",
+      "utf8_bytes": 22,
+      "characters": 14,
+      "cyrillic_characters": 8,
+      "offsets": [
+        11233480
+      ]
+    },
+    {
+      "text": "Спора Ханью",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11233760
+      ]
+    },
+    {
+      "text": "Полный Экран: да",
+      "utf8_bytes": 29,
+      "characters": 16,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11234176
+      ]
+    },
+    {
+      "text": "Ремастера: выкл",
+      "utf8_bytes": 28,
+      "characters": 15,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11234408
+      ]
+    },
+    {
+      "text": "Файл Первый",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11234464
+      ]
+    },
+    {
+      "text": "Режим Бога: Вкл",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11234664
+      ]
+    },
+    {
+      "text": "Режим Бога: Выкл",
+      "utf8_bytes": 29,
+      "characters": 16,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11234736
+      ]
+    },
+    {
+      "text": "Недостаточно рубинов!",
+      "utf8_bytes": 40,
+      "characters": 21,
+      "cyrillic_characters": 19,
+      "offsets": [
+        11234784
+      ]
+    },
+    {
+      "text": "Жезл Гамелона",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11234848
+      ]
+    },
+    {
+      "text": "Продолжить?",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11234944
+      ]
+    },
+    {
+      "text": "Беск. Вещи: Выкл",
+      "utf8_bytes": 28,
+      "characters": 16,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11234968
+      ]
+    },
+    {
+      "text": "Файл Третий -РГ",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11235016
+      ]
+    },
+    {
+      "text": "Опции",
+      "utf8_bytes": 10,
+      "characters": 5,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11235104
+      ]
+    },
+    {
+      "text": "Сохранить Игру",
+      "utf8_bytes": 27,
+      "characters": 14,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11235208
+      ]
+    },
+    {
+      "text": "Аспект: 4:3",
+      "utf8_bytes": 17,
+      "characters": 11,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11235264
+      ]
+    },
+    {
+      "text": "Заперто!",
+      "utf8_bytes": 15,
+      "characters": 8,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11235312
+      ]
+    },
+    {
+      "text": "Аспект: Оригинал",
+      "utf8_bytes": 30,
+      "characters": 16,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11235440
+      ]
+    },
+    {
+      "text": "Начать Игру",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11235512
+      ]
+    },
+    {
+      "text": "Режим Героя",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11235552
+      ]
+    },
+    {
+      "text": "Файл Второй",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11235632
+      ]
+    },
+    {
+      "text": "Файл Третий",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11235792
+      ]
+    },
+    {
+      "text": "Субтитры: Вкл",
+      "utf8_bytes": 24,
+      "characters": 13,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11235832
+      ]
+    },
+    {
+      "text": "Ремастера:  вкл",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11235864
+      ]
+    },
+    {
+      "text": "Недостаточно рупий!",
+      "utf8_bytes": 36,
+      "characters": 19,
+      "cyrillic_characters": 17,
+      "offsets": [
+        11235936
+      ]
+    },
+    {
+      "text": "Перо Арпагоса",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11235976
+      ]
+    },
+    {
+      "text": "Продолжить",
+      "utf8_bytes": 20,
+      "characters": 10,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11236224
+      ]
+    },
+    {
+      "text": "Меню Игры",
+      "utf8_bytes": 17,
+      "characters": 9,
+      "cyrillic_characters": 8,
+      "offsets": [
+        11236568
+      ]
+    },
+    {
+      "text": "Выйти",
+      "utf8_bytes": 10,
+      "characters": 5,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11236856
+      ]
+    },
+    {
+      "text": "Яйцо Арпагоса",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11236912
+      ]
+    },
+    {
+      "text": "Бонусы",
+      "utf8_bytes": 12,
+      "characters": 6,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11236944
+      ]
+    },
+    {
+      "text": "Персонаж:  Зельда",
+      "utf8_bytes": 31,
+      "characters": 17,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11236992
+      ]
+    },
+    {
+      "text": "Полный Экран: Нет",
+      "utf8_bytes": 31,
+      "characters": 17,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11237072
+      ]
+    },
+    {
+      "text": "Файл Первый -РГ",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11237272
+      ]
+    },
+    {
+      "text": "Беск. Вещи: Вкл",
+      "utf8_bytes": 26,
+      "characters": 15,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11237344
+      ]
+    },
+    {
+      "text": "Субтитры: Выкл",
+      "utf8_bytes": 26,
+      "characters": 14,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11237376
+      ]
+    },
+    {
+      "text": "Фонарь",
+      "utf8_bytes": 12,
+      "characters": 6,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11237536,
+        11317184
+      ]
+    },
+    {
+      "text": "Кристалл Огня",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11237584
+      ]
+    },
+    {
+      "text": "ТОЛЬКО НЕ ПОКРЫВАЛО! [жуткая музыка] ХОЛОДНО-ТО КАК...",
+      "utf8_bytes": 95,
+      "characters": 54,
+      "cyrillic_characters": 41,
+      "offsets": [
+        11240464
+      ]
+    },
+    {
+      "text": "АААААааааа...[Звуки изничтожения]",
+      "utf8_bytes": 60,
+      "characters": 33,
+      "cyrillic_characters": 27,
+      "offsets": [
+        11240560
+      ]
+    },
+    {
+      "text": "Крепость Тикоги",
+      "utf8_bytes": 29,
+      "characters": 15,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11245256
+      ]
+    },
+    {
+      "text": "Лес Нокани",
+      "utf8_bytes": 19,
+      "characters": 10,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11245304
+      ]
+    },
+    {
+      "text": "Озеро Шатой",
+      "utf8_bytes": 21,
+      "characters": 11,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11246168
+      ]
+    },
+    {
+      "text": "Открыт Режим Героя! Этот сложный режим, доступный при выборе 'Новой игры', удваивает силу врагов и убирает возможность использовать флягу. Может вам стоит пройти игру заново в Режиме Героя - кто знает, может что-то произойдет? Нажмите кнопку прыжка чтобы прололжить.",
+      "utf8_bytes": 483,
+      "characters": 266,
+      "cyrillic_characters": 217,
+      "offsets": [
+        11247088
+      ]
+    },
+    {
+      "text": "Вау! Да о такой крутизне могут только мечтать простые смертные! Теперь вам доступны Режим Бога и Бесконечные Предметы. Больше наград нет. Спасибо что прошел игру до конца, мальчик мой! Нажмите кнопку прыжка чтобы прололжить.",
+      "utf8_bytes": 408,
+      "characters": 224,
+      "cyrillic_characters": 184,
+      "offsets": [
+        11247872
+      ]
+    },
+    {
+      "text": "Пещера Дорунг",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11248888
+      ]
+    },
+    {
+      "text": "Поздравляю, ты стал героем! Теперь ты можешь поиграть за Линка и Харкиниана, доступных в Меню Бонусов! Интересно, что произойдет если король спасет сам себя?... Нажмите кнопку прыжка чтобы прололжить.",
+      "utf8_bytes": 362,
+      "characters": 200,
+      "cyrillic_characters": 162,
+      "offsets": [
+        11249232
+      ]
+    },
+    {
+      "text": "Трясина Вашуби",
+      "utf8_bytes": 27,
+      "characters": 14,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11250160
+      ]
+    },
+    {
+      "text": "Чаща Ханью",
+      "utf8_bytes": 19,
+      "characters": 10,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11250216
+      ]
+    },
+    {
+      "text": "Сакадо",
+      "utf8_bytes": 12,
+      "characters": 6,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11250240
+      ]
+    },
+    {
+      "text": "Корабль Гобиян",
+      "utf8_bytes": 27,
+      "characters": 14,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11250256
+      ]
+    },
+    {
+      "text": "Ару Айну",
+      "utf8_bytes": 15,
+      "characters": 8,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11250288
+      ]
+    },
+    {
+      "text": "Палаты Рисонг",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11250304
+      ]
+    },
+    {
+      "text": "Ахитару",
+      "utf8_bytes": 14,
+      "characters": 7,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11250408
+      ]
+    },
+    {
+      "text": "Алтарь Гамелона",
+      "utf8_bytes": 29,
+      "characters": 15,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11250496
+      ]
+    },
+    {
+      "text": "Дворец Додомай",
+      "utf8_bytes": 27,
+      "characters": 14,
+      "cyrillic_characters": 13,
+      "offsets": [
+        11250600
+      ]
+    },
+    {
+      "text": "Фонтан Фей",
+      "utf8_bytes": 19,
+      "characters": 10,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11250632
+      ]
+    },
+    {
+      "text": "Кобитан",
+      "utf8_bytes": 14,
+      "characters": 7,
+      "cyrillic_characters": 7,
+      "offsets": [
+        11250680
+      ]
+    },
+    {
+      "text": "Выбирай что хочешь, а вот рубины предоставь мне...",
+      "utf8_bytes": 89,
+      "characters": 50,
+      "cyrillic_characters": 39,
+      "offsets": [
+        11251984
+      ]
+    },
+    {
+      "text": "'Конечно, я на твоей стороне, но мне надо на что-то жить!",
+      "utf8_bytes": 99,
+      "characters": 57,
+      "cyrillic_characters": 42,
+      "offsets": [
+        11252080
+      ]
+    },
+    {
+      "text": "Но даже чудовища знают что со мной шутки плохи.",
+      "utf8_bytes": 85,
+      "characters": 47,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11253136,
+        11313632
+      ]
+    },
+    {
+      "text": "Все бросились наутек когда прилетел Глииок!",
+      "utf8_bytes": 80,
+      "characters": 43,
+      "cyrillic_characters": 37,
+      "offsets": [
+        11253296
+      ]
+    },
+    {
+      "text": "Чудесно! [Рассеивает Пыльцу Фей]",
+      "utf8_bytes": 58,
+      "characters": 32,
+      "cyrillic_characters": 26,
+      "offsets": [
+        11253384
+      ]
+    },
+    {
+      "text": "На, теперь ты можешь подкрасться и хорошенько поддать монстру прежде чем тот тебя увидит!",
+      "utf8_bytes": 163,
+      "characters": 89,
+      "cyrillic_characters": 74,
+      "offsets": [
+        11253488
+      ]
+    },
+    {
+      "text": "Я не могу разглядеть Ганона во тьме,",
+      "utf8_bytes": 65,
+      "characters": 36,
+      "cyrillic_characters": 29,
+      "offsets": [
+        11259376
+      ]
+    },
+    {
+      "text": "Что бы это могло значить?",
+      "utf8_bytes": 45,
+      "characters": 25,
+      "cyrillic_characters": 20,
+      "offsets": [
+        11259448
+      ]
+    },
+    {
+      "text": "Но Трифорс говорит, что 'Лишь упав ты можешь победить'",
+      "utf8_bytes": 97,
+      "characters": 54,
+      "cyrillic_characters": 43,
+      "offsets": [
+        11259536
+      ]
+    },
+    {
+      "text": "А то! Даже Арпагосы за них сгинуть готовы!",
+      "utf8_bytes": 75,
+      "characters": 42,
+      "cyrillic_characters": 33,
+      "offsets": [
+        11260944
+      ]
+    },
+    {
+      "text": "Как минимум!",
+      "utf8_bytes": 22,
+      "characters": 12,
+      "cyrillic_characters": 10,
+      "offsets": [
+        11261024
+      ]
+    },
+    {
+      "text": "Твой друже Линк мог съесть десять таких!",
+      "utf8_bytes": 73,
+      "characters": 40,
+      "cyrillic_characters": 33,
+      "offsets": [
+        11261088
+      ]
+    },
+    {
+      "text": "Принесешь мне Огненный Кристалл - починю тебе меч!",
+      "utf8_bytes": 91,
+      "characters": 50,
+      "cyrillic_characters": 41,
+      "offsets": [
+        11261632
+      ]
+    },
+    {
+      "text": "Глянь-ка, я нашел себе работенку! [сгибает мышцы]",
+      "utf8_bytes": 87,
+      "characters": 49,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11261728,
+        11278176
+      ]
+    },
+    {
+      "text": "[гротескно умирает]",
+      "utf8_bytes": 35,
+      "characters": 19,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11264920
+      ]
+    },
+    {
+      "text": "Гляди-ка, умер...",
+      "utf8_bytes": 28,
+      "characters": 17,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11265112
+      ]
+    },
+    {
+      "text": "Валим отсюда!",
+      "utf8_bytes": 24,
+      "characters": 13,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11272216
+      ]
+    },
+    {
+      "text": "Мала да удала.",
+      "utf8_bytes": 25,
+      "characters": 14,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11272672,
+        11297576
+      ]
+    },
+    {
+      "text": "Хммм...А не слишком ли ты мелкая, чтобы воевать с Ганоном?",
+      "utf8_bytes": 102,
+      "characters": 58,
+      "cyrillic_characters": 44,
+      "offsets": [
+        11272704,
+        11297648
+      ]
+    },
+    {
+      "text": "Хочешь так же? Принеси мне Спор Ханью!",
+      "utf8_bytes": 68,
+      "characters": 38,
+      "cyrillic_characters": 30,
+      "offsets": [
+        11272880
+      ]
+    },
+    {
+      "text": "Вот это настрой! [кидает заклинание]",
+      "utf8_bytes": 65,
+      "characters": 36,
+      "cyrillic_characters": 29,
+      "offsets": [
+        11272992
+      ]
+    },
+    {
+      "text": "Прости, ЗЕЛЬДА... маловато РУБИНОВ.",
+      "utf8_bytes": 62,
+      "characters": 35,
+      "cyrillic_characters": 27,
+      "offsets": [
+        11275592
+      ]
+    },
+    {
+      "text": "Вот как убьешь достаточно МОНСТРОВ - тогда и приходи!",
+      "utf8_bytes": 96,
+      "characters": 53,
+      "cyrillic_characters": 43,
+      "offsets": [
+        11275696
+      ]
+    },
+    {
+      "text": "А то! Он даже отдал мне свою флягу за поцелуй!",
+      "utf8_bytes": 81,
+      "characters": 46,
+      "cyrillic_characters": 35,
+      "offsets": [
+        11278880
+      ]
+    },
+    {
+      "text": "ТЫ его ЗНАЕШЬ?",
+      "utf8_bytes": 25,
+      "characters": 14,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11278968
+      ]
+    },
+    {
+      "text": "На, держи! Все равно она пустая.",
+      "utf8_bytes": 56,
+      "characters": 32,
+      "cyrillic_characters": 24,
+      "offsets": [
+        11279000
+      ]
+    },
+    {
+      "text": "Ой, Линк мне о тебе рассказывал...",
+      "utf8_bytes": 59,
+      "characters": 34,
+      "cyrillic_characters": 25,
+      "offsets": [
+        11279064
+      ]
+    },
+    {
+      "text": "За ПОЦЕЛУЙ?!",
+      "utf8_bytes": 21,
+      "characters": 12,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11279128
+      ]
+    },
+    {
+      "text": "Ну-ка... [ударяет по мечу]",
+      "utf8_bytes": 43,
+      "characters": 26,
+      "cyrillic_characters": 17,
+      "offsets": [
+        11282480
+      ]
+    },
+    {
+      "text": "Должно сработать!",
+      "utf8_bytes": 32,
+      "characters": 17,
+      "cyrillic_characters": 15,
+      "offsets": [
+        11282528
+      ]
+    },
+    {
+      "text": "[громадный взрыв] Даже лучше чем ожидалось!",
+      "utf8_bytes": 78,
+      "characters": 43,
+      "cyrillic_characters": 35,
+      "offsets": [
+        11282608
+      ]
+    },
+    {
+      "text": "Так говори быстрее!",
+      "utf8_bytes": 35,
+      "characters": 19,
+      "cyrillic_characters": 16,
+      "offsets": [
+        11300512
+      ]
+    },
+    {
+      "text": "Н-не трогай меня, Зельда!",
+      "utf8_bytes": 44,
+      "characters": 25,
+      "cyrillic_characters": 19,
+      "offsets": [
+        11300552
+      ]
+    },
+    {
+      "text": "Иди влево до упора и сдвинь камень...",
+      "utf8_bytes": 65,
+      "characters": 37,
+      "cyrillic_characters": 28,
+      "offsets": [
+        11300640
+      ]
+    },
+    {
+      "text": "Я-я расскажу т-тебе, к-как п-попасть в Рисонг!",
+      "utf8_bytes": 80,
+      "characters": 46,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11300768
+      ]
+    },
+    {
+      "text": "Дева, да стоит у меня на пути?!",
+      "utf8_bytes": 53,
+      "characters": 31,
+      "cyrillic_characters": 22,
+      "offsets": [
+        11300856
+      ]
+    },
+    {
+      "text": "Я прослежу чтобы он никуда не убежал!",
+      "utf8_bytes": 67,
+      "characters": 37,
+      "cyrillic_characters": 30,
+      "offsets": [
+        11300912
+      ]
+    },
+    {
+      "text": "Затем открой дверь вот этим ключом.",
+      "utf8_bytes": 64,
+      "characters": 35,
+      "cyrillic_characters": 29,
+      "offsets": [
+        11300992
+      ]
+    },
+    {
+      "text": "Свою не потеряй, чугунок!",
+      "utf8_bytes": 45,
+      "characters": 25,
+      "cyrillic_characters": 20,
+      "offsets": [
+        11301064
+      ]
+    },
+    {
+      "text": "Голову тебе с плеч!",
+      "utf8_bytes": 34,
+      "characters": 19,
+      "cyrillic_characters": 15,
+      "offsets": [
+        11301112
+      ]
+    },
+    {
+      "text": "Спасибо. [пьет]",
+      "utf8_bytes": 26,
+      "characters": 15,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11301512,
+        11326696
+      ]
+    },
+    {
+      "text": "Ловко ты прыгнула через Крабью Яму! Вот, выпей немножко.",
+      "utf8_bytes": 101,
+      "characters": 56,
+      "cyrillic_characters": 45,
+      "offsets": [
+        11301584,
+        11326912
+      ]
+    },
+    {
+      "text": "Увидимся в Сакадо!",
+      "utf8_bytes": 33,
+      "characters": 18,
+      "cyrillic_characters": 15,
+      "offsets": [
+        11303448
+      ]
+    },
+    {
+      "text": "Давай, шевели булками!",
+      "utf8_bytes": 40,
+      "characters": 22,
+      "cyrillic_characters": 18,
+      "offsets": [
+        11303488
+      ]
+    },
+    {
+      "text": "Ужасно, просто ужасно!! Мэра Кравендиша пытают в этой башне!",
+      "utf8_bytes": 108,
+      "characters": 60,
+      "cyrillic_characters": 48,
+      "offsets": [
+        11303536
+      ]
+    },
+    {
+      "text": "Ох, торты мои тортики!",
+      "utf8_bytes": 39,
+      "characters": 22,
+      "cyrillic_characters": 17,
+      "offsets": [
+        11303648
+      ]
+    },
+    {
+      "text": "Ваше Высочество, не могли бы вы высвободить меня из этих цепей?",
+      "utf8_bytes": 114,
+      "characters": 63,
+      "cyrillic_characters": 51,
+      "offsets": [
+        11303776
+      ]
+    },
+    {
+      "text": "Ах, какое унижение!",
+      "utf8_bytes": 34,
+      "characters": 19,
+      "cyrillic_characters": 15,
+      "offsets": [
+        11303896
+      ]
+    },
+    {
+      "text": "Посмотри как они взяли в плен твоего отца!",
+      "utf8_bytes": 76,
+      "characters": 42,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11307248
+      ]
+    },
+    {
+      "text": "МОЛЧАТЬ! Гектан, закуй его в цепи!",
+      "utf8_bytes": 60,
+      "characters": 34,
+      "cyrillic_characters": 26,
+      "offsets": [
+        11307328
+      ]
+    },
+    {
+      "text": "Дааааа, хозяин.",
+      "utf8_bytes": 27,
+      "characters": 15,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11307392
+      ]
+    },
+    {
+      "text": "Отныне ТЫ - мой пленник.",
+      "utf8_bytes": 42,
+      "characters": 24,
+      "cyrillic_characters": 18,
+      "offsets": [
+        11307424
+      ]
+    },
+    {
+      "text": "Цепями меня не удержишь!",
+      "utf8_bytes": 44,
+      "characters": 24,
+      "cyrillic_characters": 20,
+      "offsets": [
+        11313296
+      ]
+    },
+    {
+      "text": "[звук перемещения] [книга закрывается]",
+      "utf8_bytes": 69,
+      "characters": 38,
+      "cyrillic_characters": 31,
+      "offsets": [
+        11313344
+      ]
+    },
+    {
+      "text": "Я ЕЩЕ ВЕРНУСЬ, ВОТ УВИДИТЕ!",
+      "utf8_bytes": 48,
+      "characters": 27,
+      "cyrillic_characters": 21,
+      "offsets": [
+        11313416
+      ]
+    },
+    {
+      "text": "Все бросились прочь когда прилетел Глииок!",
+      "utf8_bytes": 78,
+      "characters": 42,
+      "cyrillic_characters": 36,
+      "offsets": [
+        11313552
+      ]
+    },
+    {
+      "text": "Вот, держи покрывало - Гибдо боится его как огня!",
+      "utf8_bytes": 87,
+      "characters": 49,
+      "cyrillic_characters": 38,
+      "offsets": [
+        11313760
+      ]
+    },
+    {
+      "text": "(Полная)",
+      "utf8_bytes": 14,
+      "characters": 8,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11316824
+      ]
+    },
+    {
+      "text": "Канаты",
+      "utf8_bytes": 12,
+      "characters": 6,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11316952
+      ]
+    },
+    {
+      "text": "Флейта",
+      "utf8_bytes": 12,
+      "characters": 6,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11317024
+      ]
+    },
+    {
+      "text": "Жезл",
+      "utf8_bytes": 8,
+      "characters": 4,
+      "cyrillic_characters": 4,
+      "offsets": [
+        11317056
+      ]
+    },
+    {
+      "text": "Покрывало",
+      "utf8_bytes": 18,
+      "characters": 9,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11317072
+      ]
+    },
+    {
+      "text": "Фляга",
+      "utf8_bytes": 10,
+      "characters": 5,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11317200
+      ]
+    },
+    {
+      "text": "Рукавица Силы",
+      "utf8_bytes": 25,
+      "characters": 13,
+      "cyrillic_characters": 12,
+      "offsets": [
+        11317216
+      ]
+    },
+    {
+      "text": "Плащ",
+      "utf8_bytes": 8,
+      "characters": 4,
+      "cyrillic_characters": 4,
+      "offsets": [
+        11317256
+      ]
+    },
+    {
+      "text": "Хлеб",
+      "utf8_bytes": 8,
+      "characters": 4,
+      "cyrillic_characters": 4,
+      "offsets": [
+        11317288
+      ]
+    },
+    {
+      "text": "(Пустая)",
+      "utf8_bytes": 14,
+      "characters": 8,
+      "cyrillic_characters": 6,
+      "offsets": [
+        11317384
+      ]
+    },
+    {
+      "text": "Невидимый",
+      "utf8_bytes": 18,
+      "characters": 9,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11317440
+      ]
+    },
+    {
+      "text": "Волшебный",
+      "utf8_bytes": 18,
+      "characters": 9,
+      "cyrillic_characters": 9,
+      "offsets": [
+        11317648
+      ]
+    },
+    {
+      "text": "Гамелона",
+      "utf8_bytes": 16,
+      "characters": 8,
+      "cyrillic_characters": 8,
+      "offsets": [
+        11317672
+      ]
+    },
+    {
+      "text": "Бомбы",
+      "utf8_bytes": 10,
+      "characters": 5,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11317696
+      ]
+    },
+    {
+      "text": "ХА-ХА-ХА... ДОВОЛЬНО!",
+      "utf8_bytes": 35,
+      "characters": 21,
+      "cyrillic_characters": 14,
+      "offsets": [
+        11325744
+      ]
+    },
+    {
+      "text": "Гектан сегодня особо зол!",
+      "utf8_bytes": 46,
+      "characters": 25,
+      "cyrillic_characters": 21,
+      "offsets": [
+        11325784
+      ]
+    },
+    {
+      "text": "ГОТОВЫ? Я ЗДЕСЬ?....ИЛИ ЖЕ ТУТ....А МОЖЕТ ТАМ?",
+      "utf8_bytes": 75,
+      "characters": 46,
+      "cyrillic_characters": 29,
+      "offsets": [
+        11325872
+      ]
+    },
+    {
+      "text": "[взрыв]",
+      "utf8_bytes": 12,
+      "characters": 7,
+      "cyrillic_characters": 5,
+      "offsets": [
+        11325952
+      ]
+    },
+    {
+      "text": "Правда что ли?",
+      "utf8_bytes": 25,
+      "characters": 14,
+      "cyrillic_characters": 11,
+      "offsets": [
+        11326664
+      ]
+    },
+    {
+      "text": "Кстати, в голове той огромной рыбы застрял рыбак!",
+      "utf8_bytes": 89,
+      "characters": 49,
+      "cyrillic_characters": 40,
+      "offsets": [
+        11326816
+      ]
+    },
+    {
+      "text": "ТОЛЬКО НЕ ЗАКЛИНАНИЕ РАСЩЕПЛЕНИЯ! НЕЕЕЕТ!",
+      "utf8_bytes": 76,
+      "characters": 41,
+      "cyrillic_characters": 35,
+      "offsets": [
+        11329616
+      ]
+    },
+    {
+      "text": "Как раз сойдет на большой омлет! Вот, держи!",
+      "utf8_bytes": 78,
+      "characters": 44,
+      "cyrillic_characters": 34,
+      "offsets": [
+        11330144
+      ]
+    },
+    {
+      "text": "[разламывает яйцо]",
+      "utf8_bytes": 33,
+      "characters": 18,
+      "cyrillic_characters": 15,
+      "offsets": [
+        11330224
+      ]
+    },
+    {
+      "text": "[Играет одну ноту] Спасибо!",
+      "utf8_bytes": 48,
+      "characters": 27,
+      "cyrillic_characters": 21,
+      "offsets": [
+        11330264
+      ]
+    }
+  ]
+}

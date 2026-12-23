@@ -1,0 +1,43 @@
+Zelda: The Wand of Gamelon	塞尔达：加梅隆之杖
+Gamelon	加梅隆岛
+Zelda	塞尔达
+Impa	因帕
+Link	林克
+King Harkinian	哈基尼安国王
+Duke Onkled	昂克莱德公爵
+Lady Alma	阿尔玛夫人
+Lord Kiro	基罗领主
+Ganon	加农
+Aru Ainu	阿鲁艾努
+Sakado	萨卡多
+Kobitan	科比坦
+Ahitaru	阿希塔鲁
+Washubi Swamp	瓦舒比沼泽
+Hanyu Forest	哈纽森林
+Fairy Pool	妖精之池
+Gobiyan Ship	戈比安号
+Tykogi Tower	泰科吉塔
+Dordung Cave	多尔东洞穴
+Shutoy Lake	舒托伊湖
+Dodomai Palace	多多迈宫殿
+Nokani Forest	诺卡尼森林
+Shrine of Gamelon	加梅隆神庙
+Reesong Palace	里松宫殿
+Gibdo	吉布多
+Iron Knuckle	铁甲骑士
+Three Witches	三女巫
+Wizzrobe	巫师袍怪
+Hectan	赫克坦
+Omfak	奥姆法克
+Bread	面包
+Flute	长笛
+Green Shroud	绿色罩衣
+Magic Cape	魔法披风
+Cloak	斗篷
+Lantern	提灯
+Magic Lantern	魔法提灯
+Fairy Lantern	妖精提灯
+Power Glove	力量手套
+Wand of Gamelon	加梅隆之杖
+Impa's Wisdom	因帕的智慧
+Ruby	卢比

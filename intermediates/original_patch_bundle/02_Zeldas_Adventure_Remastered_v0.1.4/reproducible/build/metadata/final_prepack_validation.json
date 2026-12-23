@@ -1,0 +1,44 @@
+{
+  "project": "Zelda's Adventure Remastered v0.1.4",
+  "translation": {
+    "source_strings": 496,
+    "categories": {
+      "FirstSetupMenu": 7,
+      "MainMenu": 8,
+      "NameEntryMenu": 2,
+      "SettingsMenu": 42,
+      "InventoryMenu": 4,
+      "MapMenu": 13,
+      "ExitMenu": 3,
+      "SkipCutsceneHint": 1,
+      "Cutscenes": 104,
+      "Dialogue": 312
+    },
+    "keys_exact": true,
+    "missing_keys": 0,
+    "extra_keys": 0,
+    "nonempty": 496,
+    "empty": 0,
+    "placeholder_control_mismatches": 0,
+    "validation": "PASS"
+  },
+  "direct_reuse": {
+    "gb_exact_english_key_matches": 0,
+    "gb_unique_normalized_english_key_matches": 19,
+    "cdi_high_confidence_accepted": 38,
+    "cdi_gb_overlap": 3,
+    "direct_reuse_unique_paths": 54,
+    "non_direct_source_alignment_paths": 442
+  },
+  "sprites": {
+    "map_pngs": 14,
+    "item_pngs": 5,
+    "total_pngs": 19,
+    "map_dimensions_expected": [
+      384,
+      240
+    ],
+    "dimension_or_alpha_errors": [],
+    "validation": "PASS"
+  }
+}
