@@ -1,0 +1,157 @@
+{
+  "generated_from": "D:\\手簿软件研究\\老游戏机理研究\\汉化游戏研究\\GB\\ZeldaDX_CN_续作\\project\\gbstudio\\project",
+  "resources": {
+    "total": 4924,
+    "scene": 509,
+    "actor": 2057,
+    "trigger": 1338,
+    "background": 501,
+    "script": 138,
+    "other": 381
+  },
+  "parse_errors": [],
+  "font": {
+    "charset_size": 1164,
+    "ascii": 95,
+    "cjk": 1069,
+    "used_cjk_in_active_text": 1058,
+    "banks": 3,
+    "capacity": 1536
+  },
+  "language_switches": {
+    "total": 449,
+    "active": 445,
+    "empty_true2": 0
+  },
+  "text": {
+    "nodes": 401,
+    "pages": 803,
+    "max_lines_per_page": 2,
+    "missing_glyphs": [],
+    "width_violations": [],
+    "wrap_target_violations": [],
+    "line_count_violations": [],
+    "leading_punctuation": [],
+    "untranslated": [],
+    "control_token_issues": []
+  },
+  "choices": {
+    "nodes": 34,
+    "labels": 68,
+    "issues": []
+  },
+  "menus": {
+    "nodes": 1,
+    "labels": 2,
+    "issues": []
+  },
+  "duplicate_ids": [],
+  "stale_encoding": [],
+  "pngs": [
+    {
+      "name": "inventory.png",
+      "width": 160,
+      "height": 144,
+      "colors": 3,
+      "unique_8x8": 110,
+      "over_192": false
+    },
+    {
+      "name": "save-quit.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 47,
+      "over_192": false
+    },
+    {
+      "name": "game-over.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 46,
+      "over_192": false
+    },
+    {
+      "name": "thank-you.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 45,
+      "over_192": false
+    },
+    {
+      "name": "inventory-zh.png",
+      "width": 160,
+      "height": 144,
+      "colors": 3,
+      "unique_8x8": 143,
+      "over_192": false
+    },
+    {
+      "name": "save-quit-zh.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 84,
+      "over_192": false
+    },
+    {
+      "name": "game-over-zh.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 46,
+      "over_192": false
+    },
+    {
+      "name": "thank-you-zh.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 40,
+      "over_192": false
+    },
+    {
+      "name": "language.png",
+      "width": 160,
+      "height": 144,
+      "colors": 4,
+      "unique_8x8": 106,
+      "over_192": false
+    },
+    {
+      "name": "vision-henge.png",
+      "width": 160,
+      "height": 144,
+      "colors": 12,
+      "unique_8x8": 72,
+      "over_192": false
+    }
+  ],
+  "rom": {
+    "path": "build\\Zeldas_Adventure_DX_v2.2.0_CN_fixed.gbc",
+    "size": 2097152,
+    "sha256": "280f0a83b4bd11644f4930426c0e85d2520aac88c4f92f3a0aa0e6392caefe62",
+    "title": "ZELDASADVENTURE",
+    "cgb_flag": "0xC0",
+    "cart_type": "0x1E",
+    "rom_size_code": "0x06",
+    "header_xor": "0xFB",
+    "banks": 128
+  },
+  "variables": {
+    "game_globals": 101,
+    "project_variables_resource": 125
+  },
+  "save": {
+    "batteryless": false,
+    "cart_type": "MBC5+RAM+BATTERY",
+    "note": "工程 settings.batterylessEnabled=false；0x1E 为 MBC5+RAM+BATTERY"
+  },
+  "summary": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  }
+}
