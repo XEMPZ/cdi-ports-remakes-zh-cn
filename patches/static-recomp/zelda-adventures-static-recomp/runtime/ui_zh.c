@@ -332,6 +332,24 @@ static float parchment_fade(const uint32_t *fb, const int points[][5], int n) {
     return hits >= n - n/4 ? f : 0;
 }
 
+/* Identify the sign in the original DYUV background, before actors,
+   hearts and the HD filter cover it. All three strips must match the
+   current field. No persistent labels across room changes. */
+static int forest_sign_visible(void) {
+    extern uint32_t plane_line[2][SCREEN_LINES_MAX];
+    extern int plane_mode[2][SCREEN_LINES_MAX];
+    static const int marks[][3] = {{194,62,1614}, {230,65,2441}, {246,71,1920}};
+    for (int i = 0; i < 3; ++i) {
+        int y = marks[i][1];
+        if (plane_mode[1][y] != 5) return 0;
+        uint32_t addr = plane_line[1][y] + marks[i][0];
+        int sum = 0;
+        for (int j = 0; j < 20; ++j) sum += RB(addr + j);
+        if (sum != marks[i][2]) return 0;
+    }
+    return 1;
+}
+
 void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
                 int cw, int ch, const uint32_t *fb, int fw, int fh,
                 UiRectFn rect_fn, UiTextFn text_fn) {
@@ -341,6 +359,12 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
     if (scale > 8.0f) scale = 8.0f;
 
     if (getenv("CDI_NO_UI_ZH")) return;
+    /* Use the upper letterbox so the hint cannot hide the player. */
+    if (fh == 280 && text_fn && forest_sign_visible()) {
+        const char *name = ui_zh_lookup("Forest of Ogham");
+        if (name) text_fn(dst_x, dst_y + dst_h * 3 / 280, dst_h / 310.0f,
+                          ui_rgba(176,245,153,255), 0, name, 1, dst_w);
+    }
     /* Inventory scrolls. Match the fixed stone frame, independent of the
        selected item, sword position or save. Coordinates are PAL source pixels. */
     if (fb && fw == 768 && fh == 280 && rect_fn && text_fn) {

@@ -1022,7 +1022,7 @@ index 588691a..67ffe1e 100644
  
  /* paths */
 diff --git a/runtime/snapshot.c b/runtime/snapshot.c
-index f51f79e..f7b9289 100644
+index f51f79e..f85b2d8 100644
 --- a/runtime/snapshot.c
 +++ b/runtime/snapshot.c
 @@ -57,7 +57,7 @@ void cpu_snap(Snap *s) {
@@ -1055,15 +1055,16 @@ index f51f79e..f7b9289 100644
      int n = (int)strlen(osd_text);
      int x0 = 16, y0 = h - 16, cw = 12;
      /* dark box behind the text */
-@@ -222,6 +226,7 @@ static void quickload(void) {
+@@ -222,6 +226,8 @@ static void quickload(void) {
          osd_message("Slot %d: not a valid save", slot);
          return;
      }
 +    { extern void game_bonus_set(int); game_bonus_set(0); }
++    { extern void ui_zh_clear_all(void); ui_zh_clear_all(); }
      osd_message("Loaded slot %d", slot);
  }
  
-@@ -242,6 +247,7 @@ int runahead_defer(void) {
+@@ -242,6 +248,7 @@ int runahead_defer(void) {
  
  static void run_ahead(void) {
      static Snap s;
@@ -1071,7 +1072,7 @@ index f51f79e..f7b9289 100644
      snap_save(&s);
      g_ra_active = 1;
      cpu_run_fields(g_runahead);
-@@ -249,7 +255,10 @@ static void run_ahead(void) {
+@@ -249,7 +256,10 @@ static void run_ahead(void) {
      /* the picture shown is the one the machine will produce g_runahead
         fields from now with the input just read */
      host_show(video_fb, video_w, video_h);
@@ -1084,14 +1085,14 @@ index f51f79e..f7b9289 100644
  
  /* --load-slot: before the machine starts (main) */
 diff --git a/runtime/video.c b/runtime/video.c
-index 1a2af74..c5ad436 100644
+index 1a2af74..50c53b1 100644
 --- a/runtime/video.c
 +++ b/runtime/video.c
-@@ -15,6 +15,55 @@
+@@ -15,6 +15,62 @@
  #define SCREEN_W     768
  int video_w = SCREEN_W, video_h = SCREEN_LINES;
  uint32_t *video_fb;
-+int g_hotel_menu_mode;   /* 0=none, 1=main title (1P/2P/HS/DEMO), 2=PLAYER 1/NEW/RESTORE */
++int g_hotel_menu_mode;   /* 0=none, 1=main title (1P/2P/HS/DEMO), 2=player submenu, 3=high scores */
 +static uint32_t *g_pa_fb, *g_pb_fb;
 +static int hm_near_rgb(uint32_t p, int r, int g, int b, int tol) {
 +    int pr = (p >> 16) & 255, pg = (p >> 8) & 255, pb = p & 255;
@@ -1111,6 +1112,13 @@ index 1a2af74..c5ad436 100644
 +    if (hm_near_rgb(g_pb_fb[130 * SCREEN_W + 120],  67, 173, 250, 22)) hits++;
 +    if (hm_near_rgb(g_pb_fb[210 * SCREEN_W + 648],  76, 201,  96, 30)) hits++;
 +    if (hits < 6) return 0;
++    /* The high score heading occupies a separate strip above the names.
++       It remains in the original plane for instant saves and page changes. */
++    int heading = 0;
++    for (int y = 101; y <= 114; y++)
++        for (int x = 174; x < 594; x += 4)
++            if (g_pa_fb[y*SCREEN_W+x] >> 24) heading++;
++    if (heading > 500) return 3;
 +    /* Check Plane A opaque pixels in PLAYER 1/NEW/RESTORE column (x=264..300) vs 1P/2P/HS/DEMO column (x=304..463) */
 +    int left_op = 0, demo_op = 0, main_op = 0;
 +    for (int y = 141; y <= 157; y++)
@@ -1143,7 +1151,7 @@ index 1a2af74..c5ad436 100644
  
  /* ---------------------------------------------------------------- tables */
  #define MAXFCT 32
-@@ -571,6 +620,10 @@ static void compose_line(int y) {
+@@ -571,6 +627,10 @@ static void compose_line(int y) {
              }
          }
          out[x] = to_host(clampi(r, 0, 255), clampi(g, 0, 255), clampi(b, 0, 255));
@@ -1154,7 +1162,7 @@ index 1a2af74..c5ad436 100644
      }
  }
  
-@@ -608,8 +661,12 @@ static void draw_cursor(void) {
+@@ -608,8 +668,12 @@ static void draw_cursor(void) {
      }
  }
  
@@ -1167,7 +1175,7 @@ index 1a2af74..c5ad436 100644
      memset(&vs, 0, sizeof vs);
      vs.p[0].icf = vs.p[1].icf = 63;
  }
-@@ -703,6 +760,23 @@ void video_field(void) {
+@@ -703,6 +767,24 @@ void video_field(void) {
          } else ssig_count--;
      }
      field_count++;
@@ -1188,6 +1196,7 @@ index 1a2af74..c5ad436 100644
 +    g_hotel_menu_mode = getenv("CDI_NO_UI_ZH") ? 0 : detect_hotel_menu();
 +    if (g_hotel_menu_mode == 1) hotel_restore_plane_b_rect(290, 116, 488, 192);
 +    else if (g_hotel_menu_mode == 2) hotel_restore_plane_b_rect(264, 114, 462, 188);
++    else if (g_hotel_menu_mode == 3) hotel_restore_plane_b_rect(172, 100, 595, 115);
      draw_cursor();
      {
          extern void game_field(void);

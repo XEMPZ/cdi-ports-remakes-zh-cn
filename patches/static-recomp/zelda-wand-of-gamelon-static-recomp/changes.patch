@@ -1613,7 +1613,7 @@ index 88ca695..e0e57b4 100644
      memset(&vs, 0, sizeof vs);
      vs.p[0].icf = vs.p[1].icf = 63;
 diff --git a/tools/gen.py b/tools/gen.py
-index 2c26693..cd54e53 100644
+index 2c26693..254f310 100644
 --- a/tools/gen.py
 +++ b/tools/gen.py
 @@ -294,6 +294,9 @@ class Gen:
@@ -1626,12 +1626,15 @@ index 2c26693..cd54e53 100644
              try:
                  body = self.gen_insn(i, f)
              except Exception as ex:
-@@ -1093,6 +1096,18 @@ def write_config_header(outdir, cfg, analyses):
+@@ -1093,6 +1096,21 @@ def write_config_header(outdir, cfg, analyses):
          o.write('\n'.join(lines) + '\n')
  
  
 +# Instruction addresses in the supported US release. Keep gen/ disposable.
 +ZH_HOOKS = {
++    # Both continue and timeout leave death_loop here. Its hidden page
++    # may remain intact for the entire next life.
++    0x109474: '  { extern void ui_zh_clear_all(void); ui_zh_clear_all(); }',
 +    0x101a94: '  { extern int ui_zh_wand_hook(uint32_t); if (ui_zh_wand_hook(0x101a94u)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
 +    0x101b42: '  { extern int ui_zh_wand_hook(uint32_t); if (ui_zh_wand_hook(0x101b42u)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
 +    0x101bf4: '  { extern int ui_zh_wand_hook(uint32_t); ui_zh_wand_hook(0x101bf4u); }',

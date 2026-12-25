@@ -50,7 +50,7 @@ MAP4 = {
 "bring your own breeze.": "带来属于你\n的微风。",
 "can scroll = $85$": "可滚动数 = $85$",
 "chasm rift with the\nladder... it would've\nsaved me months!": "用梯子越过\n那道深渊裂缝……\n那能省我几个月！",
-"children, who hunger\nand are chilled by the\nwind.": "孩子们，他们饥肠\n辘辘，被寒风\n冻得发抖。",
+"children, who hunger\nand are chilled by the\nwind.": "孩子们一顿饭钱。\n他们饥肠辘辘，被\n寒风冻得发抖。",
 "colder than Ganon's\nheart up here, but I've\nendured worse. Once,": "这里比加农的心\n还冷，可我受过\n更苦的。曾经，",
 "coming close!\nWhy, what a great\nevent! Whoo who!": "就要来了！\n哎呀，真是件大事！\n呼喂！",
 "construction. No\none comes to me for\nquarry stones.": "建造用的。\n没人来我这儿\n买采石。",

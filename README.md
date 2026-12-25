@@ -6,7 +6,7 @@
 
 ---
 
-本轮变更和验证范围见[八作回归记录](docs/回归测试.md)。旧版 DX 补丁无法用 Floating IPS 正常应用，请重新下载对应的 BPS。
+本轮变更和验证范围见[八作回归记录](docs/回归测试.md)。DX 中文修订版 v5 补齐了“饥肠辘辘”的字形，修正了乞丐对话的分页。请用原版 ROM 应用新版 BPS。
 
 ## 收录作品与上游项目 / 下载地址一览
 
@@ -28,7 +28,7 @@
 | **The Faces of Evil Remastered (`FOER v1.4.2`)** | GameMaker Studio 2 (YYC) | [Internet Archive 归档 (`foer-wogr-patched-12-9-20`)](https://archive.org/details/foer-wogr-patched-12-9-20)（原发布页已下架） | `xdelta3` 差分：修补缺字方块、ASCII 墨宽、分隔线偏移、俄语/UI 残留、57 条智能换行、`（民乐）`→`（宫殿音乐）`、`合成音：`→`（合成音）` |
 | **The Wand of Gamelon Remastered (`WOGR v1.4.2`)** | GameMaker Studio 2 (YYC) | [Internet Archive 归档 (`foer-wogr-patched-12-9-20`)](https://archive.org/details/foer-wogr-patched-12-9-20)（原发布页已下架） | `xdelta3` 差分：修补缺字方块、ASCII 墨宽、分隔线偏移、俄语/UI 残留、49 条智能换行（实测 `Impa's Wisdom` 与背包） |
 | **Zelda's Adventure Remastered (`ZAR v0.1.4`)** | GameMaker Studio 2 (VM) | [JappaWakka/ZeldasAdventureRemastered](https://github.com/JappaWakka/ZeldasAdventureRemastered) | `xdelta3` 差分 + `Localization/` JSON/PNG：**修复上游 `v0.1.4` 经典模式（`RemasteredMode=0`）`OriginX` 必崩 Bug**、修正 `Shurmak` 残留、实测全 7 座神庙地图与教程 WebM 字幕 |
-| **Zelda's Adventure DX (`v2.2.0`, GB / GBC 双版)** | GB Studio 4.x | 源码：[john-lay/zeldas-adventure](https://github.com/john-lay/zeldas-adventure)<br>试玩/下载：[john-lay.itch.io/zeldas-adventure](https://john-lay.itch.io/zeldas-adventure) | **BPS 差分补丁**（DMG 黑白 & GBC 彩色双版）：1,164 字 12×12 字库、401 节点/803 页文本、静态审计 `p0=0,p1=0,p2=0`、MesenCE 16/16 即时存档 `MAD=0.0000` |
+| **Zelda's Adventure DX (`v2.2.0`, GB / GBC 双版)** | GB Studio 4.x | 源码：[john-lay/zeldas-adventure](https://github.com/john-lay/zeldas-adventure)<br>试玩/下载：[john-lay.itch.io/zeldas-adventure](https://john-lay.itch.io/zeldas-adventure) | **BPS 差分补丁**（DMG 黑白 & GBC 彩色双版）：1,164 字 12×12 字库、401 节点/803 页文本，已检查缺字占位符 |
 
 ---
 
@@ -77,8 +77,10 @@ python tools/apply_xdelta_patches.py --game ZAR  --src "ZeldasAdventure v0.1.4" 
 
 ### 2. GB / GBC `Zelda's Adventure DX v2.2.0`（`BPS`）
 使用 Flips / Floating IPS 或任意 BPS 补丁工具，将 `patches/gb-gbc-demake/` 下对应补丁打到自备原版 ROM（基线 SHA-256：`4eff20602acae5629814c93d9f8b363906654f94fefde2cfc50632f521335f23`）：
-- GBC 彩色版：`Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（SHA-256：`f539274b9f66c60a32fbb2f55d3eca4599d2179ec96302b1cebb381237c94237`）
-- DMG 黑白版：`Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（SHA-256：`4bb23c5f06a87210b5999c263061fabb538a9d7c39eff974991e2cf2414fff7f`）
+- GBC 彩色版：`Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（SHA-256：`95e57ed06facbfefe2967f675c7a01a43f3722f9261c584c84a256f5af772fdd`）
+- DMG 黑白版：`Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（SHA-256：`6211d1b34f36465ac5c2f48290287898bae9e5bf94f3fdb9c2430a704b081952`）
+
+开局即可按 **Start** 打开或收起背包，**Select** 打开地图，**B** 使用当前武器或法术，**A** 用于交互和确认。模拟器的键盘映射可自行更改。[调试生命值和复位方法](docs/回归测试.md#操作与调试)。
 
 ### 3. 四作 PC 静态重编译版（源码补丁）
 请使用下表对应的上游提交。脚本按提交号识别游戏，检查本地改动、同名文件与补丁，再一次性复制所需文件，包括共享的 `gpu_preference.h` 和林克、加梅隆的语音索引。

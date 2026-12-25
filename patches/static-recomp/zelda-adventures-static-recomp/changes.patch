@@ -322,7 +322,7 @@ index 5fbe279..5c9cc31 100644
 +    }
  }
 diff --git a/runtime/cdfm.c b/runtime/cdfm.c
-index 7106f28..25bfed6 100644
+index 7106f28..304b837 100644
 --- a/runtime/cdfm.c
 +++ b/runtime/cdfm.c
 @@ -15,6 +15,15 @@ typedef struct {
@@ -369,17 +369,24 @@ index 7106f28..25bfed6 100644
      TRACE("play finished (err %d), sig %u", err, sig);
      if (sig) sig_send_pid(play.pid, sig);
  }
-@@ -143,15 +155,27 @@ void cdfm_sector_tick(void) {
+@@ -143,15 +155,38 @@ void cdfm_sector_tick(void) {
          WW(pcb, st);
          uint32_t size = (submode & 0x20) ? (is_a ? 2304 : 2324) : 2048;
          uint16_t achan = RW(pcb + 12);
 +        int is_zv = is_a && !strcmp(c->f->name, "zelda_voice.rtf") && chan >= 1 && chan <= 8;
++        /* HOW TO PLAY is a separate interleaved stream on the PAL disc.
++           Give its audio a distinct subtitle key, even when a seek or
++           state load resumes in the middle of the tutorial. */
++        unsigned sec = play.sector - 1;
++        int tutorial = is_a && chan == 1 && sec >= 21337 && sec <= 46057 &&
++                       !strcmp(c->f->name, "zelda_rl.rtf");
 +        double zv_t0 = is_zv ? (double)((int)play.sector - 1 - vbase[chan]) / 75.0 : 0.0;
++        if (tutorial) zv_t0 = (sec - 21337) / 75.0;
          if (!(is_v || is_a || is_d)) {
              /* empty sector: only its EOR/trigger/EOF bits matter */
          } else if (is_a && chan < 16 && (achan & (1u << chan))) {
 -            audio_feed_sector(raw);
-+            audio_feed_sector_voice(raw, is_zv ? chan : 0, zv_t0);
++            audio_feed_sector_voice(raw, tutorial ? 9 : (is_zv ? chan : 0), zv_t0);
          } else {
              uint32_t cil = is_v ? RL(pcb + 14) : is_a ? RL(pcb + 18) : RL(pcb + 22);
              if (cil && !(is_a && chan >= 16)) deliver_to_pcl(cil, chan, raw, size, submode, coding);
@@ -388,6 +395,10 @@ index 7106f28..25bfed6 100644
 +        /* zelda_voice.rtf streams through audio CIL (achan == 0) into the
 +           soundmap ring. Record each 128-byte ADPCM sound group's (chan, t)
 +           so audio.c can tag the exact sample decoded by sm_frame(). */
++        if (tutorial) {
++            g_voice_ch = 9;
++            g_voice_time = zv_t0;
++        }
 +        if (is_zv) {
 +            g_voice_ch = chan;
 +            g_voice_time = zv_t0;
@@ -398,7 +409,7 @@ index 7106f28..25bfed6 100644
          int ev = submode & 0x11;      /* EOR or trigger */
          if (submode & 1) {
              uint32_t rec = RL(pcb + 4);
-@@ -185,6 +209,10 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -185,6 +220,10 @@ int cdfm_setstat(int h, uint32_t code) {
          play.pid = os9_cur_pid();
          play.sector = hs[h].pos / 2048;
          play.nsec = (hs[h].f->size + 2047) / 2048;
@@ -409,7 +420,7 @@ index 7106f28..25bfed6 100644
          WW(play.pcb, 0);
          TRACE("SS_Play %s pcb %06x from sector %u chan %08x achan %04x rec %u",
                hs[h].f->name, play.pcb, play.sector, RL(play.pcb + 8), RW(play.pcb + 12), RL(play.pcb + 4));
-@@ -206,6 +234,7 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -206,6 +245,7 @@ int cdfm_setstat(int h, uint32_t code) {
          if (play.active) {
              TRACE("SS_Abort");
              play.active = 0;
@@ -417,7 +428,7 @@ index 7106f28..25bfed6 100644
          }
          return 0;
      case 0x30: /* SS_Seek (async) */
-@@ -242,4 +271,6 @@ void cdfm_state(StateBuf *s) {
+@@ -242,4 +282,6 @@ void cdfm_state(StateBuf *s) {
          if (s->loading) hs[i].f = fi >= 0 && fi < disc_num_files() ? disc_file(fi) : NULL;
      }
      ST_VAR(s, play);

@@ -1338,7 +1338,7 @@ index ea9e0b6..7dfe71a 100644
      /* 0 normal, 1 real field shown later by run-ahead, 2 run-ahead (hidden),
         3 last run-ahead field (shown) */
 diff --git a/tools/gen.py b/tools/gen.py
-index b2ffc41..4952769 100644
+index b2ffc41..79f99e6 100644
 --- a/tools/gen.py
 +++ b/tools/gen.py
 @@ -294,6 +294,9 @@ class Gen:
@@ -1351,12 +1351,15 @@ index b2ffc41..4952769 100644
              try:
                  body = self.gen_insn(i, f)
              except Exception as ex:
-@@ -1070,6 +1073,21 @@ HOOKS = {
+@@ -1070,6 +1073,24 @@ HOOKS = {
  }
  
  
 +# Instruction addresses in the supported US release. Keep gen/ disposable.
 +ZH_HOOKS = {
++    # Both continue and timeout leave death_loop here. Its hidden page
++    # may remain intact for the entire next life.
++    0x1092fa: '  { extern void ui_zh_clear_all(void); ui_zh_clear_all(); }',
 +    0x101a90: '  { extern int ui_zh_link_hook(uint32_t); if (ui_zh_link_hook(0x101a90u)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
 +    0x101b3e: '  { extern int ui_zh_link_hook(uint32_t); if (ui_zh_link_hook(0x101b3eu)) { uint32_t ra_ = RL(A(7)); A(7) += 4; return ra_; } }',
 +    0x101bf0: '  { extern int ui_zh_link_hook(uint32_t); ui_zh_link_hook(0x101bf0u); }',

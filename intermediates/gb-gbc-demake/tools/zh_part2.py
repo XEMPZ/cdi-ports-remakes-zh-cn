@@ -81,7 +81,7 @@ MAP2 = {
 "Noise": "声响",
 "Not everyone here is\nso ill of temper.": "这里并非人人都\n脾气那么坏。",
 "Nothing ever happens\nhere! When people do\ncome, they're even ": "这里从没什么事发生！\n就算有人来，他们\n甚至更",
-"Oh! Fair Princess, pity\na suffering creature\nexiled from Great": "哦！美丽的公主，\n可怜一个被逐出大",
+"Oh! Fair Princess, pity\na suffering creature\nexiled from Great": "哦！美丽的公主，\n请可怜可怜我吧！",
 "Oh, I'm sorry, but the\nlodge is full. You are\nwelcome to rest here": "哦，抱歉，旅店\n住满了。不过你\n可以在此歇息",
 "One as small as thee put\nto flight my brother?!\nThis, I MUST test!": "像你这样的小家伙\n竟击退了我兄弟？！\n这我非得试试！",
 "Ooooohh! Er, that was\nsmart! Er, uh, come\nagain, little one!": "哦哦哦！呃，干得\n漂亮！呃，再会，\n小家伙！",

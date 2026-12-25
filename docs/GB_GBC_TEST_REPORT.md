@@ -1,6 +1,19 @@
-# 《Zelda's Adventure DX v2.2.0》简体中文版 QA 测试报告（v4 最终版）
+# 《Zelda's Adventure DX v2.2.0》简体中文版 QA 测试报告
 
-> 下列 BPS 大小及哈希已更新。新版用 Floating IPS 重建并回放，目标 ROM 与原 v4 中文版逐字节一致。详见[八作回归记录](回归测试.md)。
+## v5 字库与文本修订
+
+本次保留 v4 的字形编号及脚本长度。旧检测只查空白，漏掉了有像素的缺字符号。Fusion Pixel 12px 缺少 U+8F98“辘”，现已单独补画 12×12 字形，并检查全部 1,164 个字位。修正旅店外乞丐跨页对话，保留“他们饥肠辘辘，被寒风冻得发抖。”两个版本都在临时测试副本中用实际文字引擎检查了“辘”的显示。没有走到旅店重放整段对话。
+
+使用自备原版 ROM 和 [README 中的 BPS](../README.md)。两份补丁经 Floating IPS 回放，输出与本轮目标 ROM 逐字节一致。已有下方 v4 中文 ROM 时，也可运行 `python intermediates/gb-gbc-demake/tools/upgrade_v4.py <v4输入文件> <新文件>` 生成相同的 v5 结果。保留原文件并先备份存档。
+
+| 版本 | BPS 字节数 | 输出 ROM 的 SHA-256 |
+| --- | ---: | --- |
+| DMG | 207,609 | `eb49c5df5a13ba650c4de50bfecdaedbdf6d67638aa8e9af261e5cf30726ab91` |
+| GBC | 204,080 | `eac3ce4d3d809b61026c56a5e13cf7464e2c7109b0c05038b380955129161e90` |
+
+## v4 历史记录
+
+以下文件大小、哈希、即时存档和静态审计结果均对应 v4。当时的静态检测无法识别空心方框。
 
 - 日期：2026-12-22
 - 工程：`project/gbstudio`（GB Studio 4.1.2 + 自定义 12×12 C 字库引擎；`project_dmg` 仅 `settings.colorMode="mono"` 不同）

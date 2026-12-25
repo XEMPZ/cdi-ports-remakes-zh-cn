@@ -11,3 +11,4 @@ Map	地图
 TREASURES	宝物
 WEAPONS	武器
 Tolemac	托莱马克
+Forest of Ogham	欧甘森林

@@ -69,7 +69,7 @@ MAP3 = {
 "Who who who who!\nThose Moblins up there\nare so slow and stupid!": "呼呼呼呼！\n上头那些莫布林\n又慢又笨！",
 "Whoo who! Oh whee,\nwhat do we have here?\nA human person's ": "呼喂！哦哟，\n我们这儿来了\n什么？一个人类",
 "Why spend a whole life-\ntime being defeated like\nme? Get it over with...": "何必像我一样\n一辈子被人打败？\n早点认输算了……",
-"Wimbich in the north! I\nask only enough for a\nsingle meal for my": "在北边的温比奇！\n我只要够我吃\n一顿饭的钱就",
+"Wimbich in the north! I\nask only enough for a\nsingle meal for my": "我被逐出了北方的\n大温比奇。请给我",
 "With his nose,\nof course! ": "当然是用\n鼻子啦！",
 "Would you like to\nreturn to shore?": "你想返回\n岸边吗？",
 "Would you like to sail\nback to the Seacoast\nInn?": "你想航行回到\n海岸\n客栈吗？",

@@ -56,6 +56,8 @@ def check_static(game):
     require(glyphs == sorted(set(glyphs)), "glyph table must be sorted and unique")
     require(not used.difference(glyphs), f"missing glyphs {used.difference(glyphs)}")
     if game.startswith("zelda-adventures-"):
+        require(324 <= ends.get("voice9", 0) <= 329.6, "incomplete PAL tutorial")
+        require(ui.get("Forest of Ogham") == "欧甘森林", "forest sign")
         require((folder / "za_menu_zh.rgba").stat().st_size == 640 * 480 * 4, "PAL menu size")
     if game.startswith(("link-", "zelda-wand-")):
         # Mirror the 300-sector gap used by cdfm.c. The remaining group has music only.
@@ -87,6 +89,34 @@ def bps_number(data):
     raise ValueError("truncated BPS integer")
 
 
+def check_dx_font():
+    folder = ROOT.parents[1] / "intermediates/gb-gbc-demake/tools"
+    def load(name):
+        return json.loads((folder / name).read_text(encoding="utf-8"))
+
+    chars = load("cjk_charset.json")["charset"]
+    index = load("cjk_index.json")
+    require(len(chars) == len(index) and all(index[c] == i for i, c in enumerate(chars)),
+            "DX index mismatch")
+    for table in ("zh_all.json", "zh_extra.json", "ui_labels.json"):
+        for text in load(table).values():
+            for ch in text:
+                require(ch.isspace() or ch in index, f"DX missing {ch!r} in {table}")
+    # Fusion Pixel's missing glyph is a nonempty 12x12 hollow square.
+    missing = bytes.fromhex("fff0" + "8010" * 10 + "fff0")
+    for bank, start in enumerate(range(0, len(chars), 512)):
+        data = (folder / f"cjk_font_{bank}.c").read_text(encoding="utf-8")
+        glyphs = [bytes(int(x, 16) for x in re.findall(r"0x([0-9A-F]{2})", row))
+                  for row in data.splitlines() if row.startswith("0x")]
+        group = chars[start:start + 512]
+        require(len(glyphs) == len(group), f"DX bank {bank} size")
+        for ch, glyph in zip(group, glyphs):
+            require(len(glyph) == 24, f"DX malformed {ch!r}")
+            if not ch.isspace():
+                require(any(glyph) and glyph != missing, f"DX placeholder {ch!r}")
+    print(f"DX: {len(chars)} glyphs verified")
+
+
 def check_deltas():
     folder = ROOT.parent / "fan-remakes"
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
@@ -110,4 +140,5 @@ if __name__ == "__main__":
     require((ROOT / "gpu_preference.h").is_file(), "missing shared DXGI selector")
     for name in BASES.values():
         check_static(name)
+    check_dx_font()
     check_deltas()
