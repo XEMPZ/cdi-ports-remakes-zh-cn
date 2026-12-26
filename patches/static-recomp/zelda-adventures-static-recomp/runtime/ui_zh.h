@@ -23,3 +23,7 @@ static inline uint32_t ui_rgba(int r, int g, int b, int a) {
     return ((uint32_t)(a & 0xFF) << 24) | ((uint32_t)(b & 0xFF) << 16) |
            ((uint32_t)(g & 0xFF) << 8)  | (uint32_t)(r & 0xFF);
 }
+
+/* Native PAL scroll labels, composed before scaling and filtering. */
+typedef void (*UiScrollFn)(uint32_t *dst, int cx, int y, int size, float fade, const char *label);
+const uint32_t *ui_zh_scrolls(const uint32_t *src, int w, int h, UiScrollFn draw);

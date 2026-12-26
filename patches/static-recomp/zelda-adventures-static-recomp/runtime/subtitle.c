@@ -5,9 +5,9 @@
      voice6  12.50 15.20  字幕文本
      *       1640  1790   字幕文本
 
-   voiceN is a voice track of zelda_voice.rtf (the eight interleaved audio
-   channels of that file); the numbers are seconds on that channel's own
-   timeline: sector / 75 minus the channel's first sector.  The second form
+   voice1..8 are channels of zelda_voice.rtf. voice9..18 are individual
+   movie clips in zelda_rl.rtf. Times are seconds from the first audio
+   sector of the channel or clip, at 75 sectors per second. The second form
    is absolute: emulated video fields.  A voice entry wins while that channel
    is playing. */
 #include "runtime.h"

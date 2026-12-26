@@ -365,53 +365,6 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
         if (name) text_fn(dst_x, dst_y + dst_h * 3 / 280, dst_h / 310.0f,
                           ui_rgba(176,245,153,255), 0, name, 1, dst_w);
     }
-    /* Inventory scrolls. Match the fixed stone frame, independent of the
-       selected item, sword position or save. Coordinates are PAL source pixels. */
-    if (fb && fw == 768 && fh == 280 && rect_fn && text_fn) {
-        static const int stone[][5] = {
-            {50,40,255,255,230}, {50,188,163,163,144}, {718,60,86,76,47},
-            {358,46,38,38,19}, {458,107,173,163,153}, {453,237,221,211,192},
-            {83,176,182,173,153}, {602,120,124,124,105}
-        };
-        float f = parchment_fade(fb, stone, 8);
-        if (f > 0) {
-            static const struct { int x, y, w, h; const char *key; } strips[] = {
-                {112,65,92,28,"Map"}, {566,65,92,28,"Exit"},
-                {118,119,166,10,"TREASURES"}, {112,178,162,10,"WEAPONS"}
-            };
-            float sx = dst_w / fw, sy = dst_h / fh;
-            for (int i = 0; i < 4; i++) {
-                int x = strips[i].x, y = strips[i].y, w = strips[i].w, h = strips[i].h;
-                const char *zh = ui_zh_lookup(strips[i].key);
-                if (!zh) continue;
-                float sz = dst_h / (i < 2 ? 210.0f : 410.0f);
-                rect_fn(dst_x+x*sx, dst_y+y*sy, w*sx, h*sy, ui_rgba((int)(237*f),(int)(193*f),(int)(136*f),255));
-                text_fn(dst_x+x*sx, dst_y+(y+h*0.5f)*sy-7*sz, sz,
-                        ui_rgba((int)(50*f),(int)(22*f),(int)(8*f),255), 0, zh, 1, w*sx);
-                draw_za_cursor_overlay(dst_x,dst_y,dst_w,dst_h,fb,fw,fh,
-                                       (float)x/fw,(float)y/fh,(float)(x+w)/fw,
-                                       (float)(y+h)/fh,f,rect_fn);
-            }
-        }
-    }
-    /* The map title is part of the parchment. Only cover the ink inside
-       the small rolled label when the map and both rollers are present. */
-    if (fb && fw == 768 && fh == 280 && rect_fn && text_fn &&
-        near_rgb(fb[64*fw + 50], 0, 0, 0, 5)) {
-        static const int paper[][5] = {
-            {110,80,239,173,124}, {120,90,163,115,76}, {226,63,239,153,105},
-            {230,87,105,58,38}, {410,54,250,230,211}
-        };
-        float f = parchment_fade(fb, paper, 5);
-        const char *zh = ui_zh_lookup("Tolemac");
-        if (f > 0 && zh) {
-            float sx = dst_w / fw, sy = dst_h / fh;
-            rect_fn(dst_x+125*sx, dst_y+67*sy, 96*sx, 18*sy,
-                    ui_rgba((int)(255*f),(int)(226*f),(int)(199*f),255));
-            text_fn(dst_x+125*sx, dst_y+70*sy, dst_h/360.0f,
-                    ui_rgba((int)(42*f),(int)(19*f),(int)(6*f),255), 0, zh, 1, 96*sx);
-        }
-    }
     float fade = rect_fn ? detect_za_menu_fade(fb, fw, fh) : 0.0f;
     if (fade > 0.0f) {
         draw_za_file_menu(dst_x, dst_y, dst_w, dst_h, fb, fw, fh, fade, rect_fn, text_fn);
@@ -429,4 +382,77 @@ void ui_zh_draw(float dst_x, float dst_y, float dst_w, float dst_h,
         text_fn(ox + 6.0f * scale, oy + 1.0f * scale, scale,
                 ui_rgba(255, 236, 105, 255), ui_rgba(0, 0, 0, 255), osd, 0, 0);
     }
+}
+
+/* Retain the actual parchment, including the selection highlight. Repair
+   dark ink from the nearest light paper samples in the unmodified field.
+   Pixels are doubled horizontally. Never write to the game's framebuffer. */
+static int is_paper(uint32_t c, float f) {
+    return ((c>>16)&255) >= 211*f && ((c>>8)&255) >= 158*f && (c&255) >= 38*f;
+}
+
+static int sword(uint32_t c, float f) {
+    return (c&255) == 0 && ((c>>16)&255) == ((c>>8)&255) && ((c>>8)&255) >= 240*f;
+}
+
+static uint32_t repair_ink(const uint32_t *p, float f) {
+    if (is_paper(*p,f) || sword(*p,f)) return *p;
+    for (int d = 1; d <= 7; ++d) {
+        int r = 0, g = 0, b = 0, n = 0;
+        for (int dy = -d; dy <= d; ++dy) {
+            int dx = 2*(d - abs(dy));
+            for (int x = -dx; x <= dx; x += dx ? 2*dx : 1) {
+                uint32_t c = p[dy*768+x];
+                if (!is_paper(c,f)) continue;
+                r += (c>>16)&255; g += (c>>8)&255; b += c&255;
+                ++n;
+            }
+        }
+        if (n) return (*p & 0xff000000u) | ((r/n)<<16) | ((g/n)<<8) | (b/n);
+    }
+    return *p;
+}
+
+const uint32_t *ui_zh_scrolls(const uint32_t *src, int w, int h, UiScrollFn draw) {
+    if (!src || w != 768 || h != 280 || getenv("CDI_NO_UI_ZH")) return src;
+    static const int stone[][5] = {
+        {50,40,255,255,230}, {50,188,163,163,144}, {718,60,86,76,47},
+        {358,46,38,38,19}, {458,107,173,163,153}, {453,237,221,211,192},
+        {83,176,182,173,153}, {602,120,124,124,105}
+    };
+    static const int paper[][5] = {
+        {110,80,239,173,124}, {120,90,163,115,76}, {226,63,239,153,105},
+        {230,87,105,58,38}, {410,54,250,230,211}
+    };
+    static const struct {
+        int x0, x1, y0, y1, cx, cy, size;
+        const char *key;
+    } labels[] = {
+        {112,200,67,88,158,78,15,"Map"}, {574,656,65,91,614,78,15,"Exit"},
+        {122,272,119,127,200,123,9,"TREASURES"}, {120,258,178,186,192,182,9,"WEAPONS"},
+        {126,220,67,84,174,76,9,"Tolemac"}
+    };
+    float f = parchment_fade(src, stone, 8);
+    int map = f == 0;
+    if (map && near_rgb(src[64*w+50],0,0,0,5)) f = parchment_fade(src, paper, 5);
+    if (f == 0) return src;
+    static uint32_t stage[768*280];
+    memcpy(stage, src, sizeof stage);
+    for (int i = map ? 4 : 0; i < (map ? 5 : 4); ++i) {
+        const char *zh = ui_zh_lookup(labels[i].key);
+        if (!zh || !*zh) continue;
+        int y0 = labels[i].y0, y1 = labels[i].y1;
+        for (int y = y0; y <= y1; ++y) {
+            /* Follow the sloping rolled edges. */
+            int left = i == 0 ? 110 + (y-y0)/4*2 : i == 1 ? 576 - (y-y0)/4*2 : labels[i].x0;
+            int right = labels[i].x1 - (i == 1 ? (y-y0)/12*2 : 0);
+            for (int x = left; x <= right+1; ++x)
+                stage[y*w+x] = repair_ink(src+y*w+x,f);
+        }
+        draw(stage, labels[i].cx, labels[i].cy, labels[i].size, f, zh);
+        for (int y = y0; y <= y1; ++y)
+            for (int x = labels[i].x0-6; x <= labels[i].x1+6; ++x)
+                if (sword(src[y*w+x],f)) stage[y*w+x] = src[y*w+x];
+    }
+    return stage;
 }

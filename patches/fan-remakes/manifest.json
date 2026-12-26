@@ -51,9 +51,9 @@
       "base_size": 98234988,
       "base_sha256": "7a924cf9bec27abc421fcd0076c3baa0fd8abbed70f54f35c1b3d24e1140d3ea",
       "target_size": 100495340,
-      "target_sha256": "c3545bc15a2b92a63959a95db8ec4f937332b1df10fbbe8f741dad2faeb1ca23",
-      "patch_size": 2021306,
-      "patch_sha256": "8a4f5cdcbdaa2d70bd57d6668e1f0618a89290a87409ac3858cb5e55c3517727"
+      "target_sha256": "35c75c9dc99f56f0870ed6ad2eb10ca17e33916852a650e9098055fb2e4c6ece",
+      "patch_size": 1200845,
+      "patch_sha256": "dfb0e1de14c8c85e5e3bbd479dea7cbd6eeb7363f23ef79518be719bc0eaf360"
     }
   ],
   "zar_localization_files": [
@@ -159,8 +159,8 @@
     },
     {
       "relpath": "StringsCN.json",
-      "size": 38241,
-      "sha256": "92ab7e3c7c5151e788f1fcb555f9d6a6aaf327c10d947393ea4fe2067b77c512"
+      "size": 38267,
+      "sha256": "9b243ea00a4a8ea84dd4d3f0859878cfc09a424fcfafefec86b617fc8c227c3a"
     }
   ]
 }

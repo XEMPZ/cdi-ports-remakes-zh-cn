@@ -57,6 +57,12 @@ def check_static(game):
     require(not used.difference(glyphs), f"missing glyphs {used.difference(glyphs)}")
     if game.startswith("zelda-adventures-"):
         require(324 <= ends.get("voice9", 0) <= 329.6, "incomplete PAL tutorial")
+        # The PAL introduction and shrine cutscenes share one physical
+        # audio channel. Each clip has its own zero-based subtitle clock.
+        clip_counts = (14, 4, 3, 4, 3, 6, 4, 3, 8)
+        keys = Counter(line.split()[0] for line in lines(folder / "subtitles.txt"))
+        for clip, expected in enumerate(clip_counts, 10):
+            require(keys[f"voice{clip}"] == expected, f"incomplete PAL clip {clip}")
         require(ui.get("Forest of Ogham") == "欧甘森林", "forest sign")
         require((folder / "za_menu_zh.rgba").stat().st_size == 640 * 480 * 4, "PAL menu size")
     if game.startswith(("link-", "zelda-wand-")):
