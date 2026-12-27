@@ -255,7 +255,7 @@ index 0991bdc..4f044ff 100644
      SIO(b, disc_st);
      SIO(b, sms);
 diff --git a/runtime/cdfm.c b/runtime/cdfm.c
-index 2f93a1a..2671f5d 100644
+index 2f93a1a..12511c3 100644
 --- a/runtime/cdfm.c
 +++ b/runtime/cdfm.c
 @@ -12,13 +12,77 @@
@@ -380,7 +380,7 @@ index 2f93a1a..2671f5d 100644
      TRACE("play finished (err %d), sig %u", err, sig);
      if (sig) sig_send_pid(play.pid, sig);
  }
-@@ -147,7 +214,17 @@ void cdfm_sector_tick(void) {
+@@ -147,7 +214,31 @@ void cdfm_sector_tick(void) {
          if (!(is_v || is_a || is_d)) {
              /* empty sector: only its EOR/trigger/EOF bits matter */
          } else if (is_a && chan < 16 && (achan & (1u << chan))) {
@@ -395,11 +395,25 @@ index 2f93a1a..2671f5d 100644
 +                    vt0 = g_voice_rel;
 +                }
 +            }
++            /* Help switches from the animation to one of two banks of
++               interleaved mono clips in the three copies of the data file.
++               Each channel has its own clock, one sector per 16 sectors. */
++            if (coding == 4 && (!strcmp(c->f->name, "ldata.rtr") ||
++                !strcmp(c->f->name, "ldata1.rtr") || !strcmp(c->f->name, "ldata2.rtr"))) {
++                unsigned sec = play.sector - 1;
++                unsigned start = sec < 14251 ? 13710 : 14251;
++                unsigned clip = (start == 13710 ? 0 : 16) + chan;
++                if (sec >= start + chan && sec < 14678 && clip < 27 &&
++                    (sec - start - chan) % 16 == 0) {
++                    vid = g_voice_grp_vid = HELP_VOICE_BASE + (int)clip + 1;
++                    vt0 = g_voice_rel = (sec - start - chan) / 75.0;
++                }
++            }
 +            audio_feed_sector_voice(raw, vid, vt0);
          } else {
              uint32_t cil = is_v ? RL(pcb + 14) : is_a ? RL(pcb + 18) : RL(pcb + 22);
              if (cil && !(is_a && chan >= 16)) deliver_to_pcl(cil, chan, raw, size, submode, coding);
-@@ -168,9 +245,21 @@ void cdfm_sector_tick(void) {
+@@ -168,9 +259,21 @@ void cdfm_sector_tick(void) {
      if (submode & 0x80) { play_finish(0); return; }
  }
  
@@ -421,7 +435,7 @@ index 2f93a1a..2671f5d 100644
          if (play.active) {
              char bt[256]; int k = 0;
              for (int i = 0; i < 40 && k < 200; i++) {
-@@ -185,6 +274,20 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -185,6 +288,20 @@ int cdfm_setstat(int h, uint32_t code) {
          play.pcb = A(0);
          play.pid = os9_cur_pid();
          play.sector = hs[h].pos / 2048;
@@ -442,7 +456,7 @@ index 2f93a1a..2671f5d 100644
          play.nsec = (hs[h].f->size + 2047) / 2048;
          WW(play.pcb, 0);
          TRACE("SS_Play %s pcb %06x from sector %u chan %08x achan %04x rec %u",
-@@ -207,6 +310,7 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -207,6 +324,7 @@ int cdfm_setstat(int h, uint32_t code) {
          if (play.active) {
              TRACE("SS_Abort");
              play.active = 0;
@@ -450,7 +464,7 @@ index 2f93a1a..2671f5d 100644
          }
          return 0;
      case 0x30: /* SS_Seek (async) */
-@@ -242,4 +346,8 @@ void cdfm_state_io(SBuf *b) {
+@@ -242,4 +360,8 @@ void cdfm_state_io(SBuf *b) {
          if (b->load) hs[i].f = fi >= 0 ? disc_file(fi) : NULL;
      }
      SIO(b, play);
@@ -1143,7 +1157,7 @@ index 20feab9..31329c8 100644
      return 0;
  }
 diff --git a/runtime/runtime.h b/runtime/runtime.h
-index 6b5fd74..92400d2 100644
+index 6b5fd74..34da04a 100644
 --- a/runtime/runtime.h
 +++ b/runtime/runtime.h
 @@ -83,7 +83,10 @@ int  cdfm_busy(void);
@@ -1182,6 +1196,13 @@ index 6b5fd74..92400d2 100644
  int  host_audio_queued(void);
  
  /* ---- cheats / on-screen messages (cheats.c) */
+@@ -132,3 +145,6 @@ int  portable_rom_path(char *out, size_t n);     /* disc image from linkfoe.ini
+ void portable_save_rom(const char *path);
+ int  portable_pick_rom(char *out, size_t n);     /* "locate disc image" dialog */
+ void portable_check_update(void);
++
++/* Disjoint from animation sector IDs. */
++#define HELP_VOICE_BASE 200000
 diff --git a/runtime/sprinterp.c b/runtime/sprinterp.c
 index 7d641b6..a8be839 100644
 --- a/runtime/sprinterp.c

@@ -78,6 +78,17 @@ def check_static(game):
             groups[group] += 1
             previous, expected = sector, expected + 1
         music = "voice:76500" if game.startswith("link-") else "voice:88500"
+        # Help and the two disc warnings are in the data file. The selected
+        # mono channel advances by 16/75 second per sector, just like 4032/18900.
+        help_sectors = (
+            (16, 23, 17, 17, 11, 19, 15, 15, 17, 8, 17, 12, 34, 21, 19, 22, 26, 21, 20, 19, 19, 21, 23, 25, 14, 25, 27)
+            if game.startswith("link-") else
+            (15, 16, 14, 12, 9, 12, 16, 13, 12, 6, 12, 9, 31, 18, 14, 21, 22, 16, 17, 18, 17, 17, 21, 22, 16, 27, 24)
+        )
+        for clip, sectors in enumerate(help_sectors):
+            key = f"help:{clip}"
+            groups[key] = sectors
+            require(ends.get(key, 0) >= sectors * 16 / 75 - 0.12, f"incomplete {key}")
         require(set(groups) == set(ends) | {music} and music not in ends, "voice groups")
         for key, end in ends.items():
             require(end <= groups[key] * 4032 / 18900 + 0.01, f"overrun {key}")

@@ -312,7 +312,7 @@ index 1314498..af2687d 100644
  }
  
 diff --git a/runtime/cdfm.c b/runtime/cdfm.c
-index d1e054b..b5a6b8a 100644
+index d1e054b..575e9b2 100644
 --- a/runtime/cdfm.c
 +++ b/runtime/cdfm.c
 @@ -15,6 +15,62 @@ typedef struct {
@@ -444,7 +444,7 @@ index d1e054b..b5a6b8a 100644
      TRACE("play finished (err %d), sig %u", err, sig);
      if (sig) sig_send_pid(play.pid, sig);
  }
-@@ -180,7 +258,16 @@ void cdfm_sector_tick(void) {
+@@ -180,7 +258,30 @@ void cdfm_sector_tick(void) {
          if (!(is_v || is_a || is_d)) {
              /* empty sector: only its EOR/trigger/EOF bits matter */
          } else if (is_a && chan < 16 && (achan & (1u << chan))) {
@@ -458,11 +458,25 @@ index d1e054b..b5a6b8a 100644
 +                    vt0 = g_voice_rel;
 +                }
 +            }
++            /* Help switches from the animation to one of two banks of
++               interleaved mono clips in the three copies of the data file.
++               Each channel has its own clock, one sector per 16 sectors. */
++            if (coding == 4 && (!strcmp(c->f->name, "zdata.rtr") ||
++                !strcmp(c->f->name, "zdata1.rtr") || !strcmp(c->f->name, "zdata2.rtr"))) {
++                unsigned sec = play.sector - 1;
++                unsigned start = sec < 15162 ? 14669 : 15162;
++                unsigned clip = (start == 14669 ? 0 : 16) + chan;
++                if (sec >= start + chan && sec < 15588 && clip < 27 &&
++                    (sec - start - chan) % 16 == 0) {
++                    vid = g_voice_grp_vid = HELP_VOICE_BASE + (int)clip + 1;
++                    vt0 = g_voice_rel = (sec - start - chan) / 75.0;
++                }
++            }
 +            audio_feed_sector_voice(raw, vid, vt0);
          } else {
              uint32_t cil = is_v ? RL(pcb + 14) : is_a ? RL(pcb + 18) : RL(pcb + 22);
              if (cil && !(is_a && chan >= 16)) deliver_to_pcl(cil, chan, raw, size, submode, coding);
-@@ -219,6 +306,8 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -219,6 +320,8 @@ int cdfm_setstat(int h, uint32_t code) {
          play.pid = os9_cur_pid();
          play.sector = hs[h].pos / 2048;
          play.nsec = (hs[h].f->size + 2047) / 2048;
@@ -471,7 +485,7 @@ index d1e054b..b5a6b8a 100644
          WW(play.pcb, 0);
          TRACE("SS_Play %s pcb %06x from sector %u chan %08x achan %04x rec %u",
                hs[h].f->name, play.pcb, play.sector, RL(play.pcb + 8), RW(play.pcb + 12), RL(play.pcb + 4));
-@@ -240,6 +329,7 @@ int cdfm_setstat(int h, uint32_t code) {
+@@ -240,6 +343,7 @@ int cdfm_setstat(int h, uint32_t code) {
          if (play.active) {
              TRACE("SS_Abort");
              play.active = 0;
@@ -1336,7 +1350,7 @@ index b30a0b3..134869a 100644
      return 0;
  }
 diff --git a/runtime/runtime.h b/runtime/runtime.h
-index 4ed18f3..17fc15d 100644
+index 4ed18f3..c6703bb 100644
 --- a/runtime/runtime.h
 +++ b/runtime/runtime.h
 @@ -18,7 +18,8 @@ void cpu_run_until(volatile int *flag);
@@ -1411,6 +1425,13 @@ index 4ed18f3..17fc15d 100644
  
  void *os9_snapshot_create(void);
  int os9_snapshot_restore(const void *snapshot);
+@@ -156,3 +182,6 @@ extern int g_invincible;
+ 
+ /* paths */
+ extern char g_data_dir[512];
++
++/* Disjoint from animation sector IDs. */
++#define HELP_VOICE_BASE 200000
 diff --git a/runtime/state.c b/runtime/state.c
 index 5ca720c..715d4e1 100644
 --- a/runtime/state.c

@@ -16,7 +16,7 @@
 typedef struct {
     char key[24];
     int relative;              /* 1 = seconds on the voice track / group */
-    int grp_sec;               /* >=0 for "voice:<grp_sec>", -1 otherwise */
+    int grp_sec;               /* animation sector or HELP_VOICE_BASE + clip, -1 otherwise */
     double a, b;               /* voice seconds */
     unsigned long long fa, fb; /* absolute fields */
     char *text;
@@ -59,6 +59,7 @@ void subtitle_load(const char *path) {
         Sub *s = &subs[nsubs++];
         snprintf(s->key, sizeof s->key, "%s", key);
         s->grp_sec = (strncmp(key, "voice:", 6) == 0) ? (int)strtol(key + 6, NULL, 10) : -1;
+        if (!strncmp(key, "help:", 5)) s->grp_sec = HELP_VOICE_BASE + (int)strtol(key + 5, NULL, 10);
         s->relative = (strcmp(key, "voice") == 0) || (s->grp_sec >= 0);
         s->a = a; s->b = b;
         s->fa = (unsigned long long)a; s->fb = (unsigned long long)b;

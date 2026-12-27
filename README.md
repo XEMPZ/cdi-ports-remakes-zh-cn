@@ -76,7 +76,8 @@ python tools/apply_xdelta_patches.py --game WOGR --src "WOGR v1.4.2 (Windows)" -
 python tools/apply_xdelta_patches.py --game ZAR  --src "ZeldasAdventure v0.1.4" --dst "ZeldasAdventure v0.1.4 (zh-CN)"
 ```
 
-- `FOER` / `WOGR`：在 `%LOCALAPPDATA%\FOER\language.ini` 与 `%LOCALAPPDATA%\WOGR\language.ini` 写入 `[settings]` + `language="6"`。
+- **FOER / WOGR**　Windows 安装脚本会尝试用系统的 .NET Framework 4 编译附带的 [中文设置工具](tools/GameSettings.cs)。关闭游戏后，运行输出目录的 `中文设置.exe` 即可开启中文字幕、选择 1 至 6 倍窗口或全屏、设置自动保存或解锁奖励菜单。调试功能默认不解锁。要使用上帝模式或无限物品，请进游戏后在“奖励”里按 Z 切换。详见[八作操作指南](docs/八作操作指南.md)。
+- 若没有生成工具，在各自的 `%LOCALAPPDATA%\FOER` 或 `%LOCALAPPDATA%\WOGR` 目录下，将 `language.ini` 的 `[settings]` 中的 `language` 设为 `"6"`。在 `savedata.ini` 的 `[options]` 中设置 `fullscreen="0"` 和 `window_scale="2"` 即可使用两倍窗口。倍率可填 1 至 6，窗口在启动小图结束后居中。设置前请备份原文件，保留已有存档区。
 - `ZAR`：启动后在设置 → 语言选「简体中文」，并开启字幕。
 
 ### 2. GB / GBC `Zelda's Adventure DX v2.2.0`（`BPS`）
@@ -113,6 +114,8 @@ python tools/apply_static_patches.py ../link-zh
 - 在汉化仓库执行 `python tools/check_patches.py` 可离线校验资源。该检查不需要镜像，游戏内效果与回放结果见[回归记录](docs/回归测试.md)。
 
 ---
+
+《邪恶之颜》和《加梅隆之杖》的帮助字幕同时依赖更新后的程序、字幕表和字库。从旧补丁升级时请在干净的上游版本重新应用补丁并编译。
 
 ## 自行修补与调试指南
 

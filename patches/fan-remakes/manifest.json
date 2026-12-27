@@ -7,9 +7,9 @@
       "base_size": 13470720,
       "base_sha256": "e5fb340865a99d0ca8326fc1d3af9275478072bcfc6713521528fec965a1cf50",
       "target_size": 13470720,
-      "target_sha256": "6f41f75dff2dd17c94f3ec5a01d16035bf842e4a5f3e88ff3c494cfd2a7815ad",
-      "patch_size": 11151,
-      "patch_sha256": "b76ee24717641df2839beddc5c67e16c64b58042bf8cc6e52b09dc343ca12981"
+      "target_sha256": "bc2b6ce8f309fae63c488192f28e403d667448bfc52a4a8e30d7c788f39c501f",
+      "patch_size": 12218,
+      "patch_sha256": "6479195e6aa7d53de2c0fe0a31df10db78491ee5d3b29ffd6d2680e02e56f0db"
     },
     {
       "game": "FOER v1.4.2",
@@ -29,9 +29,9 @@
       "base_size": 13646336,
       "base_sha256": "cb1bc820374338710922e8cf6ca784a31a0ed3dedfc7b3b5cf7827e943601bae",
       "target_size": 13646336,
-      "target_sha256": "79dc2d5352412da7d4181d74b880983e75213f8cb0377bd020003f647f2ea74b",
-      "patch_size": 10830,
-      "patch_sha256": "5a088086448c1707c3e7f3f6f7e4f422387c373c1d7f0882c57b2ec864ecb5ce"
+      "target_sha256": "316e794ab9df379990779bbfafbcb48648d70bfda7e25bab5b266937695fe655",
+      "patch_size": 11557,
+      "patch_sha256": "0636ace93d1a02eda3b5f562c8227d57a7a849d69dc3fc3d80f01dec62592647"
     },
     {
       "game": "WOGR v1.4.2",

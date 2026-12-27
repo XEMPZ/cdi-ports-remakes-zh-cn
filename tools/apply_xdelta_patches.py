@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,24 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+def build_settings(dst: Path) -> bool:
+    """The portable game runs without the optional Windows settings UI."""
+    if sys.platform != "win32":
+        return False
+    root = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "Microsoft.NET"
+    source = Path(__file__).resolve().with_name("GameSettings.cs")
+    for arch in ("Framework64", "Framework"):
+        csc = root / arch / "v4.0.30319" / "csc.exe"
+        if csc.is_file():
+            try:
+                subprocess.run([str(csc), "/nologo", "/target:winexe", "/optimize+",
+                                "/out:" + str(dst / "中文设置.exe"), str(source)], check=True)
+                return True
+            except (OSError, subprocess.CalledProcessError) as error:
+                print(f"可选设置工具编译失败 {error}", file=sys.stderr)
+    return False
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -95,6 +114,8 @@ def main() -> int:
 
     if args.game == "ZAR":
         print("完成。请在设置中选择简体中文并开启字幕。")
+    elif build_settings(dst):
+        print("完成。可运行输出目录中的「中文设置.exe」调整窗口、启用中文字幕或解锁奖励菜单。")
     else:
         print(f'完成。请在 %LOCALAPPDATA%/{args.game}/language.ini 的 [settings] 下设置 language="6"。')
     return 0
