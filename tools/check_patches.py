@@ -60,7 +60,14 @@ def check_static(game):
         # The PAL introduction and shrine cutscenes share one physical
         # audio channel. Each clip has its own zero-based subtitle clock.
         clip_counts = (14, 4, 3, 4, 3, 6, 4, 3, 8)
-        keys = Counter(line.split()[0] for line in lines(folder / "subtitles.txt"))
+        cues = [line.split(None, 3) for line in lines(folder / "subtitles.txt")]
+        keys = Counter(cue[0] for cue in cues)
+        marker = "（斯瓦西里语）"
+        tagged = Counter(ch for ch, _, _, text in cues if text.startswith(marker))
+        require(tagged == {"voice1": 13, "voice5": 4, "voice6": 4, "voice7": 6},
+                f"check Swahili dialogue coverage: {tagged}")
+        require(all("用另一种语言说话" not in text and "阿姆祖里" not in text
+                    for _, _, _, text in cues), "unrevised coastal dialogue")
         for clip, expected in enumerate(clip_counts, 10):
             require(keys[f"voice{clip}"] == expected, f"incomplete PAL clip {clip}")
         require(ui.get("Forest of Ogham") == "欧甘森林", "forest sign")
