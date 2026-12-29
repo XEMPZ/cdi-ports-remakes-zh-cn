@@ -124,3 +124,7 @@ python tools/apply_static_patches.py ../link-zh
 - **`FOER` / `WOGR` 改字避坑**：二作为 YYC 原生编译，文本在 `.exe` 内且须严格等长原地替换；修改中文字幕前先核查字符是否位于 `font_mashanzheng` 烘焙图集内，避免 `□`。
 - **GB/GBC 源码重编译**：参考 `intermediates/gb-gbc-demake/` 内脚本与 `GB_GBC_TEST_REPORT.md`（若需重编字库请自行下载开源字体 `fusion-pixel-12px-monospaced-zh_hans.ttf`）。
 - **诚实局限说明**：各版本未遍历的后段关卡/商店/Boss 与尾句均已如实记录在 `docs/技术报告.md` 与 `docs/GB_GBC_TEST_REPORT.md`，欢迎提交 Issue / PR 共建完善！
+
+## 许可证 / License
+
+本仓库当前版本中项目权利人有权许可的原创成果采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)，不改变上游项目、原游戏、第三方字体、代码或资源的原始许可。详见 [LICENSE-SCOPE.md](LICENSE-SCOPE.md)。
