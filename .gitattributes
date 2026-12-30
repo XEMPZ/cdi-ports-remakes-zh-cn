@@ -5,3 +5,6 @@ voice_map.bin binary
 *.xdelta binary
 # Preserve exact manifest bytes for both Git checkouts and GitHub ZIP archives.
 patches/fan-remakes/ZAR_Localization/*.json -text whitespace=cr-at-eol
+
+# Runtime subtitle text is validated against the tested release bytes.
+patches/static-recomp/zelda-adventures-static-recomp/subtitles.txt text eol=lf

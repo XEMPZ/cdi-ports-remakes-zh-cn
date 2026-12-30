@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "edits": [
+    {
+      "path": "scenes/canvula_shop/actors/potion.gbsres",
+      "node": "c2374147-415f-4451-af0c-88afc6daa2e4",
+      "page": 1,
+      "old": "我还以为这片土地\n上只有我呢。",
+      "new": "我还以为这整片坎\n瓦拉森林里面",
+      "old_hex": "0c121e0c22150c051e0c041b0c22160c19170c0c1a0c0c1c0a0c040b0c091f0c15170c121e0c0b120c0405",
+      "new_hex": "0c121e0c22150c051e0c041b0c22160c14190c19170c0c1e0a0c1a090c13180c161b0c16090c23140c2703"
+    },
+    {
+      "path": "scenes/canvula_shop/actors/potion.gbsres",
+      "node": "c2374147-415f-4451-af0c-88afc6daa2e4",
+      "page": 2,
+      "old": "整片坎瓦拉森林里\n最棒的！今天想要",
+      "new": "只有我一个人呢！\n今天你想要买一些",
+      "old_hex": "0c14190c19170c0c1e0c1a090c13180c161b0c16090c23140a0c15150c161a0c1a1b0c28080c05180c0d170c12100c2008",
+      "new_hex": "0c091f0c15170c121e0c04060c04160c05140c0b120c28080a0c05180c0d170c06160c12100c20080c05090c04060c0511"
+    },
+    {
+      "path": "scenes/canvula_shop/actors/potion.gbsres",
+      "node": "c2374147-415f-4451-af0c-88afc6daa2e4",
+      "page": 3,
+      "old": "点什么？",
+      "new": "什么呢？",
+      "old_hex": "0c19040c05150c04200c280d",
+      "new_hex": "0c05150c04200c0b120c280d"
+    },
+    {
+      "path": "scenes/ss_compass/actors/lounger.gbsres",
+      "node": "4ad73435-2fe7-489d-be82-5e31a0f43c23",
+      "page": 0,
+      "old": "与我一同停下咒语\n是明智的，年轻",
+      "new": "小家伙，停下来跟\n我聊聊是明智的",
+      "old_hex": "0c040e0c121e0c04060c0b050c07040c040c0c0b190c21010a0c150b0c15070c150f0c1a1b0c28090c100d0c2207",
+      "new_hex": "0c0f0e0c0f030c06070c28090c07040c040c0c16050c211f0a0c121e0c1e070c1e070c150b0c15070c150f0c1a1b"
+    },
+    {
+      "path": "scenes/ss_compass/actors/lounger.gbsres",
+      "node": "4ad73435-2fe7-489d-be82-5e31a0f43c23",
+      "page": 1,
+      "old": "人。\n我对玄妙之事略知",
+      "new": "呢。\n战斗中藏着的奥秘",
+      "old_hex": "0c05140c04050a0c121e0c0f090c19200c0e090c05010c050e0c1a160c1b0e",
+      "new_hex": "0c0b120c04050a0c12210c141b0c04180c1f170c1b080c1a1b0c0e010c1c03"
+    },
+    {
+      "path": "scenes/ss_compass/actors/lounger.gbsres",
+      "node": "4ad73435-2fe7-489d-be82-5e31a0f43c23",
+      "page": 2,
+      "old": "战斗领域里隐藏着\n什么。你须在所有",
+      "new": "我也略知一二呢。\n在面对强大的乌尔",
+      "old_hex": "0c12210c141b0c270e0c0d060c23140c261a0c1f170c1b080a0c05150c04200c04050c06160c27090c0c1b0c13020c1517",
+      "new_hex": "0c121e0c05070c1a160c1b0e0c04060c050f0c0b120c04050a0c0c1b0c27030c0f090c11030c0d160c1a1b0c05020c0f10"
+    },
+    {
+      "path": "scenes/ss_compass/actors/lounger.gbsres",
+      "node": "4ad73435-2fe7-489d-be82-5e31a0f43c23",
+      "page": 3,
+      "old": "武器，然后再去见\n强大的乌尔索尔。",
+      "new": "索尔之前，你必须\n善用每一种武器。",
+      "old_hex": "0c17060c0c120c28090c190d0c0b070c07180c09110c20090a0c11030c0d160c1a1b0c05020c0f100c1c200c0f100c0405",
+      "new_hex": "0c1c200c0f100c05010c08110c28090c06160c11140c27090a0c0c090c1a100c17090c04060c1c010c17060c0c120c0405"
+    },
+    {
+      "path": "scenes/ss_compass/actors/water_bearer.gbsres",
+      "node": "c269dd15-4bdb-42f1-a727-e37429f31ffc",
+      "page": 6,
+      "old": "约会？我看这根本\n合适……我让你觉",
+      "new": "约会？我看这根本\n不行……我让你觉",
+      "old_hex": "0c1d030c06080c280d0c121e0c1b040c22160c16140c151e0a0c0b040c221e0c04020c04020c121e0c20150c06160c200e",
+      "new_hex": "0c1d030c06080c280d0c121e0c1b040c22160c16140c151e0a0c040d0c1f200c04020c04020c121e0c20150c06160c200e"
+    },
+    {
+      "path": "scenes/ss_red_knight/scene.gbsres",
+      "node": "ed8af2b7-4c65-4925-aee9-7a8607d6c135",
+      "page": 0,
+      "old": "抓紧了，小敌人！\n你身上有样从我这",
+      "new": "准备好，小敌人！\n你从我这里偷走了",
+      "old_hex": "0c130f0c1c210c050c0c28090c0f0e0c14130c05140c28080a0c06160c22020c040b0c15170c16130c051a0c121e0c2216",
+      "new_hex": "0c07200c0d110c0e040c28090c0f0e0c14130c05140c28080a0c06160c051a0c121e0c22160c23140c07060c21180c050c"
+    },
+    {
+      "path": "scenes/ss_red_knight/scene.gbsres",
+      "node": "ed8af2b7-4c65-4925-aee9-7a8607d6c135",
+      "page": 1,
+      "old": "儿偷走，而我很\n强！",
+      "new": "东西。我可强得\n很！",
+      "old_hex": "0c07080c07060c21180c28090c1e040c121e0c110b0a0c11030c2808",
+      "new_hex": "0c04130c20070c04050c121e0c09210c11030c110d0a0c110b0c2808"
+    }
+  ],
+  "roms": {
+    "gbc": {
+      "source_sha256": "eac3ce4d3d809b61026c56a5e13cf7464e2c7109b0c05038b380955129161e90",
+      "candidate_sha256": "c87ff2a40f4e104f674f45d57f347cb3fe2f2ba6539c2f6a2be5308a954ab976",
+      "size": 2097152,
+      "offsets": [
+        {
+          "offset": 234434,
+          "len": 43,
+          "old": "0c121e0c22150c051e0c041b0c22160c19170c0c1a0c0c1c0a0c040b0c091f0c15170c121e0c0b120c0405",
+          "new": "0c121e0c22150c051e0c041b0c22160c14190c19170c0c1e0a0c1a090c13180c161b0c16090c23140c2703"
+        },
+        {
+          "offset": 234493,
+          "len": 49,
+          "old": "0c14190c19170c0c1e0c1a090c13180c161b0c16090c23140a0c15150c161a0c1a1b0c28080c05180c0d170c12100c2008",
+          "new": "0c091f0c15170c121e0c04060c04160c05140c0b120c28080a0c05180c0d170c06160c12100c20080c05090c04060c0511"
+        },
+        {
+          "offset": 234558,
+          "len": 12,
+          "old": "0c19040c05150c04200c280d",
+          "new": "0c05150c04200c0b120c280d"
+        },
+        {
+          "offset": 383010,
+          "len": 46,
+          "old": "0c040e0c121e0c04060c0b050c07040c040c0c0b190c21010a0c150b0c15070c150f0c1a1b0c28090c100d0c2207",
+          "new": "0c0f0e0c0f030c06070c28090c07040c040c0c16050c211f0a0c121e0c1e070c1e070c150b0c15070c150f0c1a1b"
+        },
+        {
+          "offset": 383086,
+          "len": 31,
+          "old": "0c05140c04050a0c121e0c0f090c19200c0e090c05010c050e0c1a160c1b0e",
+          "new": "0c0b120c04050a0c12210c141b0c04180c1f170c1b080c1a1b0c0e010c1c03"
+        },
+        {
+          "offset": 383133,
+          "len": 49,
+          "old": "0c12210c141b0c270e0c0d060c23140c261a0c1f170c1b080a0c05150c04200c04050c06160c27090c0c1b0c13020c1517",
+          "new": "0c121e0c05070c1a160c1b0e0c04060c050f0c0b120c04050a0c0c1b0c27030c0f090c11030c0d160c1a1b0c05020c0f10"
+        },
+        {
+          "offset": 383198,
+          "len": 49,
+          "old": "0c17060c0c120c28090c190d0c0b070c07180c09110c20090a0c11030c0d160c1a1b0c05020c0f100c1c200c0f100c0405",
+          "new": "0c1c200c0f100c05010c08110c28090c06160c11140c27090a0c0c090c1a100c17090c04060c1c010c17060c0c120c0405"
+        },
+        {
+          "offset": 174676,
+          "len": 49,
+          "old": "0c1d030c06080c280d0c121e0c1b040c22160c16140c151e0a0c0b040c221e0c04020c04020c121e0c20150c06160c200e",
+          "new": "0c1d030c06080c280d0c121e0c1b040c22160c16140c151e0a0c040d0c1f200c04020c04020c121e0c20150c06160c200e"
+        },
+        {
+          "offset": 589677,
+          "len": 49,
+          "old": "0c130f0c1c210c050c0c28090c0f0e0c14130c05140c28080a0c06160c22020c040b0c15170c16130c051a0c121e0c2216",
+          "new": "0c07200c0d110c0e040c28090c0f0e0c14130c05140c28080a0c06160c051a0c121e0c22160c23140c07060c21180c050c"
+        },
+        {
+          "offset": 589756,
+          "len": 28,
+          "old": "0c07080c07060c21180c28090c1e040c121e0c110b0a0c11030c2808",
+          "new": "0c04130c20070c04050c121e0c09210c11030c110d0a0c110b0c2808"
+        }
+      ],
+      "checksum_old": "1a3c",
+      "checksum_new": "1943",
+      "changed_bytes": 191
+    },
+    "gb": {
+      "source_sha256": "eb49c5df5a13ba650c4de50bfecdaedbdf6d67638aa8e9af261e5cf30726ab91",
+      "candidate_sha256": "ee65df6efd44235921111d1650e91ce447ad24f6a8a9c798ff6086fc63d63373",
+      "size": 2097152,
+      "offsets": [
+        {
+          "offset": 234179,
+          "len": 43,
+          "old": "0c121e0c22150c051e0c041b0c22160c19170c0c1a0c0c1c0a0c040b0c091f0c15170c121e0c0b120c0405",
+          "new": "0c121e0c22150c051e0c041b0c22160c14190c19170c0c1e0a0c1a090c13180c161b0c16090c23140c2703"
+        },
+        {
+          "offset": 234238,
+          "len": 49,
+          "old": "0c14190c19170c0c1e0c1a090c13180c161b0c16090c23140a0c15150c161a0c1a1b0c28080c05180c0d170c12100c2008",
+          "new": "0c091f0c15170c121e0c04060c04160c05140c0b120c28080a0c05180c0d170c06160c12100c20080c05090c04060c0511"
+        },
+        {
+          "offset": 234303,
+          "len": 12,
+          "old": "0c19040c05150c04200c280d",
+          "new": "0c05150c04200c0b120c280d"
+        },
+        {
+          "offset": 383099,
+          "len": 46,
+          "old": "0c040e0c121e0c04060c0b050c07040c040c0c0b190c21010a0c150b0c15070c150f0c1a1b0c28090c100d0c2207",
+          "new": "0c0f0e0c0f030c06070c28090c07040c040c0c16050c211f0a0c121e0c1e070c1e070c150b0c15070c150f0c1a1b"
+        },
+        {
+          "offset": 383175,
+          "len": 31,
+          "old": "0c05140c04050a0c121e0c0f090c19200c0e090c05010c050e0c1a160c1b0e",
+          "new": "0c0b120c04050a0c12210c141b0c04180c1f170c1b080c1a1b0c0e010c1c03"
+        },
+        {
+          "offset": 383222,
+          "len": 49,
+          "old": "0c12210c141b0c270e0c0d060c23140c261a0c1f170c1b080a0c05150c04200c04050c06160c27090c0c1b0c13020c1517",
+          "new": "0c121e0c05070c1a160c1b0e0c04060c050f0c0b120c04050a0c0c1b0c27030c0f090c11030c0d160c1a1b0c05020c0f10"
+        },
+        {
+          "offset": 383287,
+          "len": 49,
+          "old": "0c17060c0c120c28090c190d0c0b070c07180c09110c20090a0c11030c0d160c1a1b0c05020c0f100c1c200c0f100c0405",
+          "new": "0c1c200c0f100c05010c08110c28090c06160c11140c27090a0c0c090c1a100c17090c04060c1c010c17060c0c120c0405"
+        },
+        {
+          "offset": 174676,
+          "len": 49,
+          "old": "0c1d030c06080c280d0c121e0c1b040c22160c16140c151e0a0c0b040c221e0c04020c04020c121e0c20150c06160c200e",
+          "new": "0c1d030c06080c280d0c121e0c1b040c22160c16140c151e0a0c040d0c1f200c04020c04020c121e0c20150c06160c200e"
+        },
+        {
+          "offset": 573292,
+          "len": 49,
+          "old": "0c130f0c1c210c050c0c28090c0f0e0c14130c05140c28080a0c06160c22020c040b0c15170c16130c051a0c121e0c2216",
+          "new": "0c07200c0d110c0e040c28090c0f0e0c14130c05140c28080a0c06160c051a0c121e0c22160c23140c07060c21180c050c"
+        },
+        {
+          "offset": 573371,
+          "len": 28,
+          "old": "0c07080c07060c21180c28090c1e040c121e0c110b0a0c11030c2808",
+          "new": "0c04130c20070c04050c121e0c09210c11030c110d0a0c110b0c2808"
+        }
+      ],
+      "checksum_old": "386c",
+      "checksum_new": "3773",
+      "changed_bytes": 191
+    }
+  }
+}

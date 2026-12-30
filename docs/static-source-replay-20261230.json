@@ -1,0 +1,151 @@
+[
+  {
+    "project": "hotel-mario-static-recomp",
+    "upstream_commit": "119a70edcde8ff5644e66bd212b5ec66a51f8de5",
+    "source_files_reconstructed": 20,
+    "file_names": [
+      "CMakeLists.txt",
+      "runtime/audio.c",
+      "runtime/cdfm.c",
+      "runtime/game.c",
+      "runtime/host_win32.c",
+      "runtime/main.c",
+      "runtime/render.h",
+      "runtime/render_d3d11.c",
+      "runtime/runtime.h",
+      "runtime/snapshot.c",
+      "runtime/video.c",
+      "tools/gen.py",
+      "font_atlas.h",
+      "font_atlas.rgba",
+      "subtitles.txt",
+      "ui_strings.txt",
+      "runtime/subtitle.c",
+      "runtime/ui_zh.c",
+      "runtime/ui_zh.h",
+      "runtime/gpu_preference.h"
+    ],
+    "source_replay_verified": true,
+    "formal_executable_sha256": {
+      "hotelmario.exe": "6a38516c746ff4079641d15dd10405c1ff9f78b6c79223743cebda4bd29cf12f",
+      "hotelmario_hd.exe": "e6a4f077588504277d621fc33a3eadc3bcc0e7408bc4a841173e88c5a59044c9"
+    },
+    "formal_disc_sha256": {
+      "Hotel Mario (USA).bin": "31cf7c28f4e7e7dcf731633bfcb4a5ae9459794aecfcd3d765df66d2442722f9"
+    },
+    "formal_subtitles_sha256": "e4a74b790942f3dd4bdcae22966d0bb9ee9003676a20d1f4ef72e5e0c1acf20a"
+  },
+  {
+    "project": "link-faces-of-evil-static-recomp",
+    "upstream_commit": "67c1d8c3df091b5ea97461cc7a1151371d3e72f3",
+    "source_files_reconstructed": 22,
+    "file_names": [
+      "CMakeLists.txt",
+      "runtime/audio.c",
+      "runtime/cdfm.c",
+      "runtime/cheats.c",
+      "runtime/host_win32.c",
+      "runtime/main.c",
+      "runtime/render.h",
+      "runtime/render_d3d11.c",
+      "runtime/runtime.h",
+      "runtime/sprinterp.c",
+      "runtime/state.c",
+      "runtime/video.c",
+      "tools/gen.py",
+      "font_atlas.h",
+      "font_atlas.rgba",
+      "subtitles.txt",
+      "ui_strings.txt",
+      "voice_map.bin",
+      "runtime/subtitle.c",
+      "runtime/ui_zh.c",
+      "runtime/ui_zh.h",
+      "runtime/gpu_preference.h"
+    ],
+    "source_replay_verified": true,
+    "formal_executable_sha256": {
+      "linkfoe.exe": "1006ab8196519484b557385f693e8deccfbfc1d1ca74ce291c78af2de4f72d23",
+      "linkfoe_hd.exe": "f4a1fb13d0ff4e7055360ad0c42d9db093ccd1276d6bb8d21dd697d656674b41"
+    },
+    "formal_disc_sha256": {
+      "Link - The Faces of Evil (USA).bin": "64044e453a45f0241a80f75acd8d9bd691836cd9c083655f9a7f1ecab66a4b9a"
+    },
+    "formal_subtitles_sha256": "c1d93512d9a90982892f4a11d20bff95113843945e451a6f6ecc66219ce05bbd"
+  },
+  {
+    "project": "zelda-adventures-static-recomp",
+    "upstream_commit": "4f27deb971203c7ead00cb805810096c3f8b36a9",
+    "source_files_reconstructed": 22,
+    "file_names": [
+      "CMakeLists.txt",
+      "runtime/audio.c",
+      "runtime/cdfm.c",
+      "runtime/frame.c",
+      "runtime/host_win32.c",
+      "runtime/main.c",
+      "runtime/os9.c",
+      "runtime/render.h",
+      "runtime/render_d3d11.c",
+      "runtime/runtime.h",
+      "runtime/sprites.c",
+      "runtime/state.c",
+      "runtime/video.c",
+      "font_atlas.h",
+      "font_atlas.rgba",
+      "subtitles.txt",
+      "ui_strings.txt",
+      "za_menu_zh.rgba",
+      "runtime/subtitle.c",
+      "runtime/ui_zh.c",
+      "runtime/ui_zh.h",
+      "runtime/gpu_preference.h"
+    ],
+    "source_replay_verified": true,
+    "formal_executable_sha256": {
+      "zelda.exe": "baf685bd6a9ef9038e7e5e668f903e062aed2277ca66e7f76aa8dfdf80c6447d",
+      "zelda_hd.exe": "e04598bee113c71cae7cd05d56b41aa9d903056b8349a0cc4a7f5c0c54c7cecf"
+    },
+    "formal_disc_sha256": {
+      "Zelda's Adventure (Europe).bin": "e085c631705160e36cff9ed0a0913c951c393341666879c587bd1d2cb0c8d238"
+    },
+    "formal_subtitles_sha256": "09adbc1a872e87bdee07351d622ecb4d3c34b2425724aa024f61ca402417264a"
+  },
+  {
+    "project": "zelda-wand-of-gamelon-static-recomp",
+    "upstream_commit": "ea07346c21f617a6d67278c896181b9c6b267086",
+    "source_files_reconstructed": 21,
+    "file_names": [
+      "CMakeLists.txt",
+      "runtime/audio.c",
+      "runtime/cdfm.c",
+      "runtime/host_win32.c",
+      "runtime/main.c",
+      "runtime/os9.c",
+      "runtime/render.h",
+      "runtime/render_d3d11.c",
+      "runtime/runtime.h",
+      "runtime/state.c",
+      "runtime/video.c",
+      "tools/gen.py",
+      "font_atlas.h",
+      "font_atlas.rgba",
+      "subtitles.txt",
+      "ui_strings.txt",
+      "voice_map.bin",
+      "runtime/subtitle.c",
+      "runtime/ui_zh.c",
+      "runtime/ui_zh.h",
+      "runtime/gpu_preference.h"
+    ],
+    "source_replay_verified": true,
+    "formal_executable_sha256": {
+      "wand_of_gamelon.exe": "b1d0ae08e9f38da1376f7ddb472ab69ebc6592e8e507c6197922cf758e546701",
+      "wand_of_gamelon_hd.exe": "79dae71a8e92e98ab8b77ad8345d315df1dcdd1546d1815d449085f36265614e"
+    },
+    "formal_disc_sha256": {
+      "Zelda - The Wand of Gamelon (USA).bin": "0d3b408bf9ede69e44feed6c80ff1f2f010e49fd3adb25f78d1742c2feafff42"
+    },
+    "formal_subtitles_sha256": "d1958b8493964854a349dd4a54a8ee94bdd273c4cfba599363b7a390833a909e"
+  }
+]

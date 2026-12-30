@@ -1,8 +1,15 @@
 # CD-i 作品的 PC 重编译版 / 玩家重制版 / GB·GBC 移植版 汉化补丁与工具合集
 
 > **重要说明 / Important Notice**  
-> 本仓库针对的是 **CD-i 四作的社区重编译 PC 版、GameMaker Studio 玩家重制版与 GB Studio（GB/GBC）玩家移植版**，**并非 Philips CD-i 原版光盘镜像（原版 CD-i ISO/BIN 尚未汉化）**。  
+> 本仓库针对的是 **CD-i 四作的社区重编译 PC 版、GameMaker Studio 玩家重制版与 GB Studio（GB/GBC）玩家移植版**，**并非 Philips CD-i 原版光盘镜像（原版另见 [CD-i 四作原版汉化实验项目](https://github.com/XEMPZ/cdi-original-games-zh-cn)）**。
 > **版权声明**：本仓库**不包含任何受版权保护的原版 ROM、ISO、完整 `.exe`、完整 `data.win`、音频或视频文件**；所有补丁仅以 **`xdelta3` / `BPS` 差分补丁、`git diff` 源码补丁、JSON/PNG 覆盖层及中间脚本产物**形式发布。使用者须自备合法原版文件并核对 SHA-256。
+
+
+## 2026-12-30 最新补丁
+
+八作现有正式版已重新核对：FOER/WOGR 的原版 EXE 直接差分合并语音补译与地图地名修订；社区重编译 Link/Wand 增加独立原盘地图双语差分；ZA 社区版升级 edge38 字幕（987 条）；GB/GBC 两个 BPS 升级 edge35。Hotel Mario 和 ZAR 已核查、原补丁无需变更。
+
+详细变更、已知未解语音、测试范围与校验值见 [八作终审发布说明](docs/2026-12-30-final-audit.md)。原始游戏文件请自行准备，仓库不提供完整镜像或可执行游戏。
 
 ---
 
@@ -82,8 +89,8 @@ python tools/apply_xdelta_patches.py --game ZAR  --src "ZeldasAdventure v0.1.4" 
 
 ### 2. GB / GBC `Zelda's Adventure DX v2.2.0`（`BPS`）
 使用 Flips / Floating IPS 或任意 BPS 补丁工具，将 `patches/gb-gbc-demake/` 下对应补丁打到自备原版 ROM（基线 SHA-256：`4eff20602acae5629814c93d9f8b363906654f94fefde2cfc50632f521335f23`）：
-- GBC 彩色版：`Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（SHA-256：`95e57ed06facbfefe2967f675c7a01a43f3722f9261c584c84a256f5af772fdd`）
-- DMG 黑白版：`Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（SHA-256：`6211d1b34f36465ac5c2f48290287898bae9e5bf94f3fdb9c2430a704b081952`）
+- GBC 彩色版：`Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps`（SHA-256：`983c7443b1ddbd63aad818e3e2aed30c1fdcb3394b5636df79643e27b226e469`）
+- DMG 黑白版：`Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps`（SHA-256：`1298ff768c1fa032aa5296585e9ee7402a8b4b244c41680c30f52efabf12fbf5`）
 
 开局即可按 **Start** 打开或收起背包，**Select** 打开地图，**B** 使用当前武器或法术，**A** 用于交互和确认。模拟器的键盘映射可自行更改。[调试生命值和复位方法](docs/回归测试.md#操作与调试)。
 
@@ -108,6 +115,7 @@ python tools/apply_static_patches.py ../link-zh
 & ../link-zh/build.bat
 ```
 
+- Link / Wand 的原盘地图双语修订在 `patches/static-recomp/map-bilingual/`。使用 Python 3.11+ 和精确匹配的自备原盘复制件：`python tools/apply_map_patch.py link "Link - The Faces of Evil (USA).bin" "Link-map-bilingual.bin"`（Wand 把 `link` 改成 `wand`）。把输出放到上游要求的 `rom/` 文件名下使用；也可用 `--undo` 选择新输出路径恢复原盘。该地图差分不适用于原版 CD-i 汉化镜像，不要将完整游戏文件上传。
 - 需要 Git、Python 3、VS 2022 C++ 桌面开发组件、Windows SDK 及 CMake。汉化钩子随 `tools/gen.py` 生成，重新编译不需要手改 `gen/`。
 - 运行时将 `font_atlas.rgba`、`ui_strings.txt`、`subtitles.txt` 以及对应游戏的 `voice_map.bin`、`za_menu_zh.rgba` 保留在程序旁。修改译文后用 `python tools/make_font_atlas.py --font <字体路径> --subs <字幕路径> <UI词表路径> --out <上游目录>` 重建字库并重新编译。需要 Pillow 和 Fusion Pixel 12px 简体中文等宽字体。
 - 程序通过 DXGI 优先选择高性能硬件。可在启动前用 `$env:CDI_GPU = "Quadro P4000"` 指定显卡名称的一部分，区分大小写。未匹配时仍按性能选择。设为 `default` 可沿用系统默认。检查 `saves/recomp.log` 或 `saves_hd/recomp.log` 中的 `GPU:` 行确认实际设备。

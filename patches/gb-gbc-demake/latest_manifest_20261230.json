@@ -1,0 +1,20 @@
+[
+  {
+    "game": "gbc",
+    "patch": "Zeldas_Adventure_DX_v2.2.0_CN_fixed.bps",
+    "source_sha256": "4eff20602acae5629814c93d9f8b363906654f94fefde2cfc50632f521335f23",
+    "previous_target_sha256": "eac3ce4d3d809b61026c56a5e13cf7464e2c7109b0c05038b380955129161e90",
+    "target_sha256": "c87ff2a40f4e104f674f45d57f347cb3fe2f2ba6539c2f6a2be5308a954ab976",
+    "patch_sha256": "983c7443b1ddbd63aad818e3e2aed30c1fdcb3394b5636df79643e27b226e469",
+    "patch_size": 204531
+  },
+  {
+    "game": "gb",
+    "patch": "Zeldas_Adventure_DX_v2.2.0_CN_DMG_fixed.bps",
+    "source_sha256": "4eff20602acae5629814c93d9f8b363906654f94fefde2cfc50632f521335f23",
+    "previous_target_sha256": "eb49c5df5a13ba650c4de50bfecdaedbdf6d67638aa8e9af261e5cf30726ab91",
+    "target_sha256": "ee65df6efd44235921111d1650e91ce447ad24f6a8a9c798ff6086fc63d63373",
+    "patch_sha256": "1298ff768c1fa032aa5296585e9ee7402a8b4b244c41680c30f52efabf12fbf5",
+    "patch_size": 208070
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "game": "link",
+    "direction": "apply",
+    "source_sha256": "3b03f3ba79ffb43e3c11f6a362142fe66b28df9a3b57888120c4e25e4197f78b",
+    "target_sha256": "64044e453a45f0241a80f75acd8d9bd691836cd9c083655f9a7f1ecab66a4b9a",
+    "patch_sha256": "9fbf169aa5885531f1b5bb2b307bcb64c0c0f09e287d3e504d57081de7b91952",
+    "patch_size": 61551
+  },
+  {
+    "game": "link",
+    "direction": "undo",
+    "source_sha256": "64044e453a45f0241a80f75acd8d9bd691836cd9c083655f9a7f1ecab66a4b9a",
+    "target_sha256": "3b03f3ba79ffb43e3c11f6a362142fe66b28df9a3b57888120c4e25e4197f78b",
+    "patch_sha256": "c6816e67c07710fdab53081b16933d816eb2b8a2abd0e5ebcfd0dbfb08269e10",
+    "patch_size": 57963
+  },
+  {
+    "game": "wand",
+    "direction": "apply",
+    "source_sha256": "7def89c471cba53e4f2c40ce9b8685d6dde5a842bba2f7016484c204d1bf7600",
+    "target_sha256": "0d3b408bf9ede69e44feed6c80ff1f2f010e49fd3adb25f78d1742c2feafff42",
+    "patch_sha256": "2ff61fd7734e0836a326f5f8c42f013b1b6e3d607f549ae6c2c073666b12224f",
+    "patch_size": 69698
+  },
+  {
+    "game": "wand",
+    "direction": "undo",
+    "source_sha256": "0d3b408bf9ede69e44feed6c80ff1f2f010e49fd3adb25f78d1742c2feafff42",
+    "target_sha256": "7def89c471cba53e4f2c40ce9b8685d6dde5a842bba2f7016484c204d1bf7600",
+    "patch_sha256": "8abc62595e8bd913b8960a63f8d93903c07517390dfbee88547daf1c71d27a8f",
+    "patch_size": 65990
+  }
+]

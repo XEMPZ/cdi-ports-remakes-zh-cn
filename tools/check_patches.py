@@ -63,9 +63,11 @@ def check_static(game):
         cues = [line.split(None, 3) for line in lines(folder / "subtitles.txt")]
         keys = Counter(cue[0] for cue in cues)
         marker = "（斯瓦西里语）"
+        # 15 unresolved fragments (13 unique); marker is a legacy label, not proof of language.
+        require(len(cues) == 987, "ZA final edge38 subtitle count")
         tagged = Counter(ch for ch, _, _, text in cues if text.startswith(marker))
-        require(tagged == {"voice1": 13, "voice5": 4, "voice6": 4, "voice7": 6},
-                f"check Swahili dialogue coverage: {tagged}")
+        require(tagged == {"voice1": 11, "voice6": 2, "voice7": 2},
+                f"check unresolved-language markers: {tagged}")
         require(all("用另一种语言说话" not in text and "阿姆祖里" not in text
                     for _, _, _, text in cues), "unrevised coastal dialogue")
         for clip, expected in enumerate(clip_counts, 10):
@@ -157,7 +159,21 @@ def check_deltas():
         data = iter(patch[4:-12])
         require(bps_number(data) == bps_number(data) == 2097152, "BPS source/target size")
         require(zlib.crc32(patch[:-4]) == int.from_bytes(patch[-4:], "little"), "BPS checksum")
-        print(f"{path.name}: header and CRC verified")
+        manifest = json.loads((path.parent / "latest_manifest_20261230.json").read_text(encoding="utf-8"))
+        row = next(p for p in manifest if p["patch"] == path.name)
+        require(hashlib.sha256(patch).hexdigest() == row["patch_sha256"], "BPS manifest hash")
+        print(f"{path.name}: header, CRC and SHA-256 verified")
+
+
+def check_maps():
+    folder = ROOT / "map-bilingual"
+    rows = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    require(len(rows) == 4, "expected Link/Wand apply/undo pairs")
+    for row in rows:
+        f = folder / f"{row['game']}-map-{row['direction']}.xdelta"
+        require(f.stat().st_size == row["patch_size"] and
+                hashlib.sha256(f.read_bytes()).hexdigest() == row["patch_sha256"], str(f))
+    print("Link/Wand: four map-only xdelta files verified")
 
 
 if __name__ == "__main__":
@@ -166,3 +182,4 @@ if __name__ == "__main__":
         check_static(name)
     check_dx_font()
     check_deltas()
+    check_maps()

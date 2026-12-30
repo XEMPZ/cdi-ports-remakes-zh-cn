@@ -1,0 +1,142 @@
+{
+  "GBC": {
+    "candidate_sha": "c87ff2a40f4e104f674f45d57f347cb3fe2f2ba6539c2f6a2be5308a954ab976",
+    "checks": [
+      {
+        "tag": "00-boot",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "01-Chinese-language",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "02-title",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "03-New-Continue",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "04-new-game",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "05-inventory",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "06-inventory-close",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "07-move-down",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "08-east",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "09-move-right",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "10-move-up",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "11-interact",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "12-advance",
+        "exact": true,
+        "same_frame": true
+      }
+    ]
+  },
+  "DMG": {
+    "candidate_sha": "ee65df6efd44235921111d1650e91ce447ad24f6a8a9c798ff6086fc63d63373",
+    "checks": [
+      {
+        "tag": "00-boot",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "01-Chinese-language",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "02-title",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "03-New-Continue",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "04-new-game",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "05-inventory",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "06-inventory-close",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "07-move-down",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "08-east",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "09-move-right",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "10-move-up",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "11-interact",
+        "exact": true,
+        "same_frame": true
+      },
+      {
+        "tag": "12-advance",
+        "exact": true,
+        "same_frame": true
+      }
+    ]
+  }
+}
