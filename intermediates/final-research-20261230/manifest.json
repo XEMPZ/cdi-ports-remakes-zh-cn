@@ -1,0 +1,277 @@
+[
+  {
+    "file": "foe-wog/actual_recomp_clock.py",
+    "size": 6232,
+    "sha256": "522ff5d0f3421cad141d37a2c72ef578ca869beb11ee8ee281a04e008b784aa0"
+  },
+  {
+    "file": "foe-wog/audio_calls.py",
+    "size": 4789,
+    "sha256": "76bb8906ca9bf5c5ccb425ccfe835f691ebe732a1fc78dc8b597ed1adde83304"
+  },
+  {
+    "file": "foe-wog/FINAL_AUDIT_FOE_WOG_PC.md",
+    "size": 7531,
+    "sha256": "310a4d79296bd3fc012ff9cba2796adbceafe7e2f59de81e61f74cf7735086e1"
+  },
+  {
+    "file": "foe-wog/FOER_final_executed.csv",
+    "size": 9940,
+    "sha256": "f997ec7694db291ab06141bfe883c3344c67e5b8b53db137b2582bec95736350"
+  },
+  {
+    "file": "foe-wog/link_actual_clock_audit.csv",
+    "size": 5374,
+    "sha256": "a927a2e2d2b82231e1e072e0a2a2a7254f4b6515254a986174b4b3579c563f7b"
+  },
+  {
+    "file": "foe-wog/link_remake_full_original_runtime_join.csv",
+    "size": 9487,
+    "sha256": "609bc67d753b1f777f151fea7590795d41017f6f1def75b47803fc825e247bba"
+  },
+  {
+    "file": "foe-wog/link_remake_full_wave.csv",
+    "size": 5608,
+    "sha256": "d3eb9ac73a57e6b4fb9746e3e283291bcf22718732e3be57fd72127dd9e59523"
+  },
+  {
+    "file": "foe-wog/link_remake_wave_timeline_verified.csv",
+    "size": 3891,
+    "sha256": "4c6506909bb8688364766cbc4bd50fda07ad91bfb0e8d9f318693a52c9bfd670"
+  },
+  {
+    "file": "foe-wog/refine_wave.py",
+    "size": 1794,
+    "sha256": "37275fc621bd422f745cd025557c7a8e756d606057c16dc3dd122e94355554e2"
+  },
+  {
+    "file": "foe-wog/reward_cpu.py",
+    "size": 3264,
+    "sha256": "efaeb6f004fe90f39447c8bb48c03e8a52a4d2ed4221b10413504199186cced0"
+  },
+  {
+    "file": "foe-wog/wand_actual_clock_audit.csv",
+    "size": 5465,
+    "sha256": "d8c95d8cfe4cf746a4240a0e5f1228f55411181841162c643a6407321766e688"
+  },
+  {
+    "file": "foe-wog/wand_remake_full_original_runtime_join.csv",
+    "size": 9085,
+    "sha256": "443cc807e2aa150930f9150d8d54a10a33d1dacf8379628b66a50a1a686f1e8d"
+  },
+  {
+    "file": "foe-wog/wand_remake_full_wave.csv",
+    "size": 5245,
+    "sha256": "3d45733378873313496b639a3ec95ac5f3757603f8f7d9e4b9b7801885e4b9ea"
+  },
+  {
+    "file": "foe-wog/wand_remake_wave_timeline_verified.csv",
+    "size": 3764,
+    "sha256": "5fdfdf6fb21fc3a042ac4f3f8f2940c3f4a0816c87d790ae0831c1d5e6a55dd2"
+  },
+  {
+    "file": "foe-wog/wave_crosscheck.py",
+    "size": 3417,
+    "sha256": "99b7e5950a01403f610eb50e063a4d956a023ecc9d54c1a565cc59cd79bbc732"
+  },
+  {
+    "file": "foe-wog/WOGR_final_executed.csv",
+    "size": 10865,
+    "sha256": "91f3ef2163969a20a0dd6760b716f3ced719106684fd6235a329fc90e7aeb87b"
+  },
+  {
+    "file": "foe-wog/yyc_final_cpu.py",
+    "size": 4306,
+    "sha256": "59d08e752b4c45c11be8360b4621e9acbeddc72260a269c96281c59217cc3cba"
+  },
+  {
+    "file": "foe-wog/yyc_timeline.py",
+    "size": 6708,
+    "sha256": "4277cd68747396653bd7d2165b52c075712ea1ae715f5782fde6ebd66505e57c"
+  },
+  {
+    "file": "hotel/audit.py",
+    "size": 1800,
+    "sha256": "82549fbdba4ae9dcd1b944ca8a587382e686f0a6cdaa2619d21702ff524caaa6"
+  },
+  {
+    "file": "hotel/font_audit.csv",
+    "size": 3307,
+    "sha256": "ce270b2fbdd53f9b98d4a0dd0034c9370c6c080b1d744ba8ff500fcda9404048"
+  },
+  {
+    "file": "hotel/glyph_audit.py",
+    "size": 1894,
+    "sha256": "8a6836dd430b5dd4905fe2a8e5ac8b76357ccd0f5780daf2127af9dfbce3fc2a"
+  },
+  {
+    "file": "hotel/HOTEL_PC_FINAL_AUDIT.md",
+    "size": 6889,
+    "sha256": "4d16e13d62c69a48c52880968fbd22ef7e6c2ce6e5e47b8f25be7a9e02919946"
+  },
+  {
+    "file": "hotel/make_fixture.py",
+    "size": 3786,
+    "sha256": "8ec5562e8311f68c60c336416c8fa48a73cf29dda0aa5167061121eae00c9974"
+  },
+  {
+    "file": "hotel/voice_trigger_coverage.csv",
+    "size": 11154,
+    "sha256": "b5be97d645f0f8f0abf06bd6b91da30f418e5f7056fcae70d98c9f20c20a3f96"
+  },
+  {
+    "file": "za/community_movie_audit.json",
+    "size": 2334,
+    "sha256": "e7cca88bddf87946e93e0175a9fd5984c743e8327a99c0e0dd2b1489c0d67acf"
+  },
+  {
+    "file": "za/edge38_delta_verify.py",
+    "size": 1496,
+    "sha256": "32fb98bbbb750940e0f98dc43d95ec89ef3e1aace270ef35d9feb2ca195e22be"
+  },
+  {
+    "file": "za/independent_static_edge38.json",
+    "size": 1605,
+    "sha256": "57dab38bef27b694b85a276c2176e42cbee93744a65e3fd3538336fc1a4228cc"
+  },
+  {
+    "file": "za/independent_static_edge38.py",
+    "size": 4844,
+    "sha256": "9781005f3bf26805ad39db29edc1150ac88cd271c8d9af95cadb9cf12769f6c0"
+  },
+  {
+    "file": "za/movie_audit.py",
+    "size": 1521,
+    "sha256": "5293fafcae47474e0e39f592d32e85ad7bff52f0a6ff64df477730dd3c8cfa45"
+  },
+  {
+    "file": "za/tutorial_runtime_verified.json",
+    "size": 108,
+    "sha256": "d213eb907eab81e6401087ec2701499fc3044ef5105a1b2c9659ada3c770527b"
+  },
+  {
+    "file": "za/zar_acoustic.py",
+    "size": 3090,
+    "sha256": "cf1036c03a2ee9398f53c230726c906fb44f034f771d3ab59819664910892e75"
+  },
+  {
+    "file": "za/zar_acoustic_matches.csv",
+    "size": 12226,
+    "sha256": "22d76a627895f22eb88ad0fab38f0d21bceac9cedab0d1cfa8a4b64300c4a568"
+  },
+  {
+    "file": "za/zar_acoustic_partial.csv",
+    "size": 4696,
+    "sha256": "6bc5b9286d7636b0b51116c44f9fcab58b4052bc84a53050edb20bfdf855e60f"
+  },
+  {
+    "file": "za/zar_acoustic_partial.py",
+    "size": 3358,
+    "sha256": "58e65973e9ed9df0c0898015926985ed6e9de443a7a0be5f6f2b14860015c8a9"
+  },
+  {
+    "file": "za/zar_font_audit.json",
+    "size": 819,
+    "sha256": "9c92a867652050a95e42ca078f096a0df77593bf56bcb0b435d8c68ea87b52cd"
+  },
+  {
+    "file": "za/zar_font_audit.py",
+    "size": 1233,
+    "sha256": "15ef3d549cf72c6827f3b196365b51f4a41c2d343c5123d373bc8afbb8d33876"
+  },
+  {
+    "file": "za/zar_font_texture.py",
+    "size": 1502,
+    "sha256": "b3b80dd9ab55af296b203ab6f5f70531530c6fa2c6ac8a92c37905e4d7871d14"
+  },
+  {
+    "file": "za/zar_font_texture_audit.json",
+    "size": 1040,
+    "sha256": "3f77ce9a8819fe847b88dfa5fd5d0c1f9c03638f99f8cf63fe8c0eaa60509861"
+  },
+  {
+    "file": "za/zar_timing.py",
+    "size": 3011,
+    "sha256": "8276ed275f4db80a57034f32f130a8178cb2f360b74a609e3d2d810af46297ef"
+  },
+  {
+    "file": "za/zar_voice_duration.csv",
+    "size": 16708,
+    "sha256": "a61b0f46639b223bdb0442778c259df83e2a7e2b85f5220db2bc1ae03c6bf625"
+  },
+  {
+    "file": "za/ZA_PC_FINAL_AUDIT.md",
+    "size": 8845,
+    "sha256": "b807c7e28724872ebd4a09f2f05f006541231cfcaae37e7360d821bdb15c1af3"
+  },
+  {
+    "file": "gb-gbc/audit.py",
+    "size": 3954,
+    "sha256": "41c819004b2a332aea2a15dcee86e5267c25ca6c0137392828207879b69d9642"
+  },
+  {
+    "file": "gb-gbc/compare.py",
+    "size": 2267,
+    "sha256": "064df2dc9f711074b5461313047f00c77adf67061b15f8431592165246388457"
+  },
+  {
+    "file": "gb-gbc/dictionary_differences.json",
+    "size": 43,
+    "sha256": "013826e704d6c9df2eed39ab302d444ba52cd5f8616cdcaaa2a8d10a816690e1"
+  },
+  {
+    "file": "gb-gbc/edge35-manual-review.csv",
+    "size": 2028,
+    "sha256": "7d10bc3abd3d22e9db4883477c0339e8105a736d14fe72a278cb06dbcdaa9a14"
+  },
+  {
+    "file": "gb-gbc/FINAL_GB_ZA_AUDIT.md",
+    "size": 4322,
+    "sha256": "3fa250972a428c008f8978d90b5608627eb917269cc789f7ec8d80be13c1d18d"
+  },
+  {
+    "file": "gb-gbc/patch_candidate.py",
+    "size": 4755,
+    "sha256": "b36c941a8effbeb8e95cc2cf3e27749f5c72a8e52d44bea2620aee4ee6b95cbf"
+  },
+  {
+    "file": "gb-gbc/source_overlay.py",
+    "size": 1238,
+    "sha256": "970fb75e64c5b7b6c47204c4c9bda8b5e8fc1ff9dc466bd3e24bbd2f34e95400"
+  },
+  {
+    "file": "map-bilingual/check_map_glyphs.py",
+    "size": 1037,
+    "sha256": "7ed8b2b108d33102ad06a63231957cfc15645daaf70a7ee25d372476e75821e3"
+  },
+  {
+    "file": "map-bilingual/link-recomp-proof.json",
+    "size": 2305,
+    "sha256": "48fac2a5e8d34f57035e52d95a6204c8baa4d95441b94d2fadd75d9299515131"
+  },
+  {
+    "file": "map-bilingual/package_deltas.py",
+    "size": 1904,
+    "sha256": "891d3513aecf159447578138c7f9408363fe53d96d404084eb6c60a0c8b9d3c0"
+  },
+  {
+    "file": "map-bilingual/patch_recomp.py",
+    "size": 2409,
+    "sha256": "ec7634089ccd9b946ca01684877acc464f487d853fd6e5a4628fbf9ef1220f28"
+  },
+  {
+    "file": "map-bilingual/patch_remakes.py",
+    "size": 2096,
+    "sha256": "b9bd2b7085da0fdf692152660b7256dd4ae56781c55e6be53c9fec0fbdc184ef"
+  },
+  {
+    "file": "map-bilingual/verify_archives.py",
+    "size": 2164,
+    "sha256": "522793b7eb6d1e42a62b6cd7dd858c7fdce2ff3ef997f3d538302a57c7f16422"
+  },
+  {
+    "file": "map-bilingual/wand-recomp-proof.json",
+    "size": 2321,
+    "sha256": "38656f739f5848e3e7a0369f6d11d640480353cbfa535549027ddf731d15bd8c"
+  }
+]

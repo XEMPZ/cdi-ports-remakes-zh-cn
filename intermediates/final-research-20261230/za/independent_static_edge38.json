@@ -1,0 +1,79 @@
+{
+  "overlay_sha": "09adbc1a872e87bdee07351d622ecb4d3c34b2425724aa024f61ca402417264a",
+  "source_events": 885,
+  "physical_lines": 883,
+  "shared_46_47": 2,
+  "movie_lines": 104,
+  "rows": 987,
+  "used_chars": 1294,
+  "blank_nonspace": [],
+  "layout": {
+    "384x280": {
+      "max_lines": 4,
+      "truncated": [],
+      "overflow": [
+        62,
+        78,
+        152,
+        441,
+        528,
+        713
+      ],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "640x480": {
+      "max_lines": 4,
+      "truncated": [],
+      "overflow": [],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "768x560": {
+      "max_lines": 2,
+      "truncated": [],
+      "overflow": [],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "854x480": {
+      "max_lines": 2,
+      "truncated": [],
+      "overflow": [],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "960x720": {
+      "max_lines": 3,
+      "truncated": [],
+      "overflow": [
+        427
+      ],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "1280x720": {
+      "max_lines": 2,
+      "truncated": [],
+      "overflow": [],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "1440x1080": {
+      "max_lines": 3,
+      "truncated": [],
+      "overflow": [
+        427
+      ],
+      "physical_clip": [],
+      "top_negative": []
+    },
+    "1920x1080": {
+      "max_lines": 2,
+      "truncated": [],
+      "overflow": [],
+      "physical_clip": [],
+      "top_negative": []
+    }
+  }
+}
