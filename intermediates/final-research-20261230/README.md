@@ -6,10 +6,11 @@
 - `hotel`: 真实扇区喂入、虚拟播放延迟、字形和可达语义覆盖。
 - `za`: edge38 字幕表、分辨率边界、GameMaker 声学与字库核验。
 - `gb-gbc`: 双 ROM 字符/语义覆盖及无新字模等长修补方法。
+- `release-replay`: 正式补丁重建与上游源文件回放检查。
 - `map-bilingual`: 双语地名补丁构建方法和逐扇区验证。
 
 脚本为研究过程的参考实现，并非独立安装器；必须自行准备对应原版、上游项目与私有中间索引，部分脚本依赖未公开的辅助模块、字典、解码器、临时工作目录。不能承诺仅凭目录直接运行。已有已验证的发行补丁可直接使用仓库现有 apply 工具。所有分析仅对合法自备原件和副本运行。请在新隔离目录使用，不要改动唯一原件。依赖随脚本可见：Python 3、NumPy、SciPy、Pillow、pefile、Capstone、Unicorn、FFmpeg、GCC/VS、本机合法解码器；另需真实原盘/对应 PC 发行原件。
 
-使用自己的目录配置：`HOTEL_QA`、`HOTEL_FIXTURE`、`ORIGINAL_AUDIT`、`GB_PROJECT`、`MAP_QA`；ZA 原有 `ZA_O`, `ZA_SRC`, `ZA_A`, `ZA_ZAR`, `ZA_Z`, `ZA_P` 等环境变量按脚本自行指定。相对目录和原始中间索引均为实验复现约定，而不是打包完整游戏数据。
+使用自己的目录配置：`HOTEL_QA`、`HOTEL_FIXTURE`、`ORIGINAL_AUDIT`、`GB_PROJECT`、`MAP_QA`、`MAP_REMAKES`、`PC_RELEASE_QA`；ZA 原有 `ZA_O`, `ZA_SRC`, `ZA_A`, `ZA_ZAR`, `ZA_Z`, `ZA_P` 等环境变量按脚本自行指定。相对目录和原始中间索引均为实验复现约定，而不是打包完整游戏数据。
 
 CSV 省去对白原文及详细译文字段，保留时间、计数、散列、分派地址、覆盖与语义分类，以避免重复分发原始对白。无游戏 ROM/EXE/音视频/纹理/音乐、原盘或存档。新自有成果适用根目录 MITNC-1.0；上游及他人作品保留原许可。

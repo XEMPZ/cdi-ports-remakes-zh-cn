@@ -90,6 +90,41 @@
     "sha256": "4277cd68747396653bd7d2165b52c075712ea1ae715f5782fde6ebd66505e57c"
   },
   {
+    "file": "gb-gbc/audit.py",
+    "size": 3954,
+    "sha256": "41c819004b2a332aea2a15dcee86e5267c25ca6c0137392828207879b69d9642"
+  },
+  {
+    "file": "gb-gbc/compare.py",
+    "size": 2267,
+    "sha256": "064df2dc9f711074b5461313047f00c77adf67061b15f8431592165246388457"
+  },
+  {
+    "file": "gb-gbc/dictionary_differences.json",
+    "size": 43,
+    "sha256": "013826e704d6c9df2eed39ab302d444ba52cd5f8616cdcaaa2a8d10a816690e1"
+  },
+  {
+    "file": "gb-gbc/edge35-manual-review.csv",
+    "size": 2028,
+    "sha256": "7d10bc3abd3d22e9db4883477c0339e8105a736d14fe72a278cb06dbcdaa9a14"
+  },
+  {
+    "file": "gb-gbc/FINAL_GB_ZA_AUDIT.md",
+    "size": 4322,
+    "sha256": "3fa250972a428c008f8978d90b5608627eb917269cc789f7ec8d80be13c1d18d"
+  },
+  {
+    "file": "gb-gbc/patch_candidate.py",
+    "size": 4755,
+    "sha256": "b36c941a8effbeb8e95cc2cf3e27749f5c72a8e52d44bea2620aee4ee6b95cbf"
+  },
+  {
+    "file": "gb-gbc/source_overlay.py",
+    "size": 1238,
+    "sha256": "970fb75e64c5b7b6c47204c4c9bda8b5e8fc1ff9dc466bd3e24bbd2f34e95400"
+  },
+  {
     "file": "hotel/audit.py",
     "size": 1800,
     "sha256": "82549fbdba4ae9dcd1b944ca8a587382e686f0a6cdaa2619d21702ff524caaa6"
@@ -115,9 +150,59 @@
     "sha256": "8ec5562e8311f68c60c336416c8fa48a73cf29dda0aa5167061121eae00c9974"
   },
   {
+    "file": "hotel/qa_records.txt",
+    "size": 399,
+    "sha256": "fd99dbf67527051670adf392b112a8a8c283c884f514889d7089d720cabe9913"
+  },
+  {
     "file": "hotel/voice_trigger_coverage.csv",
     "size": 11154,
     "sha256": "b5be97d645f0f8f0abf06bd6b91da30f418e5f7056fcae70d98c9f20c20a3f96"
+  },
+  {
+    "file": "map-bilingual/check_map_glyphs.py",
+    "size": 1037,
+    "sha256": "7ed8b2b108d33102ad06a63231957cfc15645daaf70a7ee25d372476e75821e3"
+  },
+  {
+    "file": "map-bilingual/link-recomp-proof.json",
+    "size": 2305,
+    "sha256": "48fac2a5e8d34f57035e52d95a6204c8baa4d95441b94d2fadd75d9299515131"
+  },
+  {
+    "file": "map-bilingual/package_deltas.py",
+    "size": 1904,
+    "sha256": "891d3513aecf159447578138c7f9408363fe53d96d404084eb6c60a0c8b9d3c0"
+  },
+  {
+    "file": "map-bilingual/patch_recomp.py",
+    "size": 2409,
+    "sha256": "ec7634089ccd9b946ca01684877acc464f487d853fd6e5a4628fbf9ef1220f28"
+  },
+  {
+    "file": "map-bilingual/patch_remakes.py",
+    "size": 2096,
+    "sha256": "b9bd2b7085da0fdf692152660b7256dd4ae56781c55e6be53c9fec0fbdc184ef"
+  },
+  {
+    "file": "map-bilingual/verify_archives.py",
+    "size": 2164,
+    "sha256": "522793b7eb6d1e42a62b6cd7dd858c7fdce2ff3ef997f3d538302a57c7f16422"
+  },
+  {
+    "file": "map-bilingual/wand-recomp-proof.json",
+    "size": 2321,
+    "sha256": "38656f739f5848e3e7a0369f6d11d640480353cbfa535549027ddf731d15bd8c"
+  },
+  {
+    "file": "release-replay/make_latest_bps.py",
+    "size": 3561,
+    "sha256": "9c5844dd9a050754c0ba7e3d952c2fd10ed8aa079ddbe4f852fa79fdb35a8291"
+  },
+  {
+    "file": "release-replay/source_verify.py",
+    "size": 2272,
+    "sha256": "6f2d35c8415362a15e83498176d673247d77fe1ce4dc943c7f582d7fc43fbe5e"
   },
   {
     "file": "za/community_movie_audit.json",
@@ -148,6 +233,11 @@
     "file": "za/tutorial_runtime_verified.json",
     "size": 108,
     "sha256": "d213eb907eab81e6401087ec2701499fc3044ef5105a1b2c9659ada3c770527b"
+  },
+  {
+    "file": "za/ZA_PC_FINAL_AUDIT.md",
+    "size": 8845,
+    "sha256": "b807c7e28724872ebd4a09f2f05f006541231cfcaae37e7360d821bdb15c1af3"
   },
   {
     "file": "za/zar_acoustic.py",
@@ -198,80 +288,5 @@
     "file": "za/zar_voice_duration.csv",
     "size": 16708,
     "sha256": "a61b0f46639b223bdb0442778c259df83e2a7e2b85f5220db2bc1ae03c6bf625"
-  },
-  {
-    "file": "za/ZA_PC_FINAL_AUDIT.md",
-    "size": 8845,
-    "sha256": "b807c7e28724872ebd4a09f2f05f006541231cfcaae37e7360d821bdb15c1af3"
-  },
-  {
-    "file": "gb-gbc/audit.py",
-    "size": 3954,
-    "sha256": "41c819004b2a332aea2a15dcee86e5267c25ca6c0137392828207879b69d9642"
-  },
-  {
-    "file": "gb-gbc/compare.py",
-    "size": 2267,
-    "sha256": "064df2dc9f711074b5461313047f00c77adf67061b15f8431592165246388457"
-  },
-  {
-    "file": "gb-gbc/dictionary_differences.json",
-    "size": 43,
-    "sha256": "013826e704d6c9df2eed39ab302d444ba52cd5f8616cdcaaa2a8d10a816690e1"
-  },
-  {
-    "file": "gb-gbc/edge35-manual-review.csv",
-    "size": 2028,
-    "sha256": "7d10bc3abd3d22e9db4883477c0339e8105a736d14fe72a278cb06dbcdaa9a14"
-  },
-  {
-    "file": "gb-gbc/FINAL_GB_ZA_AUDIT.md",
-    "size": 4322,
-    "sha256": "3fa250972a428c008f8978d90b5608627eb917269cc789f7ec8d80be13c1d18d"
-  },
-  {
-    "file": "gb-gbc/patch_candidate.py",
-    "size": 4755,
-    "sha256": "b36c941a8effbeb8e95cc2cf3e27749f5c72a8e52d44bea2620aee4ee6b95cbf"
-  },
-  {
-    "file": "gb-gbc/source_overlay.py",
-    "size": 1238,
-    "sha256": "970fb75e64c5b7b6c47204c4c9bda8b5e8fc1ff9dc466bd3e24bbd2f34e95400"
-  },
-  {
-    "file": "map-bilingual/check_map_glyphs.py",
-    "size": 1037,
-    "sha256": "7ed8b2b108d33102ad06a63231957cfc15645daaf70a7ee25d372476e75821e3"
-  },
-  {
-    "file": "map-bilingual/link-recomp-proof.json",
-    "size": 2305,
-    "sha256": "48fac2a5e8d34f57035e52d95a6204c8baa4d95441b94d2fadd75d9299515131"
-  },
-  {
-    "file": "map-bilingual/package_deltas.py",
-    "size": 1904,
-    "sha256": "891d3513aecf159447578138c7f9408363fe53d96d404084eb6c60a0c8b9d3c0"
-  },
-  {
-    "file": "map-bilingual/patch_recomp.py",
-    "size": 2409,
-    "sha256": "ec7634089ccd9b946ca01684877acc464f487d853fd6e5a4628fbf9ef1220f28"
-  },
-  {
-    "file": "map-bilingual/patch_remakes.py",
-    "size": 2096,
-    "sha256": "b9bd2b7085da0fdf692152660b7256dd4ae56781c55e6be53c9fec0fbdc184ef"
-  },
-  {
-    "file": "map-bilingual/verify_archives.py",
-    "size": 2164,
-    "sha256": "522793b7eb6d1e42a62b6cd7dd858c7fdce2ff3ef997f3d538302a57c7f16422"
-  },
-  {
-    "file": "map-bilingual/wand-recomp-proof.json",
-    "size": 2321,
-    "sha256": "38656f739f5848e3e7a0369f6d11d640480353cbfa535549027ddf731d15bd8c"
   }
 ]
