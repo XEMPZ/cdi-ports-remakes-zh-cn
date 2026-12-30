@@ -14,3 +14,5 @@
 使用自己的目录配置：`HOTEL_QA`、`HOTEL_FIXTURE`、`ORIGINAL_AUDIT`、`GB_PROJECT`、`MAP_QA`、`MAP_REMAKES`、`PC_RELEASE_QA`；ZA 原有 `ZA_O`, `ZA_SRC`, `ZA_A`, `ZA_ZAR`, `ZA_Z`, `ZA_P` 等环境变量按脚本自行指定。相对目录和原始中间索引均为实验复现约定，而不是打包完整游戏数据。
 
 CSV 省去对白原文及详细译文字段，保留时间、计数、散列、分派地址、覆盖与语义分类，以避免重复分发原始对白。无游戏 ROM/EXE/音视频/纹理/音乐、原盘或存档。新自有成果适用根目录 MITNC-1.0；上游及他人作品保留原许可。
+
+manifest.json 对 Git 存储的 LF 规范化文本字节计算 SHA-256；Windows CRLF checkout 核验前请先规范化换行。
